@@ -117,6 +117,7 @@
         <button id="tabLiu" type="button" class="px-3.5 py-1.5 text-sm font-medium rounded-lg transition text-stone-600 hover:text-stone-900">Lục Hào · Lập Quẻ</button>
         <button id="tabBazi" type="button" class="px-3.5 py-1.5 text-sm font-medium rounded-lg transition text-stone-600 hover:text-stone-900">Tứ Trụ · Ngũ Hành</button>
         <button id="tabCalendar" type="button" class="px-3.5 py-1.5 text-sm font-medium rounded-lg transition text-stone-600 hover:text-stone-900">Lịch âm dương · Tiết khí</button>
+        <button id="tabFeng" type="button" class="px-3.5 py-1.5 text-sm font-medium rounded-lg transition text-stone-600 hover:text-stone-900">La bàn · Phong thủy nhà</button>
         <button id="tabGlossary" type="button" class="px-3.5 py-1.5 text-sm font-medium rounded-lg transition text-stone-600 hover:text-stone-900">
           Tra Cứu Bát Môn · Tinh · Thần
         </button>
@@ -125,7 +126,46 @@
       <div id="alertBanner" class="hidden text-xs font-medium px-3 py-1.5 rounded-xl border"></div>
     </nav>
 
-    <section id="viewCalendar" class="hidden" style="min-width:0">
+    <section id="viewFeng" class="hidden" style="min-width:0">
+  <div class="cal-panel">
+    <h2>La bàn phong thủy 羅盤 · 24 sơn</h2>
+    <div id="fsModes" class="astro-modes"><button data-fs-mode="phi" type="button">Phi Tinh</button><button data-fs-mode="bat" type="button">Bát Trạch</button></div>
+    <div class="fs-fields">
+      <label>Hướng mặt nhà (°)<input id="fsBearing" type="number" min="0" max="359.9" step="0.1" value="180"></label>
+      <label>Vùng cảnh báo ± (°)<input id="fsTolerance" type="number" min="0" max="3" step="0.1" value="1.5"></label>
+    </div>
+    <input id="fsRange" type="range" min="0" max="359.9" step="0.1" value="180" aria-label="Hướng mặt nhà" style="width:100%;accent-color:#9f2d20">
+    <button type="button" id="fsSensor" class="fs-button">Đo thử bằng cảm biến điện thoại</button>
+    <p id="fsSensorInfo" class="cal-muted">Mặc định nhập số đo thủ công; Bắc = 0°, Đông = 90°. Đo cảm biến chỉ tham khảo.</p>
+    <div id="fsCompass"></div><div id="fsDirection"></div>
+    <div class="fs-fields">
+      <label>Năm sinh gia chủ<input id="fsYear" type="number" min="1900" max="2100" step="1" value="1990"></label>
+      <label>Giới tính<select id="fsSex"><option value="">Chọn Nam/Nữ</option><option value="male">Nam</option><option value="female">Nữ</option></select></label>
+      <label>Vận nhà (chọn theo thời điểm nhập trạch / xác lập vận)<select id="fsPeriod"><option value="">Chưa xác định</option><option value="5">Vận 5 · 1944–1963</option><option value="6">Vận 6 · 1964–1983</option><option value="7">Vận 7 · 1984–2003</option><option value="8">Vận 8 · 2004–2023</option><option value="9">Vận 9 · 2024–2043</option><option value="1">Vận 1 · 2044–2063</option></select></label>
+      <label>Lớp Bát Trạch<select id="fsBatLayer"><option value="person">Mệnh quái gia chủ</option><option value="house">Trạch quái theo tọa</option></select></label>
+    </div>
+    <p class="cal-muted">Năm sinh nhập là năm Can Chi đã quy đổi theo mốc Tết hoặc Lập Xuân của trường phái đang dùng. Nếu sinh đầu năm, kiểm tra mục Tứ Trụ. Vận nhà không tự suy từ năm hiện tại.</p>
+    <div id="fsPhi"></div><div id="fsBat"></div>
+  </div>
+  <div class="cal-panel"><h2>Đối chiếu hướng nhà và tuổi</h2><div id="fsAdvice"></div><div id="fsCandidates"></div></div>
+  <div class="cal-panel"><h2>Cây xanh và thạch anh ngũ sắc · Tra cứu</h2>
+    <label class="cal-muted">Phương vị cần xem <select id="fsRemedyDir" class="fs-button"></select></label>
+    <div id="fsRemedy"></div>
+    <p class="cal-muted">Chỉ là các liên tưởng Ngũ Hành của phong thủy dân gian, không có bằng chứng cây hoặc đá có thể hóa giải hung tinh, Không Vong hay thay đổi vận mệnh. Không mua vật phẩm đắt tiền vì cảnh báo này; không đặt đá nặng lên kết cấu chưa kiểm tra, không chắn cửa thoát hiểm, không để nước đọng; chọn cây theo ánh sáng, độ ẩm, an toàn trẻ em và vật nuôi.</p>
+  </div>
+  <div class="cal-panel"><details><summary style="font-weight:700">Quy ước và nguồn tham khảo</summary><p class="cal-muted">24 sơn, mỗi sơn 15°; Đại Không Vong là 8 ranh quái, Tiểu Không Vong là 16 ranh sơn trong quái. Vùng ± mặc định 1,5° là cảnh báo đo đạc có thể chỉnh, không phải kết luận tuyệt đối. Nhà cùng tuổi/xung tuổi được kiểm tra theo sơn địa chi của hướng mặt nhà (và hiển thị tọa riêng), là lựa chọn kiêng kỵ dân gian của người dùng, không phải quy tắc chung mọi phái. Bát Trạch định trạch theo tọa, không nhầm với hướng mặt nhà. Phi Tinh nhà dùng hạ quái khi gần chính hướng (±3°), theo cùng nguyên long, sao 5 mượn âm dương sơn/hướng gốc; chưa tính thế quái, kiêm hướng hoặc luận hình thế.</p><p class="cal-muted"><a href="https://tomingli.com/learn/bazhai-fengshui" target="_blank" rel="noopener">Bát Trạch – mệnh/trạch</a> · <a href="https://www.sanrui.hk/xuankong-lesson-006-sample.html" target="_blank" rel="noopener">Huyền Không – nguyên long</a> · <a href="https://hocphongthuy.vn/dai-khong-vong-huong-nha-11753.html" target="_blank" rel="noopener">Ranh 24 sơn</a>. Ưu tiên quy hoạch, pháp lý, địa chất, chống ngập, nắng gió, kết cấu, PCCC và nhu cầu sử dụng trước phong thủy.</p></details></div>
+</section>
+<style>
+.fs-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.fs-fields label{font-size:12px;color:#57534e;line-height:1.45}
+.fs-fields input,.fs-fields select,.fs-button{display:block;width:100%;box-sizing:border-box;min-width:0;background:white;border:1px solid #d6d3d1;border-radius:8px;padding:8px;font-size:13px;color:#292524}
+#fsCompass svg{display:block;width:100%;max-width:620px;margin:8px auto}
+.fs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:8px 0}
+.fs-grid>div{min-width:0;overflow-wrap:anywhere;border:1px solid #e7e5e4;border-radius:8px;padding:7px 3px;text-align:center;font-size:12px;line-height:1.5}
+.fs-good{color:#166534;background:#f0fdf4}.fs-caution{color:#9f1239;background:#fff1f2}
+.fs-list{display:flex;gap:4px;flex-wrap:wrap;margin:7px 0}.fs-list span{border:1px solid #d6d3d1;border-radius:6px;padding:4px;font-size:11px}
+</style>
+<section id="viewCalendar" class="hidden" style="min-width:0">
   <div class="cal-panel">
     <h2>Lịch âm dương 陰陽曆</h2>
     <div class="cal-toolbar">
@@ -149,8 +189,8 @@
     <div id="astroSunPanel">
     <p class="cal-muted">Chọn ngày và giờ ở đầu ứng dụng để cập nhật vị trí. Góc nhìn từ phía bắc mặt phẳng hoàng đạo; đây là sơ đồ quỹ đạo năm, không phải hình ảnh bầu trời theo hướng la bàn.</p>
     <div id="calOrbit"></div>
-    <div id="calSunInfo"></div>
-    <label class="cal-muted" style="display:flex;align-items:center;gap:8px;padding:6px 0"><input type="checkbox" id="astroExaggerate" checked> Phóng đại độ lệch tâm elip để dễ học</label>
+    <div id="calSunInfo"></div><div id="astroSeasons"></div>
+    <label class="cal-muted" style="display:flex;align-items:center;gap:8px;padding:6px 0"><input type="checkbox" id="astroExaggerate"> Phóng đại độ lệch tâm elip để dễ học</label>
     <p class="cal-muted">Mặt Trời nằm tại một tiêu điểm. Vị trí Trái Đất tính đối diện kinh độ Mặt Trời 180°. Quỹ đạo vẽ gần đúng, kích thước không theo tỷ lệ. Thời điểm giao tiết là kết quả thiên văn xấp xỉ.</p></div>
     <div id="astroMoonPanel" hidden>
       <p class="cal-muted">Góc nhìn từ phía bắc hoàng đạo; Mặt Trời ở bên trái, ánh sáng chiếu từ trái sang phải. Mặt Trăng chuyển động quanh Trái Đất; quỹ đạo elip được phóng đại để dễ quan sát.</p>
@@ -1090,7 +1130,8 @@
         glossary: [document.getElementById('tabGlossary'), document.getElementById('viewGlossary')],
         liu: [document.getElementById('tabLiu'), document.getElementById('viewLiu')],
         bazi: [document.getElementById('tabBazi'), document.getElementById('viewBazi')],
-        calendar: [document.getElementById('tabCalendar'), document.getElementById('viewCalendar')]
+        calendar: [document.getElementById('tabCalendar'), document.getElementById('viewCalendar')],
+        feng: [document.getElementById('tabFeng'), document.getElementById('viewFeng')]
       };
       Object.entries(tabs).forEach(([key, [btn, view]]) => {
         if (key === tab) {
@@ -1819,7 +1860,7 @@
       }
       return out;
     }
-    let astroMode='sun',astroExaggerated=true,astroEventCache=null;
+    let astroMode='sun',astroExaggerated=false,astroEventCache=null;
     function astEventsNear(ms){
       const key=new Date(ms+7*3600000).toISOString().slice(0,7);
       if(!astroEventCache||astroEventCache.key!==key){
@@ -1854,7 +1895,7 @@
       return astSvgOpen('Quỹ đạo elip Trái Đất qua 24 tiết khí')+astEllipse(cx,cy,a,e,peri)+ticks+astLine(p(peri),p(peri+180),'#64748b','3 4')+astLine([cx,cy],ep,'#fbbf24','5 5')+
         '<circle cx="'+focus2[0]+'" cy="'+focus2[1]+'" r="2.2" fill="#94a3b8"/><circle cx="'+cx+'" cy="'+cy+'" r="25" fill="#fbbf24"/><circle cx="'+cx+'" cy="'+cy+'" r="30" fill="none" stroke="#fbbf24" opacity=".4"/>'+
         astText(cx,cy+37,'Mặt Trời','#fde68a',11)+astEarthIcon(ep[0],ep[1])+astText(ep[0],ep[1]+25,'Trái Đất','#dbeafe',11)+astText(210,20,'Quỹ đạo năm · '+(astroExaggerated?'elip phóng đại':'độ lệch tâm thực'))+
-        astText(210,400,'Mỗi tiết cách nhau 15° kinh độ Mặt Trời','#cbd5e1',10)+'</svg>';
+        astText(210,390,'Mỗi tiết cách nhau 15° kinh độ Mặt Trời','#cbd5e1',10)+astText(210,405,'Cận nhật: đầu T1 · Viễn nhật: đầu T7','#fde68a',10)+[peri,peri+180].map((v,i)=>{const q=p(v);return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="3.5" fill="#fbbf24"/>'+astText(q[0]+(q[0]<210?-15:15),q[1]+(q[1]<210?15:-15),i?'V':'C','#fde68a',10);}).join('')+'</svg>';
     }
     function astMoonSvg(m,sol){
       // Rotate the whole geocentric system so the Sun is always left.
@@ -1883,6 +1924,7 @@
       lhEl('astroSunPanel').hidden=astroMode!=='sun';lhEl('astroMoonPanel').hidden=astroMode!=='moon';
       lhEl('astroModes').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.astro===astroMode)));
       lhEl('calOrbit').innerHTML=astSunSvg(info);
+      lhEl('astroSeasons').innerHTML='<div class="cal-info"><b>Vì sao có mùa? · Bắc bán cầu</b><svg viewBox="0 0 340 145" width="100%" role="img" aria-label="Trục Trái Đất nghiêng cùng chiều tại hai chí"><circle cx="170" cy="64" r="23" fill="#fbbf24"/><g stroke="#b8860b" stroke-width="1.5"><path d="M142 64H91 M198 64H249" fill="none"/><path d="M97 60L91 64 97 68 M243 60L249 64 243 68" fill="none"/></g>'+[65,275].map(x=>astEarthIcon(x,64,19)+'<line x1="'+(x-15)+'" y1="99" x2="'+(x+15)+'" y2="29" stroke="#64748b" stroke-width="2"/><text x="'+(x+17)+'" y="22" font-size="10" fill="currentColor">Bắc</text>').join('')+'<g font-size="10" text-anchor="middle" fill="currentColor"><text x="65" y="116">Hạ chí · tháng 6</text><text x="275" y="116">Đông chí · tháng 12</text><text x="170" y="137">Trục nghiêng khoảng 23,4°</text></g></svg><p>Mùa đông Bắc bán cầu: gần Mặt Trời hơn (cận nhật đầu tháng 1); mùa hè: xa hơn (viễn nhật đầu tháng 7). Mùa do hướng nghiêng trục, không do khoảng cách. Xuân phân khoảng 20/3, hạ chí 21/6, thu phân 22–23/9, đông chí 21–22/12. Hình chiếu bên minh họa trục, không theo tỷ lệ.</p><p><a href="https://aa.usno.navy.mil/faq/seasons_orbit" target="_blank" rel="noopener" style="text-decoration:underline">US Naval Observatory: Seasons and Earth orbit</a></p></div>';
       lhEl('calSunInfo').insertAdjacentHTML('beforeend','<div class="cal-info"><b>Khoảng cách Trái Đất – Mặt Trời:</b> '+(sol.r*AST_AU/1e6).toFixed(2)+' triệu km ('+sol.r.toFixed(4)+' AU).<p>Độ lệch tâm '+sol.e.toFixed(5)+' · Cận nhật xấp xỉ '+((1-sol.e)*AST_AU/1e6).toFixed(2)+' triệu km · Viễn nhật '+((1+sol.e)*AST_AU/1e6).toFixed(2)+' triệu km.</p></div>');
       lhEl('astroMoonOrbit').innerHTML=astMoonSvg(m,info.lambda);
       const [y,mo,d]=state.date.split('-').map(Number),l=lhLunar(y,mo,d);
@@ -1910,6 +1952,133 @@
       lhEl('astroNextDay').addEventListener('click',()=>astroShiftDay(1));
       lhEl('astroNow').addEventListener('click',()=>{const t=new Date(Date.now()+7*3600000).toISOString();calSelect(t.slice(0,10),t.slice(11,16));});
       lhEl('astroDay').addEventListener('input',e=>{const y=Number(state.date.slice(0,4));calSelect(calIso(new Date(Date.UTC(y,0,1)+Number(e.target.value)*CAL_DAY)));});
+    });
+
+
+    // North-up compass. 24 mountains centered every 15 degrees.
+    const FS_DIR=['Bắc','Đông Bắc','Đông','Đông Nam','Nam','Tây Nam','Tây','Tây Bắc'];
+    const FS_P=[1,8,3,4,9,2,7,6],FS_BITS=[2,4,1,6,5,0,3,7];
+    const FS_NAMES=['Tý','Quý','Sửu','Cấn','Dần','Giáp','Mão','Ất','Thìn','Tốn','Tỵ','Bính','Ngọ','Đinh','Mùi','Khôn','Thân','Canh','Dậu','Tân','Tuất','Càn','Hợi','Nhâm'];
+    const FS_HAN=[...'子癸丑艮寅甲卯乙辰巽巳丙午丁未坤申庚酉辛戌乾亥壬'];
+    const FS_BRANCH=[0,null,1,null,2,null,3,null,4,null,5,null,6,null,7,null,8,null,9,null,10,null,11,null];
+    const FS_EAST=[1,3,4,9],FS_GOOD=['Sinh Khí','Thiên Y','Diên Niên','Phục Vị'];
+    const FS_XOR={0:'Phục Vị',4:'Sinh Khí',6:'Ngũ Quỷ',7:'Diên Niên',5:'Lục Sát',1:'Họa Hại',3:'Thiên Y',2:'Tuyệt Mệnh'};
+    const fsNorm=a=>CAL_MOD(a,360),fsDiff=(a,b)=>Math.abs(astSigned(a-b));
+    const fsDir=a=>Math.floor(fsNorm(a+22.5)/45);
+    const fsMount=a=>Math.floor(fsNorm(a+7.5)/15);
+    const fsRank=m=>CAL_MOD(m+1,3);
+    const fsGood=x=>FS_GOOD.includes(x);
+    function fsBatStar(p,d){const i=FS_P.indexOf(p);return i<0?'—':FS_XOR[FS_BITS[i]^FS_BITS[d]];}
+    function fsBoundary(a){
+      let best={distance:Infinity};
+      for(let i=0;i<24;i++){const deg=i*15+7.5,distance=fsDiff(a,deg);if(distance<best.distance)best={deg,distance,major:i%3===1};}
+      return best;
+    }
+    function fsSurvey(a,tol){
+      a=fsNorm(a);const face=fsMount(a),sit=fsMount(a+180),fd=fsDir(a),sd=fsDir(a+180),edge=fsBoundary(a),delta=fsDiff(a,face*15);
+      return {a,face,sit,fd,sd,edge,delta,warning:edge.distance<=tol,house:FS_P[sd]};
+    }
+    function fsFly(center,step){const order=[5,6,7,8,9,1,2,3,4],o={};order.forEach((p,i)=>o[p]=phiWrap(center+step*i));return o;}
+    function fsPolarity(p,rank){
+      const cardinal=[1,3,7,9].includes(p);return (rank===0?cardinal:!cardinal)?1:-1;
+    }
+    function fsNatal(period,survey){
+      if(!Number.isInteger(period)||period<1||period>9||survey.warning||survey.delta>3)return null;
+      const base=fsFly(period,1),sp=FS_P[survey.sd],fp=FS_P[survey.fd],sc=base[sp],fc=base[fp];
+      const sr=fsRank(survey.sit),fr=fsRank(survey.face),ss=fsPolarity(sc===5?sp:sc,sr),fst=fsPolarity(fc===5?fp:fc,fr);
+      return {base,mountain:fsFly(sc,ss),facing:fsFly(fc,fst),sc,fc,ss,fst};
+    }
+    function fsAge(m,b){const x=FS_BRANCH[m];return x===null?'':x===b?'Cùng địa chi tuổi':x===CAL_MOD(b+6,12)?'Xung địa chi tuổi':'';}
+    function fsP(x,r){const t=x*Math.PI/180;return [230+r*Math.sin(t),230-r*Math.cos(t)];}
+    function fsText(a,r,t,fill,size=10){const p=fsP(a,r);return '<text x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle" dominant-baseline="middle" font-size="'+size+'" fill="'+fill+'">'+t+'</text>';}
+    function fsWedge(a,r1,r2,width,fill,opacity=1){
+      const a1=fsP(a-width/2,r1),a2=fsP(a-width/2,r2),b2=fsP(a+width/2,r2),b1=fsP(a+width/2,r1);
+      return '<path d="M'+a1.join(' ')+' L'+a2.join(' ')+' A'+r2+' '+r2+' 0 0 1 '+b2.join(' ')+' L'+b1.join(' ')+' A'+r1+' '+r1+' 0 0 0 '+a1.join(' ')+' Z" fill="'+fill+'" opacity="'+opacity+'"/>';
+    }
+    let fsMode='phi',fsSensorActive=false,fsSensorLast=0;
+    function fsCompass(q,phi,gua,natal,layer,tol){
+      let html='<svg viewBox="0 0 460 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="La bàn phong thủy 24 sơn, Bắc ở trên"><rect width="460" height="460" rx="18" fill="#102437"/>';
+      for(let i=0;i<8;i++){const a=i*45,p=FS_P[i],g=layer==='house'?q.house:gua?.n,st=fsBatStar(g,i);
+        const fill=fsMode==='bat'&&g?(fsGood(st)?'#166534':'#9f1239'):'#29435a';
+        html+=fsWedge(a,40,145,44.5,fill,.9)+fsText(a,134,FS_DIR[i],'#fff',10);
+        if(fsMode==='phi'){const v=phi.palaces[p];html+=fsText(a,108,'N'+v[0]+' T'+v[1],'#fde68a',11)+fsText(a,94,'Ng'+v[2]+' G'+v[3],'#dbeafe',10);if(natal)html+=fsText(a,77,natal.mountain[p]+'·'+natal.facing[p]+'·'+natal.base[p],'#86efac',11);}
+        else html+=fsText(a,103,st,'#fff',10);
+      }
+      for(let i=0;i<24;i++){const a=i*15,edge=a+7.5,major=i%3===1;html+=fsWedge(a,148,202,14.5,i===q.face?'#854d0e':'#20364b')+fsText(a,173,FS_NAMES[i],'#e2e8f0',11)+fsText(a,189,FS_HAN[i],'#fde68a',10);if(tol>0)html+=fsWedge(edge,148,207,tol*2,major?'#ef4444':'#f59e0b',.48);html+=astLine(fsP(edge,146),fsP(edge,207),major?'#ef4444':'#f59e0b');}
+      for(let i=0;i<360;i+=5)html+=astLine(fsP(i,209),fsP(i,i%15===0?218:213),'#94a3b8');
+      html+=astLine([230,230],fsP(q.a,216),'#fff')+'<circle cx="230" cy="230" r="39" fill="#102437" stroke="#fbbf24"/>'+fsText(q.a,222,'▲','#fff',13)+fsText(0,0,q.a.toFixed(1)+'°','#fff',15)+fsText(180,20,'Hướng','#fde68a',10);
+      return html+'</svg>';
+    }
+    function fsCandidateList(gua,b,tol){
+      if(!gua)return [];
+      return FS_NAMES.map((name,i)=>{const q=fsSurvey(i*15,tol);return {name,q,age:fsAge(i,b),star:fsBatStar(gua.n,q.fd)};}).filter(x=>!x.age&&FS_EAST.includes(x.q.house)===gua.east);
+    }
+    const FS_REMEDIES=[
+      ['Thủy','Thạch anh đen hoặc xanh lam (theo màu quy ước)','Không mặc định đặt bể nước. Nước động cần xét hình thế, chống ẩm, điện và bảo trì.'],
+      ['Thổ','Thạch anh vàng/nâu','Đồ gốm, đá màu đất chỉ là biểu tượng; không đặt đá nặng hoặc tăng tải sàn.'],
+      ['Mộc','Thạch anh xanh lá hoặc cây xanh','Cây hợp ánh sáng như cau cảnh, trầu bà (cẩn thận vật nuôi), hoặc cây địa phương; không để rễ phá nền, không cản lối.'],
+      ['Mộc','Thạch anh xanh lá hoặc cây xanh','Chọn cây nhỏ dễ chăm, không đặt nơi ẩm tối hoặc chắn gió.'],
+      ['Thổ','Thạch anh vàng/nâu','Trong cách luận truyền thống sao 5 thuộc Thổ; không mặc định dùng đá Thổ để tiết Thổ.'],
+      ['Kim','Thạch anh trắng/trong; vật trang trí màu trắng','Theo màu sắc quy ước, không đồng nghĩa khoáng vật có hành Kim vật lý.'],
+      ['Kim','Thạch anh trắng/trong; vật trang trí màu trắng','Không dùng vật sắc nhọn hoặc vật nặng để trấn trạch.'],
+      ['Thổ','Thạch anh vàng/nâu','Trang trí phù hợp tải trọng, tránh cản lưu thông.'],
+      ['Hỏa','Thạch anh tím/hồng/đỏ','Không dùng lửa, nến hoặc thiết bị điện thiếu an toàn để hóa giải.']
+    ];
+    function fsRenderRemedy(phi){
+      const sel=lhEl('fsRemedyDir');if(!sel.options.length)sel.innerHTML=FS_DIR.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('');
+      const i=Number(sel.value)||0,p=FS_P[i],v=phi.palaces[p],star=v[0],a=FS_REMEDIES[star-1];
+      const controls=star===2||star===5?'Theo cách tiết Thổ bằng Kim, một số phái chọn đồ trang trí hành Kim; không tự dùng cây Mộc hoặc đá Thổ chỉ vì sao này.':star===3||star===4?'Mộc sinh Hỏa: một số phái xét Hỏa để tiết Mộc; không tự tăng cây nếu mục tiêu là tiết Mộc.':'Không đưa ra cách hóa giải tự động chỉ từ một sao lưu niên; cần xét tổ hợp và môi trường.';
+      lhEl('fsRemedy').innerHTML='<div class="cal-info"><b>'+FS_DIR[i]+' · Niên tinh '+star+' '+PHI_NAMES[star]+' ('+a[0]+')</b><p>'+controls+'</p><p>Ví dụ vật phẩm tương ứng hành của sao (không phải chỉ định hóa giải): '+a[1]+'. '+a[2]+'</p><b>Thạch anh ngũ sắc – bảng liên tưởng</b><div class="fs-list">'+[['Mộc','#15803d','Xanh lá'],['Hỏa','#dc2626','Đỏ/hồng/tím'],['Thổ','#a16207','Vàng/nâu'],['Kim','#cbd5e1','Trắng/trong'],['Thủy','#172554','Đen/xanh lam']].map(([n,c,t])=>'<span><i style="display:inline-block;width:12px;height:12px;background:'+c+';border:1px solid #888;border-radius:3px;vertical-align:middle"></i> '+n+' '+t+'</span>').join('')+'</div><p>Cây xanh tượng Mộc; gốm/đá thường tượng Thổ; quy ước thạch anh theo màu khác nhau giữa các phái.</p></div>';
+      sel.onchange=()=>fsRenderRemedy(phi);
+    }
+    function renderFeng(){
+      const bearing=Number(lhEl('fsBearing').value),tol=Math.max(0,Math.min(3,Number(lhEl('fsTolerance').value)||0)),year=Number(lhEl('fsYear').value),sex=lhEl('fsSex').value,period=Number(lhEl('fsPeriod').value),layer=lhEl('fsBatLayer').value;
+      if(!Number.isFinite(bearing)||bearing<0||bearing>=360){lhEl('fsDirection').textContent='Nhập hướng từ 0 đến dưới 360°.';['fsCompass','fsPhi','fsBat','fsAdvice','fsCandidates'].forEach(id=>lhEl(id).innerHTML='');return;}
+      const q=fsSurvey(bearing,tol),phi=currentPhi(),validYear=Number.isInteger(year)&&year>=1900&&year<=2100,g=validYear?bzGua(year,sex):null,b=validYear?CAL_MOD(year-4,12):null,n=fsNatal(period,q);
+      lhEl('fsModes').querySelectorAll('button').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.fsMode===fsMode)));
+      lhEl('fsCompass').innerHTML=fsCompass(q,phi,g,n,layer,tol);
+      lhEl('fsDirection').innerHTML='<div class="cal-info"><b>Hướng '+FS_NAMES[q.face]+' '+q.a.toFixed(1)+'° ('+FS_DIR[q.fd]+') · Tọa '+FS_NAMES[q.sit]+' '+fsNorm(q.a+180).toFixed(1)+'° ('+FS_DIR[q.sd]+')</b><p>Ranh gần nhất '+q.edge.deg+'° · '+(q.edge.major?'Đại Không Vong':'Tiểu Không Vong')+' · cách '+q.edge.distance.toFixed(2)+'°.</p><p class="'+(q.warning?'fs-caution':'')+'">'+(q.warning?'Trong vùng cảnh báo đã chọn: đo lại, không tự chốt sơn hoặc tinh bàn nhà.':'Ngoài vùng cảnh báo đã chọn. Không bảo đảm độ chính xác số đo.')+'</p><p>Lệch tâm sơn '+q.delta.toFixed(1)+'°.</p></div>';
+      lhEl('fsPhi').style.display=fsMode==='phi'?'':'none';lhEl('fsBat').style.display=fsMode==='bat'?'':'none';
+      lhEl('fsPhi').innerHTML='<div class="cal-info"><b>Phi Tinh thời gian · '+state.date+' '+state.time+'</b><p>N/T/Ng/G: Năm, Tháng, Ngày, Giờ. '+(n?'S·H·V: Sơn tinh, Hướng tinh, Vận tinh.':'')+'</p><p>'+(n?'Vận '+period+' · Sơn '+n.sc+' '+(n.ss===1?'thuận':'nghịch')+' · Hướng '+n.fc+' '+(n.fst===1?'thuận':'nghịch')+' (hạ quái).':period?'Chưa lập bàn nhà: cần tránh vùng ranh và đo trong ±3° tâm sơn; thế quái chưa hỗ trợ.':'Chọn vận nhà để lập Sơn–Hướng–Vận.')+'</p><div class="fs-grid">'+DISPLAY_GRID_ORDER.map(p=>'<div><b>'+PALACE_INFO[p].dir+'</b><br>'+phi.palaces[p].join(' · ')+(n?'<br><strong style="color:#166534">'+n.mountain[p]+' · '+n.facing[p]+' · '+n.base[p]+'</strong>':'')+'</div>').join('')+'</div><p class="cal-muted">Bàn chữ dùng Nam trên theo truyền thống; vòng la bàn Bắc trên.</p></div>';
+      const base=layer==='house'?q.house:g?.n;
+      lhEl('fsBat').innerHTML='<div class="cal-info"><b>'+(layer==='house'?'Trạch quái theo tọa':'Mệnh quái gia chủ')+'</b><p>'+(base?BZ_GUA[base][0]+' · '+(FS_EAST.includes(base)?'Đông':'Tây')+' tứ':'Chọn năm sinh và giới tính.')+'</p><div class="fs-grid">'+DISPLAY_GRID_ORDER.map(p=>p===5?'<div>Trung cung</div>':('<div class="'+(base?(fsGood(fsBatStar(base,FS_P.indexOf(p)))?'fs-good':'fs-caution'):'')+'"><b>'+PALACE_INFO[p].dir+'</b><br>'+fsBatStar(base,FS_P.indexOf(p))+'</div>')).join('')+'</div></div>';
+      const ageFace=b===null?'':fsAge(q.face,b),ageSit=b===null?'':fsAge(q.sit,b);
+      const match=g?FS_EAST.includes(q.house)===g.east:null;
+      lhEl('fsAdvice').innerHTML='<div class="cal-info"><p><b>Trạch:</b> '+BZ_GUA[q.house][0]+' trạch · '+(FS_EAST.includes(q.house)?'Đông':'Tây')+' tứ trạch (lấy tọa '+FS_DIR[q.sd]+').</p><p><b>Mệnh:</b> '+(g?BZ_GUA[g.n][0]+' · '+(g.east?'Đông':'Tây')+' tứ mệnh · '+(match?'Cùng nhóm mệnh–trạch':'Khác nhóm mệnh–trạch'):'Chưa chọn giới tính/năm sinh hợp lệ')+'</p><p><b>Hướng mặt nhà so với mệnh:</b> '+(g?fsBatStar(g.n,q.fd):'—')+'; <b>hướng mặt nhà so với trạch:</b> '+fsBatStar(q.house,q.fd)+'.</p><p><b>Tuổi:</b> '+(b===null?'Chưa có năm hợp lệ':BRANCHES[b]+' · hướng '+(ageFace||'không trùng/xung sơn địa chi')+' · tọa '+(ageSit||'không trùng/xung sơn địa chi'))+'.</p><p>Quy tắc loại trừ theo yêu cầu: hướng mặt nhà trùng địa chi tuổi hoặc xung đối chiếu, và hướng gần ranh. Đây là bộ lọc tham khảo; không phải khẳng định gây hại hoặc căn cứ sửa nhà.</p></div>';
+      const candidates=fsCandidateList(g,b,tol);
+      lhEl('fsCandidates').innerHTML='<div class="cal-info"><b>Gợi ý tâm sơn để khảo sát theo nhóm mệnh–trạch</b><div class="fs-list">'+(g?candidates.map(x=>'<span class="'+(fsGood(x.star)?'fs-good':'')+'">'+x.name+' '+x.q.a+'° · '+x.star+'</span>').join(''):'Chọn năm và giới tính.')+'</div><p class="cal-muted">Đã bỏ tâm sơn hướng mặt nhà trùng/xung tuổi; chỉ lọc theo tọa cùng nhóm. Màu xanh là hướng mặt nhà thuộc bốn hướng mệnh quái. Không xếp hạng hay tự chọn đất; cần kiểm tra thực địa.</p></div>';
+      fsRenderRemedy(phi);
+    }
+    const fsOldAll=renderAll,fsOldSwitch=switchTab;
+    renderAll=function(){fsOldAll();if(state.activeTab==='feng')renderFeng();};
+    switchTab=function(tab){if(tab!=='feng'&&fsSensorActive){fsSensorActive=false;lhEl('fsSensor').textContent='Đo thử bằng cảm biến điện thoại';}fsOldSwitch(tab);if(tab==='feng')renderFeng();};
+    function fsSensorEvent(e){
+      if(!fsSensorActive||state.activeTab!=='feng'||Date.now()-fsSensorLast<500)return;
+      let heading=null,source='';
+      if(Number.isFinite(e.webkitCompassHeading)&&e.webkitCompassHeading>=0){heading=e.webkitCompassHeading;source='webkitCompassHeading';}
+      else if(e.absolute===true&&Number.isFinite(e.alpha)){heading=fsNorm(360-e.alpha);source='absolute orientation';}
+      if(heading===null)return;
+      fsSensorLast=Date.now();
+      const val=fsNorm(Math.round(heading*10)/10);
+      lhEl('fsBearing').value=String(val);lhEl('fsRange').value=String(val);
+      lhEl('fsSensorInfo').textContent='Cảm biến '+source+' · '+val.toFixed(1)+'°. Giữ điện thoại nằm ngang, đầu máy hướng ra mặt nhà, ở chế độ dọc; tránh thép, nam châm và đo nhiều lần. Chưa hiệu chỉnh từ sai.';
+      renderFeng();
+    }
+    window.addEventListener('DOMContentLoaded',()=>{
+      lhEl('tabFeng').addEventListener('click',()=>switchTab('feng'));
+      lhEl('fsModes').querySelectorAll('button').forEach(btn=>btn.onclick=()=>{fsMode=btn.dataset.fsMode;renderFeng();});
+      for(const id of ['fsYear','fsSex','fsPeriod','fsBatLayer','fsTolerance'])lhEl(id).addEventListener('change',renderFeng);
+      lhEl('fsBearing').addEventListener('change',()=>{lhEl('fsRange').value=lhEl('fsBearing').value;renderFeng();});
+      lhEl('fsRange').addEventListener('input',()=>{lhEl('fsBearing').value=lhEl('fsRange').value;renderFeng();});
+      lhEl('fsSensor').addEventListener('click',async()=>{
+        if(fsSensorActive){fsSensorActive=false;lhEl('fsSensor').textContent='Đo thử bằng cảm biến điện thoại';return;}
+        try{
+          if(!window.DeviceOrientationEvent)throw Error('Không hỗ trợ cảm biến hướng');
+          if(typeof DeviceOrientationEvent.requestPermission==='function'&&await DeviceOrientationEvent.requestPermission()!=='granted')throw Error('Chưa cấp quyền');
+          fsSensorActive=true;fsSensorLast=0;lhEl('fsSensor').textContent='Dừng đọc cảm biến';lhEl('fsSensorInfo').textContent='Chưa nhận hướng tuyệt đối. Nếu máy không cung cấp cảm biến phù hợp, dùng nhập tay.';
+        }catch(e){lhEl('fsSensorInfo').textContent='Không đọc được cảm biến: '+e.message+'. Dùng nhập tay.';}
+      });
+      window.addEventListener('deviceorientationabsolute',fsSensorEvent);window.addEventListener('deviceorientation',fsSensorEvent);
     });
 
   </script>
