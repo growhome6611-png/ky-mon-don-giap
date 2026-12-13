@@ -141,11 +141,28 @@
     <div id="calMonthTerms"></div>
   </div>
   <div class="cal-panel">
-    <h2>Trái Đất · Mặt Trời · 24 tiết khí</h2>
+    <h2>Thiên văn · Mặt Trời và Mặt Trăng</h2>
+    <div class="astro-modes" id="astroModes" role="group" aria-label="Chọn sơ đồ thiên văn">
+      <button type="button" data-astro="sun" aria-pressed="true">Trái Đất – Mặt Trời</button>
+      <button type="button" data-astro="moon" aria-pressed="false">Trái Đất – Mặt Trăng</button>
+    </div>
+    <div id="astroSunPanel">
     <p class="cal-muted">Chọn ngày và giờ ở đầu ứng dụng để cập nhật vị trí. Góc nhìn từ phía bắc mặt phẳng hoàng đạo; đây là sơ đồ quỹ đạo năm, không phải hình ảnh bầu trời theo hướng la bàn.</p>
     <div id="calOrbit"></div>
     <div id="calSunInfo"></div>
-    <p class="cal-muted">Vòng tròn biểu diễn quỹ đạo giản lược, kích thước và khoảng cách không theo tỷ lệ. Kinh độ Mặt Trời tính biểu kiến từ Trái Đất; vị trí Trái Đất vẽ đối diện 180°. Thời điểm giao tiết tính xấp xỉ bằng thuật toán thiên văn hiện có, có thể chênh với lịch thiên văn chuẩn. Lịch âm Việt Nam UTC+7; chưa xét các múi giờ khác.</p>
+    <label class="cal-muted" style="display:flex;align-items:center;gap:8px;padding:6px 0"><input type="checkbox" id="astroExaggerate" checked> Phóng đại độ lệch tâm elip để dễ học</label>
+    <p class="cal-muted">Mặt Trời nằm tại một tiêu điểm. Vị trí Trái Đất tính đối diện kinh độ Mặt Trời 180°. Quỹ đạo vẽ gần đúng, kích thước không theo tỷ lệ. Thời điểm giao tiết là kết quả thiên văn xấp xỉ.</p></div>
+    <div id="astroMoonPanel" hidden>
+      <p class="cal-muted">Góc nhìn từ phía bắc hoàng đạo; Mặt Trời ở bên trái, ánh sáng chiếu từ trái sang phải. Mặt Trăng chuyển động quanh Trái Đất; quỹ đạo elip được phóng đại để dễ quan sát.</p>
+      <div id="astroMoonOrbit"></div>
+      <div id="astroMoonInfo"></div>
+      <div id="astroMoonEvents"></div>
+      <p class="cal-muted">Hình pha trăng là sơ đồ lý tưởng, không phải hướng đĩa trăng nhìn từ một địa điểm. Quỹ đạo nghiêng khoảng 5,15° so với hoàng đạo; hình chiếu 2D không thể hiện hết độ nghiêng. Khoảng cách và pha tính xấp xỉ từ tọa độ địa tâm, không dùng để dự báo nhật/nguyệt thực.</p>
+    </div>
+    <div class="astro-nav"><button type="button" id="astroPrevDay">‹ 1 ngày</button><button type="button" id="astroNow">Hiện tại</button><button type="button" id="astroNextDay">1 ngày ›</button></div>
+    <label class="cal-muted" for="astroDay">Thay đổi ngày trong năm đang chọn</label><input id="astroDay" type="range" min="0" max="364" step="1" style="width:100%;accent-color:#9f2d20">
+    <p class="cal-muted" id="astroDate"></p>
+    <p class="cal-muted">Nguồn thuật toán thiên văn xấp xỉ: <a href="https://www.stjarnhimlen.se/comp/ppcomp.html" target="_blank" rel="noopener" style="text-decoration:underline">Paul Schlyter – Computing planetary positions</a>. Đối chiếu các pha chính: <a href="https://aa.usno.navy.mil/data/MoonPhases" target="_blank" rel="noopener" style="text-decoration:underline">US Naval Observatory</a>. Lịch âm và giờ hiển thị UTC+7.</p>
   </div>
 </section>
 <style>
@@ -167,7 +184,14 @@
 .cal-muted{font-size:11px;color:#57534e;line-height:1.6;margin:6px 0}
 .cal-info{border:1px solid #e7e5e4;background:#fafaf9;border-radius:10px;padding:9px;margin-top:9px;font-size:13px;line-height:1.65}
 .cal-info p{margin:4px 0}.cal-info button{display:block;width:100%;text-align:left;padding:7px 0;border-bottom:1px solid #e7e5e4;font-size:12px}
-#calOrbit svg{width:100%;height:auto;max-width:620px;display:block;margin:auto}
+#calOrbit svg,#astroMoonOrbit svg{width:100%;height:auto;max-width:620px;display:block;margin:auto}
+.astro-modes,.astro-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0}
+.astro-nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+.astro-modes button,.astro-nav button{padding:9px 3px;font-size:12px;line-height:1.3;border:1px solid #d6d3d1;border-radius:8px;background:#fff}
+.astro-modes button[aria-pressed=true]{color:#781e19;border-color:#9f2d20;background:#fff7ed;font-weight:700}
+#astroSunPanel[hidden],#astroMoonPanel[hidden]{display:none!important}
+.astro-phase{display:flex;align-items:center;gap:12px;margin:8px 0}.astro-phase svg{width:86px;flex:none}
+.astro-events button{padding:8px 0;border-bottom:1px solid #e7e5e4;width:100%;display:block;text-align:left;font-size:12px}
 @media(max-width:380px){.cal-day b{font-size:17px}.cal-day small{font-size:10px}.cal-day{min-height:65px}.cal-day em{font-size:8px}}
 </style>
 <section id="viewBazi" class="hidden" style="min-width:0">
@@ -1742,6 +1766,150 @@
       lhEl('calNext').addEventListener('click',()=>calMove(1));
       lhEl('calToday').addEventListener('click',()=>{calBrowse=calMonthOf(calTodayIso());calSelect(calTodayIso());});
       lhEl('calJump').addEventListener('change',e=>{if(/^\d{4}-\d{2}$/.test(e.target.value)&&e.target.value>='1900-01'&&e.target.value<='2100-12'){calBrowse=e.target.value;renderCalendar();}});
+    });
+
+
+    // Low-precision solar/lunar ephemeris (Schlyter orbital elements and perturbations).
+    const AST_R=Math.PI/180,AST_AU=149597870.7,AST_ER=6378.137;
+    const astSin=x=>Math.sin(x*AST_R),astCos=x=>Math.cos(x*AST_R),astNorm=x=>CAL_MOD(x,360);
+    const astSigned=x=>CAL_MOD(x+180,360)-180;
+    const astAtan=(y,x)=>Math.atan2(y,x)/AST_R;
+    function astKepler(m,e){
+      const M=astNorm(m)*AST_R;
+      let E=M;
+      for(let i=0;i<10;i++)E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));
+      return E;
+    }
+    function astSolarOrbit(ms){
+      const d=calJD(ms)-2451543.5,w=astNorm(282.9404+4.70935e-5*d),e=0.016709-1.151e-9*d,M=astNorm(356.047+0.9856002585*d),E=astKepler(M,e);
+      return {d,w,e,M,r:1-e*Math.cos(E),peri:astNorm(w+180)};
+    }
+    function astMoon(ms){
+      const sol=astSolarOrbit(ms),d=sol.d,N=astNorm(125.1228-.0529538083*d),i=5.1454,w=astNorm(318.0634+.1643573223*d),M=astNorm(115.3654+13.0649929509*d),e=.0549,a=60.2666;
+      const E=astKepler(M,e),x=a*(Math.cos(E)-e),y=a*Math.sqrt(1-e*e)*Math.sin(E),v=astAtan(y,x),r=Math.hypot(x,y);
+      const u=v+w,X=r*(astCos(N)*astCos(u)-astSin(N)*astSin(u)*astCos(i)),Y=r*(astSin(N)*astCos(u)+astCos(N)*astSin(u)*astCos(i)),Z=r*astSin(u)*astSin(i);
+      const Lm=astNorm(M+w+N),Ls=astNorm(sol.M+sol.w),D=astNorm(Lm-Ls),F=astNorm(Lm-N),S=sol.M;
+      const lon=astNorm(astAtan(Y,X)-1.274*astSin(M-2*D)+.658*astSin(2*D)-.186*astSin(S)-.059*astSin(2*M-2*D)-.057*astSin(M-2*D+S)+.053*astSin(M+2*D)+.046*astSin(2*D-S)+.041*astSin(M-S)-.035*astSin(D)-.031*astSin(M+S)-.015*astSin(2*F-2*D)+.011*astSin(M-4*D));
+      const lat=astAtan(Z,Math.hypot(X,Y))-.173*astSin(F-2*D)-.055*astSin(M-F-2*D)-.046*astSin(M+F-2*D)+.033*astSin(F+2*D)+.017*astSin(2*M+F);
+      const distance=(r-.58*astCos(M-2*D)-.46*astCos(2*D))*AST_ER;
+      const sun=calDeg(ms),angle=astNorm(lon-sun),elong=Math.acos(Math.max(-1,Math.min(1,astCos(angle)*astCos(lat))));
+      const sr=sol.r*AST_AU;
+      const phase=Math.atan2(sr*Math.sin(elong),distance-sr*Math.cos(elong));
+      const light=(1+Math.cos(phase))*50;
+      return {lon,lat,distance,angle,elong:elong/AST_R,light,peri:astNorm(N+w),e,i};
+    }
+    const AST_PHASES=['Sóc · Trăng non','Trăng lưỡi liềm đầu tháng','Thượng huyền','Trăng khuyết đầu tháng','Vọng · Trăng tròn','Trăng khuyết cuối tháng','Hạ huyền','Trăng lưỡi liềm cuối tháng'];
+    const AST_MAJOR=['Sóc','Thượng huyền','Vọng','Hạ huyền'];
+    function astPhaseEvents(start,end){
+      const step=6*3600000,out=[];
+      let a=start,raw=astMoon(a).angle,unwrapped=raw;
+      while(a<end){
+        const b=Math.min(a+step,end),nextRaw=astMoon(b).angle,next=unwrapped+astSigned(nextRaw-raw);
+        for(let k=Math.floor(unwrapped/90)+1;k<=Math.floor(next/90);k++){
+          const target=astNorm(k*90);
+          let lo=a,hi=b;
+          for(let j=0;j<24;j++){
+            const mid=(lo+hi)/2;
+            if(astSigned(astMoon(mid).angle-target)<0)lo=mid;else hi=mid;
+          }
+          const ms=(lo+hi)/2;
+          out.push({ms,index:CAL_MOD(k,4),name:AST_MAJOR[CAL_MOD(k,4)]});
+        }
+        a=b;raw=nextRaw;unwrapped=next;
+      }
+      return out;
+    }
+    let astroMode='sun',astroExaggerated=true,astroEventCache=null;
+    function astEventsNear(ms){
+      const key=new Date(ms+7*3600000).toISOString().slice(0,7);
+      if(!astroEventCache||astroEventCache.key!==key){
+        const month=Date.parse(key+'-01T00:00:00+07:00');
+        astroEventCache={key,events:astPhaseEvents(month-35*CAL_DAY,month+70*CAL_DAY)};
+      }
+      return astroEventCache.events;
+    }
+    function astEscape(n){return Number(n).toFixed(2);}
+    function astPolar(cx,cy,a,e,peri,lon){
+      const r=a*(1-e*e)/(1+e*astCos(lon-peri));
+      return [cx+r*astCos(lon),cy-r*astSin(lon)];
+    }
+    // Elipse is drawn about its center, with the selected body at its focus.
+    function astEllipse(cx,cy,a,e,peri){
+      const x=cx-a*e*astCos(peri),y=cy+a*e*astSin(peri),b=a*Math.sqrt(1-e*e);
+      return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" transform="rotate('+(-peri)+' '+x+' '+y+')" fill="none" stroke="#9cb8d0" stroke-width="1.5"/>';
+    }
+    const astText=(x,y,t,color='#e2e8f0',size=10)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="middle" fill="'+color+'" font-size="'+size+'">'+t+'</text>';
+    const astLine=(a,b,stroke='#64748b',dash='')=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+stroke+'" stroke-width="1.5" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>';
+    const astSvgOpen=(label)=>'<svg viewBox="0 0 420 420" role="img" aria-label="'+label+'" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="420" rx="16" fill="#102437"/>';
+    const astEarthIcon=(x,y,r=14)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#2563eb" stroke="#bfdbfe" stroke-width="1.2"/><path transform="translate('+x+' '+y+') scale('+r/14+')" d="M-7 -8 L2 -12 L10 -6 L5 0 L9 7 L1 11 L-6 4 L-12 1 Z" fill="#86efac"/>';
+    function astSunSvg(info){
+      const sol=astSolarOrbit(info.ms),cx=210,cy=210,a=112,e=astroExaggerated?.18:sol.e,peri=sol.peri;
+      const p=lon=>astPolar(cx,cy,a,e,peri,lon);
+      const ep=p(info.earth),focus2=[cx-2*a*e*astCos(peri),cy+2*a*e*astSin(peri)];
+      const ticks=Array.from({length:24},(_,i)=>{
+        const theta=astNorm(i*15+180),on=p(theta),r=Math.hypot(on[0]-cx,on[1]-cy),a1=[cx+(r+4)*astCos(theta),cy-(r+4)*astSin(theta)],b=[cx+(r+10)*astCos(theta),cy-(r+10)*astSin(theta)];
+        const label=[cx+157*astCos(theta),cy-157*astSin(theta)];
+        return astLine(a1,b,i%6===0?'#fbbf24':'#94a3b8')+astText(label[0],label[1],calTerm(i*15).name,i%6===0?'#fde68a':'#e2e8f0',9.3);
+      }).join('');
+      return astSvgOpen('Quỹ đạo elip Trái Đất qua 24 tiết khí')+astEllipse(cx,cy,a,e,peri)+ticks+astLine(p(peri),p(peri+180),'#64748b','3 4')+astLine([cx,cy],ep,'#fbbf24','5 5')+
+        '<circle cx="'+focus2[0]+'" cy="'+focus2[1]+'" r="2.2" fill="#94a3b8"/><circle cx="'+cx+'" cy="'+cy+'" r="25" fill="#fbbf24"/><circle cx="'+cx+'" cy="'+cy+'" r="30" fill="none" stroke="#fbbf24" opacity=".4"/>'+
+        astText(cx,cy+37,'Mặt Trời','#fde68a',11)+astEarthIcon(ep[0],ep[1])+astText(ep[0],ep[1]+25,'Trái Đất','#dbeafe',11)+astText(210,20,'Quỹ đạo năm · '+(astroExaggerated?'elip phóng đại':'độ lệch tâm thực'))+
+        astText(210,400,'Mỗi tiết cách nhau 15° kinh độ Mặt Trời','#cbd5e1',10)+'</svg>';
+    }
+    function astMoonSvg(m,sol){
+      // Rotate the whole geocentric system so the Sun is always left.
+      const cx=210,cy=200,a=107,e=.15,peri=astNorm(m.peri-sol+180),theta=astNorm(m.angle+180);
+      const p=lon=>astPolar(cx,cy,a,e,peri,lon),pos=p(theta);
+      let rays='';
+      for(let y=88;y<=312;y+=44)rays+='<path d="M17 '+y+' H45 l-6 -4 m6 4 l-6 4" fill="none" stroke="#fbbf24" stroke-width="1.5"/>';
+      const labels=[[180,'Sóc'],[270,'Thượng huyền'],[0,'Vọng'],[90,'Hạ huyền']].map(([deg,t])=>{const pt=[cx+154*astCos(deg),cy-154*astSin(deg)];return astText(pt[0],pt[1],t,'#dbeafe',11);}).join('');
+      const ghost=Array.from({length:8},(_,i)=>{const q=p(i*45);return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="5" fill="#64748b" opacity=".65"/>';}).join('');
+      return astSvgOpen('Mặt Trăng chuyển động quanh Trái Đất')+rays+astEllipse(cx,cy,a,e,peri)+ghost+labels+astLine([cx,cy],pos,'#dbeafe','4 4')+astEarthIcon(cx,cy,27)+astText(cx,cy+39,'Trái Đất','#dbeafe',11)+
+        '<g transform="translate('+pos[0]+' '+pos[1]+')"><circle r="14" fill="#475569" stroke="#dbeafe"/><path d="M0 -14 A14 14 0 0 0 0 14 Z" fill="#e2e8f0"/></g>'+astText(pos[0],pos[1]+24,'Mặt Trăng','#fff',11)+
+        astText(210,20,'Quỹ đạo Mặt Trăng · hình chiếu giản lược')+astText(210,398,'Ánh sáng Mặt Trời từ trái sang phải','#fde68a',10)+'</svg>';
+    }
+    function astPhaseDisc(m){
+      const lit=Math.max(0,Math.min(1,m.light/100)),r=37,cx=40,cy=40,k=1-2*lit,rx=Math.max(.001,r*Math.abs(k));
+      const waxing=m.angle<180;
+      // Idealized view: waxing lit on right, waning lit on left.
+      const outer=waxing?1:0,inner=waxing?(k>=0?0:1):(k>=0?1:0);
+      const path='M40 3 A37 37 0 0 '+outer+' 40 77 A'+rx+' 37 0 0 '+inner+' 40 3 Z';
+      return '<svg viewBox="0 0 80 80" role="img" aria-label="Đĩa trăng được chiếu sáng '+lit.toFixed(2)+'"><circle cx="40" cy="40" r="37" fill="#273444" stroke="#94a3b8"/><path d="'+path+'" fill="#e2e8f0"/></svg>';
+    }
+    function renderAstro(){
+      const info=calSolarInfo(state.date,state.time),sol=astSolarOrbit(info.ms),m=astMoon(info.ms),events=astEventsNear(info.ms);
+      const previous=events.filter(e=>e.index===0&&e.ms<=info.ms).at(-1),next=events.find(e=>e.ms>info.ms),age=previous?(info.ms-previous.ms)/CAL_DAY:null;
+      const phase=AST_PHASES[Math.round(m.angle/45)%8];
+      lhEl('astroSunPanel').hidden=astroMode!=='sun';lhEl('astroMoonPanel').hidden=astroMode!=='moon';
+      lhEl('astroModes').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.astro===astroMode)));
+      lhEl('calOrbit').innerHTML=astSunSvg(info);
+      lhEl('calSunInfo').insertAdjacentHTML('beforeend','<div class="cal-info"><b>Khoảng cách Trái Đất – Mặt Trời:</b> '+(sol.r*AST_AU/1e6).toFixed(2)+' triệu km ('+sol.r.toFixed(4)+' AU).<p>Độ lệch tâm '+sol.e.toFixed(5)+' · Cận nhật xấp xỉ '+((1-sol.e)*AST_AU/1e6).toFixed(2)+' triệu km · Viễn nhật '+((1+sol.e)*AST_AU/1e6).toFixed(2)+' triệu km.</p></div>');
+      lhEl('astroMoonOrbit').innerHTML=astMoonSvg(m,info.lambda);
+      const [y,mo,d]=state.date.split('-').map(Number),l=lhLunar(y,mo,d);
+      lhEl('astroMoonInfo').innerHTML='<div class="cal-info"><div class="astro-phase">'+astPhaseDisc(m)+'<div><b>'+phase+'</b><p>Độ chiếu sáng: '+m.light.toFixed(1)+'%</p><p>Tuổi trăng: '+(age===null?'—':age.toFixed(2)+' ngày')+'</p></div></div><p>Âm lịch: '+l.day+'/'+l.month+(l.leap?' nhuận':'')+'/'+l.year+'</p><p>Khoảng cách địa tâm: '+Math.round(m.distance).toLocaleString('vi-VN')+' km.</p><p>Kinh độ Mặt Trăng: '+m.lon.toFixed(2)+'° · Vĩ độ: '+m.lat.toFixed(2)+'°</p><p>Chênh kinh độ Mặt Trăng – Mặt Trời: '+m.angle.toFixed(2)+'° · Góc ly giác: '+m.elong.toFixed(2)+'°.</p>'+(next?'<p><b>Pha chính tiếp theo:</b> '+next.name+' · '+calFmt(next.ms)+' (UTC+7, xấp xỉ).</p>':'')+'</div>';
+      const month=calMonthOf(state.date),monthEvents=events.filter(e=>calFmt(e.ms).slice(0,7)===month);
+      lhEl('astroMoonEvents').innerHTML='<div class="cal-info astro-events"><b>Các pha chính trong tháng '+month.slice(5)+'/'+month.slice(0,4)+'</b>'+monthEvents.map(e=>{
+        const t=calFmt(Math.round(e.ms/60000)*60000);
+        return '<button type="button" data-astro-date="'+t.slice(0,10)+'" data-astro-time="'+t.slice(11,16)+'">'+e.name+' · '+t+' (UTC+7) ›</button>';
+      }).join('')+'<p class="cal-muted">Chạm một mốc để chuyển tới ngày giờ đó. Giờ pha tính xấp xỉ.</p></div>';
+      lhEl('astroMoonEvents').querySelectorAll('button').forEach(b=>b.onclick=()=>calSelect(b.dataset.astroDate,b.dataset.astroTime));
+      const start=Date.UTC(y,0,1),day=(Date.UTC(y,mo-1,d)-start)/CAL_DAY,range=lhEl('astroDay');
+      range.max=String((Date.UTC(y+1,0,1)-start)/CAL_DAY-1);range.value=String(day);
+      lhEl('astroDate').textContent='Ngày đang xem: '+state.date+' · '+state.time+' (UTC+7)';
+    }
+    const astroOldCalendar=renderCalendar;
+    renderCalendar=function(){astroOldCalendar();if(lhEl('calGrid').innerHTML&&lhEl('calSunInfo').innerHTML)renderAstro();};
+    function astroShiftDay(delta){
+      const next=calIso(new Date(Date.parse(state.date+'T00:00:00Z')+delta*CAL_DAY));
+      if(next>='1900-01-01'&&next<='2100-12-31')calSelect(next);
+    }
+    window.addEventListener('DOMContentLoaded',()=>{
+      lhEl('astroModes').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{astroMode=b.dataset.astro;renderCalendar();}));
+      lhEl('astroExaggerate').addEventListener('change',e=>{astroExaggerated=e.target.checked;renderCalendar();});
+      lhEl('astroPrevDay').addEventListener('click',()=>astroShiftDay(-1));
+      lhEl('astroNextDay').addEventListener('click',()=>astroShiftDay(1));
+      lhEl('astroNow').addEventListener('click',()=>{const t=new Date(Date.now()+7*3600000).toISOString();calSelect(t.slice(0,10),t.slice(11,16));});
+      lhEl('astroDay').addEventListener('input',e=>{const y=Number(state.date.slice(0,4));calSelect(calIso(new Date(Date.UTC(y,0,1)+Number(e.target.value)*CAL_DAY)));});
     });
 
   </script>
