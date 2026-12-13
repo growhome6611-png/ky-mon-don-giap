@@ -1,0 +1,963 @@
+```html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kỳ Môn Độn Giáp — Tra Cứu &amp; Lập Bàn Thời Gia</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8f5ef;
+      color: #1f2421;
+    }
+    .font-serif-title {
+      font-family: 'Noto Serif', Georgia, serif;
+    }
+    .palace-card {
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .palace-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px -4px rgba(31, 36, 33, 0.1);
+    }
+    .palace-active {
+      border-color: #9f2d20 !important;
+      box-shadow: 0 0 0 2px rgba(159, 45, 32, 0.2), 0 8px 20px -6px rgba(159, 45, 32, 0.18) !important;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #efe9dc;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c8beaa;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-200 selection:text-stone-900">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+
+    <!-- Header -->
+    <header class="bg-white/90 backdrop-blur border border-stone-200/90 rounded-2xl p-4 sm:p-5 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-red-900 text-amber-100 shadow-sm">
+              <i data-lucide="compass" class="w-5 h-5"></i>
+            </span>
+            <div>
+              <h1 class="font-serif-title text-xl sm:text-2xl font-bold text-stone-900 tracking-tight">
+                Kỳ Môn Độn Giáp
+              </h1>
+              <p class="text-xs sm:text-sm text-stone-500">
+                Thời Gia Kỳ Môn · Chuyển Bàn · Phép Sách Bổ (Chai Bu)
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Date / Time Controls -->
+        <div class="flex flex-wrap items-end gap-2.5">
+          <div>
+            <label for="dateInput" class="block text-[11px] font-medium text-stone-500 uppercase tracking-wider mb-1">Ngày dương lịch</label>
+            <input id="dateInput" type="date" class="px-3 py-2 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-800/30 focus:border-red-800" />
+          </div>
+          <div>
+            <label for="timeInput" class="block text-[11px] font-medium text-stone-500 uppercase tracking-wider mb-1">Giờ</label>
+            <input id="timeInput" type="time" class="px-3 py-2 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-800/30 focus:border-red-800" />
+          </div>
+          <div>
+            <label for="lonInput" class="block text-[11px] font-medium text-stone-500 uppercase tracking-wider mb-1">Kinh độ (Giờ mặt trời)</label>
+            <select id="lonInput" class="px-3 py-2 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-800/30 focus:border-red-800">
+              <option value="105">Giờ chuẩn UTC+7 (105.0°E)</option>
+              <option value="105.85">Hà Nội / Nam Định (105.85°E)</option>
+              <option value="108.20">Đà Nẵng (108.20°E)</option>
+              <option value="106.66">TP. Hồ Chí Minh (106.66°E)</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="prevHourBtn" type="button" title="Canh giờ trước (-2 giờ)" class="px-2.5 py-2 text-sm font-medium bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 rounded-xl transition flex items-center gap-1">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              <span class="hidden sm:inline">2h</span>
+            </button>
+            <button id="nowBtn" type="button" class="px-3 py-2 text-sm font-medium bg-red-900 hover:bg-red-800 text-amber-50 rounded-xl transition shadow-sm flex items-center gap-1.5">
+              <i data-lucide="clock" class="w-4 h-4"></i>
+              <span>Hiện tại</span>
+            </button>
+            <button id="nextHourBtn" type="button" title="Canh giờ sau (+2 giờ)" class="px-2.5 py-2 text-sm font-medium bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 rounded-xl transition flex items-center gap-1">
+              <span class="hidden sm:inline">2h</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Pillar & Bureau Strip -->
+      <div id="summaryStrip" class="mt-4 pt-4 border-t border-stone-200/80 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex flex-wrap items-center justify-between gap-2">
+      <div class="inline-flex bg-stone-200/70 p-1 rounded-xl border border-stone-300/60">
+        <button id="tabChart" type="button" class="px-3.5 py-1.5 text-sm font-medium rounded-lg transition bg-white text-stone-900 shadow-sm">
+          Bàn Kỳ Môn &amp; Luận Giải
+        </button>
+        <button id="tabDayHours" type="button" class="px-3.5 py-1.5 text-sm font-medium rounded-lg transition text-stone-600 hover:text-stone-900">
+          12 Canh Giờ Trong Ngày
+        </button>
+        <button id="tabGlossary" type="button" class="px-3.5 py-1.5 text-sm font-medium rounded-lg transition text-stone-600 hover:text-stone-900">
+          Tra Cứu Bát Môn · Tinh · Thần
+        </button>
+      </div>
+
+      <div id="alertBanner" class="hidden text-xs font-medium px-3 py-1.5 rounded-xl border"></div>
+    </nav>
+
+    <!-- View 1: Main Chart + Details -->
+    <section id="viewChart" class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+      <!-- Left: 3x3 Lạc Thư Chart -->
+      <div class="xl:col-span-7 bg-white border border-stone-200 rounded-2xl p-3 sm:p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-base font-semibold text-stone-900 flex items-center gap-2">
+              <span>Cửu Cung Kỳ Môn Bàn</span>
+              <span id="chartModeBadge" class="text-xs font-medium px-2 py-0.5 rounded-full bg-amber-100 text-amber-900"></span>
+            </h2>
+            <p class="text-xs text-stone-500 mt-0.5">Quy ước truyền thống: Nam ở trên · Bắc ở dưới · Đông bên trái · Tây bên phải. Nhấn vào từng cung để xem chi tiết.</p>
+          </div>
+          <div class="flex items-center gap-2 text-[11px] text-stone-600">
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-600"></span>Cát môn</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Bình</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-600"></span>Hung môn</span>
+          </div>
+        </div>
+
+        <div id="palaceGrid" class="grid grid-cols-3 gap-2 sm:gap-3"></div>
+      </div>
+
+      <!-- Right: Palace Inspector & Best Directions -->
+      <div class="xl:col-span-5 space-y-5">
+        <!-- Best Directions Ranking -->
+        <div class="bg-white border border-stone-200 rounded-2xl p-4 sm:p-5 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 class="text-base font-semibold text-stone-900 flex items-center gap-2">
+              <i data-lucide="navigation" class="w-4 h-4 text-red-800"></i>
+              <span>Gợi Ý Hướng Xuất Hành &amp; Làm Việc</span>
+            </h2>
+            <span class="text-xs text-stone-500">Xếp hạng 8 hướng</span>
+          </div>
+          <div id="directionRanking" class="space-y-2"></div>
+        </div>
+
+        <!-- Selected Palace Inspector -->
+        <div id="palaceInspector" class="bg-white border border-stone-200 rounded-2xl p-4 sm:p-5 shadow-sm"></div>
+      </div>
+    </section>
+
+    <!-- View 2: 12 Hours in the Selected Day -->
+    <section id="viewDayHours" class="hidden bg-white border border-stone-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-base font-semibold text-stone-900">Tổng Quan 12 Canh Giờ Trong Ngày</h2>
+          <p class="text-xs text-stone-500">Nhấn vào bất kỳ canh giờ nào để mở bàn Kỳ Môn chi tiết cho khung giờ đó.</p>
+        </div>
+        <div id="dayHoursHeaderInfo" class="text-xs font-medium text-stone-600 bg-stone-100 px-3 py-1.5 rounded-xl"></div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-stone-200 text-xs text-stone-500 uppercase">
+              <th class="py-2.5 px-3">Canh giờ</th>
+              <th class="py-2.5 px-3">Can Chi</th>
+              <th class="py-2.5 px-3">Cục</th>
+              <th class="py-2.5 px-3">Trực Phù / Sử</th>
+              <th class="py-2.5 px-3">Hướng tốt nhất</th>
+              <th class="py-2.5 px-3">Trạng thái</th>
+            </tr>
+          </thead>
+          <tbody id="dayHoursBody" class="divide-y divide-stone-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- View 3: Reference Glossary -->
+    <section id="viewGlossary" class="hidden grid grid-cols-1 md:grid-cols-3 gap-4"></section>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. ASTRONOMY & CALENDAR ENGINE (Julian Day, Solar Longitude, Can Chi)
+    // =========================================================================
+    const STEMS = ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý'];
+    const BRANCHES = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
+    const RING_STEMS = ['Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý', 'Đinh', 'Bính', 'Ất'];
+    const OUTER_RING = [1, 8, 3, 4, 9, 2, 7, 6]; // Clockwise Luoshu outer ring
+
+    const SOLAR_TERMS = [
+      { deg: 315, name: 'Lập Xuân', yang: true, c: [8, 5, 2], monthBranch: 2 },
+      { deg: 330, name: 'Vũ Thủy', yang: true, c: [9, 6, 3], monthBranch: 2 },
+      { deg: 345, name: 'Kinh Trập', yang: true, c: [1, 7, 4], monthBranch: 3 },
+      { deg: 0,   name: 'Xuân Phân', yang: true, c: [3, 9, 6], monthBranch: 3 },
+      { deg: 15,  name: 'Thanh Minh', yang: true, c: [4, 1, 7], monthBranch: 4 },
+      { deg: 30,  name: 'Cốc Vũ', yang: true, c: [5, 2, 8], monthBranch: 4 },
+      { deg: 45,  name: 'Lập Hạ', yang: true, c: [4, 1, 7], monthBranch: 5 },
+      { deg: 60,  name: 'Tiểu Mãn', yang: true, c: [5, 2, 8], monthBranch: 5 },
+      { deg: 75,  name: 'Mang Chủng', yang: true, c: [6, 3, 9], monthBranch: 6 },
+      { deg: 90,  name: 'Hạ Chí', yang: false, c: [9, 3, 6], monthBranch: 6 },
+      { deg: 105, name: 'Tiểu Thử', yang: false, c: [8, 2, 5], monthBranch: 7 },
+      { deg: 120, name: 'Đại Thử', yang: false, c: [7, 1, 4], monthBranch: 7 },
+      { deg: 135, name: 'Lập Thu', yang: false, c: [2, 5, 8], monthBranch: 8 },
+      { deg: 150, name: 'Xử Thử', yang: false, c: [1, 4, 7], monthBranch: 8 },
+      { deg: 165, name: 'Bạch Lộ', yang: false, c: [9, 3, 6], monthBranch: 9 },
+      { deg: 180, name: 'Thu Phân', yang: false, c: [7, 1, 4], monthBranch: 9 },
+      { deg: 195, name: 'Hàn Lộ', yang: false, c: [6, 9, 3], monthBranch: 10 },
+      { deg: 210, name: 'Sương Giáng', yang: false, c: [5, 8, 2], monthBranch: 10 },
+      { deg: 225, name: 'Lập Đông', yang: false, c: [6, 9, 3], monthBranch: 11 },
+      { deg: 240, name: 'Tiểu Tuyết', yang: false, c: [5, 8, 2], monthBranch: 11 },
+      { deg: 255, name: 'Đại Tuyết', yang: false, c: [4, 7, 1], monthBranch: 0 },
+      { deg: 270, name: 'Đông Chí', yang: true, c: [1, 7, 4], monthBranch: 0 },
+      { deg: 285, name: 'Tiểu Hàn', yang: true, c: [2, 8, 5], monthBranch: 1 },
+      { deg: 300, name: 'Đại Hàn', yang: true, c: [3, 9, 6], monthBranch: 1 }
+    ];
+
+    const PALACE_INFO = {
+      1: { name: 'Khảm', dir: 'Bắc', element: 'Thủy', star: 'Thiên Bồng', door: 'Hưu Môn', desc: 'Chủ về trí tuệ, mưu lược, sự nghỉ ngơi và dòng chảy ẩn.' },
+      2: { name: 'Khôn', dir: 'Tây Nam', element: 'Thổ', star: 'Thiên Nhuế', door: 'Tử Môn', desc: 'Chủ về đất đai, bao dung, tích lũy nhưng cũng chỉ sự trì trệ.' },
+      3: { name: 'Chấn', dir: 'Đông', element: 'Mộc', star: 'Thiên Xung', door: 'Thương Môn', desc: 'Chủ về hành động nhanh, bứt phá, âm thanh và chấn động.' },
+      4: { name: 'Tốn', dir: 'Đông Nam', element: 'Mộc', star: 'Thiên Phụ', door: 'Đỗ Môn', desc: 'Chủ về văn thư, giáo dục, gió nhẹ và sự thâm nhập.' },
+      5: { name: 'Trung', dir: 'Trung Cung', element: 'Thổ', star: 'Thiên Cầm', door: 'Trung Cung', desc: 'Trung tâm điều phối khí trường, trong Chuyển Bàn ký gửi tại cung Khôn (2).' },
+      6: { name: 'Càn', dir: 'Tây Bắc', element: 'Kim', star: 'Thiên Tâm', door: 'Khai Môn', desc: 'Chủ về lãnh đạo, quý nhân, sự quyết đoán và mở mang.' },
+      7: { name: 'Đoài', dir: 'Tây', element: 'Kim', star: 'Thiên Trụ', door: 'Kinh Môn', desc: 'Chủ về khẩu thiệt, giao tiếp, kim khí và sự phân giải.' },
+      8: { name: 'Cấn', dir: 'Đông Bắc', element: 'Thổ', star: 'Thiên Nhậm', door: 'Sinh Môn', desc: 'Chủ về sinh trưởng, tài lộc, bất động sản và sự vững chãi.' },
+      9: { name: 'Ly', dir: 'Nam', element: 'Hỏa', star: 'Thiên Anh', door: 'Cảnh Môn', desc: 'Chủ về ánh sáng, danh tiếng, văn hóa, kế hoạch và thị giác.' }
+    };
+
+    const DOORS_META = {
+      'Khai Môn': { type: 'Cát', element: 'Kim', summary: 'Mở mang, khai trương, xin việc, gặp quý nhân, khởi sự công việc mới.' },
+      'Hưu Môn': { type: 'Cát', element: 'Thủy', summary: 'Nghỉ ngơi, hòa giải, cầu quý nhân, đàm phán ôn hòa, dưỡng sức.' },
+      'Sinh Môn': { type: 'Cát', element: 'Thổ', summary: 'Sinh sôi tài lộc, kinh doanh, buôn bán, xây dựng, đầu tư, cầu tài.' },
+      'Đỗ Môn': { type: 'Bình', element: 'Mộc', summary: 'Ẩn tàng, giữ bí mật, nghiên cứu kỹ thuật, phòng thủ; không hợp phô trương.' },
+      'Cảnh Môn': { type: 'Bình', element: 'Hỏa', summary: 'Văn thư, thi cử, truyền thông, tiệc tùng, ký kết; dễ có hư danh nếu khắc.' },
+      'Thương Môn': { type: 'Hung', element: 'Mộc', summary: 'Cạnh tranh, va chạm, đòi nợ, săn bắt; dễ hao tổn hoặc xung đột khi xuất hành.' },
+      'Kinh Môn': { type: 'Hung', element: 'Kim', summary: 'Lo âu, tranh biện, kiện tụng, thị phi; chỉ hợp làm diễn thuyết hoặc kiện cáo.' },
+      'Tử Môn': { type: 'Hung', element: 'Thổ', summary: 'Bế tắc, kết thúc, tang lễ, điếu phúng; bất lợi cho khởi sự và cầu tài.' }
+    };
+
+    const STARS_META = {
+      'Thiên Tâm': { type: 'Cát', element: 'Kim', summary: 'Y dược, mưu lược, lãnh đạo, giải quyết khủng hoảng.' },
+      'Thiên Nhậm': { type: 'Cát', element: 'Thổ', summary: 'Chậm mà chắc, điền trạch, nông nghiệp, tích lũy bền vững.' },
+      'Thiên Phụ': { type: 'Cát', element: 'Mộc', summary: 'Học vấn, văn hóa, sư trưởng giúp đỡ, thi cử, truyền đạt.' },
+      'Thiên Cầm': { type: 'Cát', element: 'Thổ', summary: 'Trung chính, điều hòa, có quý nhân che chở.' },
+      'Thiên Xung': { type: 'Bình', element: 'Mộc', summary: 'Quyết đoán, tốc độ, nhưng dễ nóng vội thiếu kiên nhẫn.' },
+      'Thiên Anh': { type: 'Bình', element: 'Hỏa', summary: 'Tài hoa, nhiệt huyết, nhưng dễ nóng nảy hoặc chuyện văn thư.' },
+      'Thiên Bồng': { type: 'Hung', element: 'Thủy', summary: 'Mưu tính lớn, mạo hiểm; dễ gặp trộm cắp, tiểu nhân hoặc gian nan.' },
+      'Thiên Nhuế': { type: 'Hung', element: 'Thổ', summary: 'Bệnh tật, sai sót, kết bè phái; hợp việc học hỏi hoặc khám chữa bệnh.' },
+      'Thiên Trụ': { type: 'Hung', element: 'Kim', summary: 'Phá hoại, khẩu thiệt, tranh chấp; hợp việc trấn áp hoặc diễn thuyết.' }
+    };
+
+    const DEITIES = ['Trực Phù', 'Đằng Xà', 'Thái Âm', 'Lục Hợp', 'Bạch Hổ', 'Huyền Vũ', 'Cửu Địa', 'Cửu Thiên'];
+    const DEITIES_META = {
+      'Trực Phù': { type: 'Cát', summary: 'Thần đứng đầu, che chở quý nhân, hóa giải hung họa.' },
+      'Thái Âm': { type: 'Cát', summary: 'Âm thầm trợ giúp, mưu kế kín đáo, nữ quý nhân.' },
+      'Lục Hợp': { type: 'Cát', summary: 'Hòa hợp, kết nối, hôn nhân, ký kết hợp tác.' },
+      'Cửu Địa': { type: 'Cát', summary: 'Vững chãi, phòng thủ, ẩn náu an toàn, lâu dài.' },
+      'Cửu Thiên': { type: 'Cát', summary: 'Bay cao, tiến công, khuếch trương thanh thế, đi xa.' },
+      'Đằng Xà': { type: 'Hung', summary: 'Hư ảo, lo âu, thay đổi thất thường, giấc mộng.' },
+      'Bạch Hổ': { type: 'Hung', summary: 'Cương mãnh, áp lực, tai nạn, xung đột hoặc hình thương.' },
+      'Huyền Vũ': { type: 'Hung', summary: 'Mờ ám, thất thoát, trộm cắp, lừa dối hoặc thiếu minh bạch.' }
+    };
+
+    const STEM_COMBO_NOTES = {
+      'Mậu+Bính': 'Thanh Long Phản Thủ — Đại cát, mưu sự hanh thông, quý nhân nâng đỡ.',
+      'Bính+Mậu': 'Phi Điểu Điệt Huyệt — Đại cát, công việc thuận lợi, dễ đạt thành tựu bất ngờ.',
+      'Ất+Bính': 'Kỳ Nghi Thuận Toại — Quý nhân tương trợ, tốt cho thăng tiến và giao dịch.',
+      'Bính+Ất': 'Nhật Nguyệt Tương Phùng — Cát lợi cho hợp tác, văn thư và danh tiếng.',
+      'Đinh+Mậu': 'Thanh Long Chuyển Quang — Tốt cho thăng chức, cầu tài, công việc sáng tỏ.',
+      'Ất+Đinh': 'Kỳ Nghi Tương Tá — Thuận lợi cho văn thư, học hành, hợp đồng.',
+      'Canh+Canh': 'Thái Bạch Đồng Cung — Dễ gặp trở ngại, cạnh tranh gay gắt, nên thận trọng.',
+      'Canh+Bính': 'Thái Bạch Nhập Huỳnh — Đề phòng tranh chấp hoặc đối thủ gây sức ép.',
+      'Bính+Canh': 'Huỳnh Nhập Thái Bạch — Dễ có biến động, hao tổn hoặc bất đồng quan điểm.',
+      'Tân+Ất': 'Bạch Hổ Xương Cuồng — Dễ có xung đột, nên giữ bình tĩnh và tránh va chạm.',
+      'Quý+Đinh': 'Đằng Xà Yêu Kiều — Văn thư hoặc kế hoạch dễ phát sinh rắc rối, cần kiểm tra kỹ.'
+    };
+
+    function toJulianDay(year, month, day, hourDecimalUTC) {
+      let y = year;
+      let m = month;
+      if (m <= 2) {
+        y -= 1;
+        m += 12;
+      }
+      const A = Math.floor(y / 100);
+      const B = 2 - A + Math.floor(A / 4);
+      return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + day + hourDecimalUTC / 24 + B - 1524.5;
+    }
+
+    function getSolarLongitude(jd) {
+      const T = (jd - 2451545.0) / 36525.0;
+      let L0 = 280.46646 + 36000.76983 * T + 0.0003032 * T * T;
+      L0 = ((L0 % 360) + 360) % 360;
+      let M = 357.52911 + 35999.05029 * T - 0.0001537 * T * T;
+      M = ((M % 360) + 360) % 360;
+      const Mrad = M * Math.PI / 180;
+      const C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(Mrad)
+              + (0.019993 - 0.000101 * T) * Math.sin(2 * Mrad)
+              + 0.000289 * Math.sin(3 * Mrad);
+      const sunTrueLon = L0 + C;
+      const omega = 125.04 - 1934.136 * T;
+      const lambda = sunTrueLon - 0.00569 - 0.00478 * Math.sin(omega * Math.PI / 180);
+      return ((lambda % 360) + 360) % 360;
+    }
+
+    function getSolarTermInfo(sunLon) {
+      const step = Math.floor(sunLon / 15) * 15;
+      return SOLAR_TERMS.find(t => t.deg === step) || SOLAR_TERMS[0];
+    }
+
+    function computeQimenChart(dateStr, timeStr, longitude) {
+      const [year, month, day] = dateStr.split('-').map(Number);
+      const [hourRaw, minuteRaw] = timeStr.split(':').map(Number);
+
+      const solarOffsetMinutes = (longitude - 105) * 4;
+      const totalMinutes = hourRaw * 60 + minuteRaw + solarOffsetMinutes;
+
+      const baseMs = Date.UTC(year, month - 1, day, 0, 0, 0) + totalMinutes * 60000;
+      const adjDate = new Date(baseMs);
+      const adjY = adjDate.getUTCFullYear();
+      const adjM = adjDate.getUTCMonth() + 1;
+      const adjD = adjDate.getUTCDate();
+      const adjH = adjDate.getUTCHours();
+      const adjMin = adjDate.getUTCMinutes();
+
+      const utcHourDecimal = adjH + adjMin / 60 - 7;
+      const jd = toJulianDay(adjY, adjM, adjD, utcHourDecimal);
+      const sunLon = getSolarLongitude(jd);
+      const term = getSolarTermInfo(sunLon);
+
+      let solarYear = adjY;
+      if (adjM <= 2 && sunLon >= 270 && sunLon < 315) {
+        solarYear -= 1;
+      }
+      const yearStemIdx = ((solarYear - 4) % 10 + 10) % 10;
+      const yearBranchIdx = ((solarYear - 4) % 12 + 12) % 12;
+
+      const monthBranchIdx = term.monthBranch;
+      const monthOffsetFromDan = (monthBranchIdx - 2 + 12) % 12;
+      const danStemIdx = ((yearStemIdx % 5) * 2 + 2) % 10;
+      const monthStemIdx = (danStemIdx + monthOffsetFromDan) % 10;
+
+      let dayShift = 0;
+      const hourBranchIdx = Math.floor((adjH + 1) / 2) % 12;
+      if (adjH === 23) {
+        dayShift = 1;
+      }
+      const jdNoon = toJulianDay(adjY, adjM, adjD + dayShift, 12 - 7);
+      const jdn = Math.floor(jdNoon + 0.5);
+      const daySexagenary = ((jdn + 49) % 60 + 60) % 60;
+      const dayStemIdx = daySexagenary % 10;
+      const dayBranchIdx = daySexagenary % 12;
+
+      const ziStemIdx = ((dayStemIdx % 5) * 2) % 10;
+      const hourStemIdx = (ziStemIdx + hourBranchIdx) % 10;
+      let hourSexagenary = 0;
+      for (let i = 0; i < 60; i++) {
+        if (i % 10 === hourStemIdx && i % 12 === hourBranchIdx) {
+          hourSexagenary = i;
+          break;
+        }
+      }
+
+      const yuanMod = daySexagenary % 15;
+      const yuanIdx = yuanMod < 5 ? 0 : yuanMod < 10 ? 1 : 2;
+      const yuanNames = ['Thượng Nguyên', 'Trung Nguyên', 'Hạ Nguyên'];
+      const cuc = term.c[yuanIdx];
+      const isYang = term.yang;
+
+      const earthStems = {};
+      for (let i = 0; i < 9; i++) {
+        const palace = isYang
+          ? ((cuc - 1 + i) % 9) + 1
+          : ((cuc - 1 - i + 18) % 9) + 1;
+        earthStems[palace] = RING_STEMS[i];
+      }
+
+      const xunIdx = Math.floor(hourSexagenary / 10);
+      const xunHiddenStems = ['Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý'];
+      const xunNames = ['Giáp Tý', 'Giáp Tuất', 'Giáp Thân', 'Giáp Ngọ', 'Giáp Thìn', 'Giáp Dần'];
+      const xunHidden = xunHiddenStems[xunIdx];
+      const xunOffset = hourSexagenary % 10;
+
+      let origXunPalace = 1;
+      for (let p = 1; p <= 9; p++) {
+        if (earthStems[p] === xunHidden) {
+          origXunPalace = p;
+          break;
+        }
+      }
+      const xunPalaceRing = origXunPalace === 5 ? 2 : origXunPalace;
+      const trucPhuStar = PALACE_INFO[xunPalaceRing].star;
+      const trucSuDoor = PALACE_INFO[xunPalaceRing].door;
+
+      const hourStemName = hourStemIdx === 0 ? xunHidden : STEMS[hourStemIdx];
+      let targetPhuPalace = 1;
+      for (let p = 1; p <= 9; p++) {
+        if (earthStems[p] === hourStemName) {
+          targetPhuPalace = p;
+          break;
+        }
+      }
+      if (targetPhuPalace === 5) targetPhuPalace = 2;
+
+      const startStarIdx = OUTER_RING.indexOf(xunPalaceRing);
+      const endStarIdx = OUTER_RING.indexOf(targetPhuPalace);
+      const heavenStars = {};
+      const heavenStems = {};
+      const heavenExtraStem = {};
+      for (let i = 0; i < 8; i++) {
+        const srcP = OUTER_RING[(startStarIdx + i) % 8];
+        const dstP = OUTER_RING[(endStarIdx + i) % 8];
+        heavenStars[dstP] = PALACE_INFO[srcP].star;
+        heavenStems[dstP] = earthStems[srcP];
+        if (srcP === 2) {
+          heavenExtraStem[dstP] = earthStems[5];
+        }
+      }
+
+      let targetDoorPalace = isYang
+        ? ((origXunPalace - 1 + xunOffset) % 9) + 1
+        : ((origXunPalace - 1 - xunOffset + 18) % 9) + 1;
+      if (targetDoorPalace === 5) targetDoorPalace = 2;
+
+      const startDoorIdx = OUTER_RING.indexOf(xunPalaceRing);
+      const endDoorIdx = OUTER_RING.indexOf(targetDoorPalace);
+      const humanDoors = {};
+      for (let i = 0; i < 8; i++) {
+        const srcP = OUTER_RING[(startDoorIdx + i) % 8];
+        const dstP = OUTER_RING[(endDoorIdx + i) % 8];
+        humanDoors[dstP] = PALACE_INFO[srcP].door;
+      }
+
+      const deities = {};
+      const phuDeityStart = OUTER_RING.indexOf(targetPhuPalace);
+      for (let i = 0; i < 8; i++) {
+        const dstP = isYang
+          ? OUTER_RING[(phuDeityStart + i) % 8]
+          : OUTER_RING[(phuDeityStart - i + 8) % 8];
+        deities[dstP] = DEITIES[i];
+      }
+
+      const voidPalaceMap = [
+        [6],
+        [2, 7],
+        [9, 2],
+        [4],
+        [8, 3],
+        [1, 8]
+      ];
+      const voidPalaces = voidPalaceMap[xunIdx];
+
+      let horsePalace = 8;
+      if ([2, 6, 10].includes(hourBranchIdx)) horsePalace = 2;
+      else if ([8, 0, 4].includes(hourBranchIdx)) horsePalace = 8;
+      else if ([5, 9, 1].includes(hourBranchIdx)) horsePalace = 6;
+      else horsePalace = 4;
+
+      const nguBatNgo = ((hourStemIdx - dayStemIdx + 10) % 10) === 4;
+
+      const palaces = {};
+      for (const p of OUTER_RING) {
+        const door = humanDoors[p];
+        const star = heavenStars[p];
+        const deity = deities[p];
+        const hStem = heavenStems[p];
+        const eStem = earthStems[p];
+        const isVoid = voidPalaces.includes(p);
+        const isHorse = horsePalace === p;
+
+        let score = 50;
+        const doorType = DOORS_META[door].type;
+        const starType = STARS_META[star].type;
+        const deityType = DEITIES_META[deity].type;
+
+        if (doorType === 'Cát') score += 22;
+        else if (doorType === 'Hung') score -= 22;
+
+        if (starType === 'Cát') score += 12;
+        else if (starType === 'Hung') score -= 10;
+
+        if (deityType === 'Cát') score += 10;
+        else if (deityType === 'Hung') score -= 10;
+
+        if (['Ất', 'Bính', 'Đinh'].includes(hStem)) score += 10;
+        if (['Ất', 'Bính', 'Đinh'].includes(eStem)) score += 5;
+
+        const comboKey = `${hStem}+${eStem}`;
+        if (comboKey === 'Mậu+Bính' || comboKey === 'Bính+Mậu' || comboKey === 'Ất+Bính') score += 12;
+        if (comboKey === 'Canh+Canh' || comboKey === 'Canh+Bính' || comboKey === 'Bính+Canh') score -= 10;
+
+        if (isVoid) score -= 15;
+        if (isHorse) score += 6;
+        if (nguBatNgo) score -= 12;
+
+        score = Math.max(0, Math.min(100, score));
+        let rating = 'Bình';
+        if (score >= 76) rating = 'Đại Cát';
+        else if (score >= 60) rating = 'Cát';
+        else if (score < 40) rating = 'Hung';
+
+        palaces[p] = {
+          palace: p,
+          info: PALACE_INFO[p],
+          door,
+          star,
+          deity,
+          hStem,
+          hExtra: heavenExtraStem[p] || null,
+          eStem,
+          isVoid,
+          isHorse,
+          isPhu: p === targetPhuPalace,
+          isSu: p === targetDoorPalace,
+          comboKey,
+          comboNote: STEM_COMBO_NOTES[comboKey] || null,
+          score,
+          rating
+        };
+      }
+
+      return {
+        adjTimeStr: `${String(adjH).padStart(2, '0')}:${String(adjMin).padStart(2, '0')}`,
+        solarOffsetMinutes: Math.round(solarOffsetMinutes),
+        sunLon,
+        term,
+        yearCanChi: `${STEMS[yearStemIdx]} ${BRANCHES[yearBranchIdx]}`,
+        monthCanChi: `${STEMS[monthStemIdx]} ${BRANCHES[monthBranchIdx]}`,
+        dayCanChi: `${STEMS[dayStemIdx]} ${BRANCHES[dayBranchIdx]}`,
+        hourCanChi: `${STEMS[hourStemIdx]} ${BRANCHES[hourBranchIdx]}`,
+        hourBranchName: BRANCHES[hourBranchIdx],
+        isYang,
+        cuc,
+        yuanName: yuanNames[yuanIdx],
+        xunName: `${xunNames[xunIdx]} (${xunHidden})`,
+        trucPhuStar,
+        trucSuDoor,
+        voidPalaces,
+        horsePalace,
+        nguBatNgo,
+        earthStems,
+        palaces
+      };
+    }
+
+    // =========================================================================
+    // 2. UI STATE & RENDERING
+    // =========================================================================
+    const state = {
+      date: '2026-12-13',
+      time: '08:59',
+      longitude: 105,
+      selectedPalace: 8,
+      activeTab: 'chart',
+      chart: null
+    };
+
+    const DISPLAY_GRID_ORDER = [4, 9, 2, 3, 5, 7, 8, 1, 6];
+
+    function doorBadgeClass(type) {
+      if (type === 'Cát') return 'bg-emerald-50 text-emerald-800 border-emerald-200';
+      if (type === 'Hung') return 'bg-rose-50 text-rose-800 border-rose-200';
+      return 'bg-amber-50 text-amber-800 border-amber-200';
+    }
+
+    function ratingBadgeClass(rating) {
+      if (rating === 'Đại Cát') return 'bg-emerald-700 text-white';
+      if (rating === 'Cát') return 'bg-emerald-100 text-emerald-800';
+      if (rating === 'Hung') return 'bg-rose-100 text-rose-800';
+      return 'bg-stone-100 text-stone-700';
+    }
+
+    function stemColorClass(stem) {
+      if (['Ất', 'Bính', 'Đinh'].includes(stem)) return 'text-red-700 font-bold';
+      return 'text-stone-800 font-semibold';
+    }
+
+    function renderAll() {
+      state.chart = computeQimenChart(state.date, state.time, state.longitude);
+      renderSummaryStrip();
+      renderChartGrid();
+      renderDirectionRanking();
+      renderInspector();
+      if (state.activeTab === 'dayHours') renderDayHours();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderSummaryStrip() {
+      const c = state.chart;
+      const items = [
+        { label: 'Năm / Tháng', val: `${c.yearCanChi} · ${c.monthCanChi}` },
+        { label: 'Ngày / Giờ', val: `${c.dayCanChi} · ${c.hourCanChi}`, highlight: true },
+        { label: 'Tiết khí', val: `${c.term.name} (${c.sunLon.toFixed(1)}°)` },
+        { label: 'Cục Kỳ Môn', val: `${c.isYang ? 'Dương' : 'Âm'} Độn ${c.cuc} Cục`, sub: c.yuanName },
+        { label: 'Tuần Thủ', val: c.xunName },
+        { label: 'Trực Phù / Sử', val: `${c.trucPhuStar} · ${c.trucSuDoor}` },
+        { label: 'Dịch Mã / Không', val: `Mã ${PALACE_INFO[c.horsePalace].name} · Không ${c.voidPalaces.map(p => PALACE_INFO[p].name).join(', ')}` }
+      ];
+
+      document.getElementById('summaryStrip').innerHTML = items.map(it => `
+        <div class="rounded-xl px-3 py-2 border ${it.highlight ? 'bg-red-50/70 border-red-200' : 'bg-stone-50 border-stone-200/80'}">
+          <div class="text-[11px] text-stone-500 font-medium">${it.label}</div>
+          <div class="text-xs sm:text-sm font-semibold ${it.highlight ? 'text-red-900' : 'text-stone-900'} mt-0.5">${it.val}</div>
+          ${it.sub ? `<div class="text-[11px] text-stone-500">${it.sub}</div>` : ''}
+        </div>
+      `).join('');
+
+      document.getElementById('chartModeBadge').textContent = `${c.isYang ? 'Dương' : 'Âm'} Độn ${c.cuc} Cục`;
+
+      const alertBanner = document.getElementById('alertBanner');
+      if (c.nguBatNgo) {
+        alertBanner.className = 'text-xs font-medium px-3 py-1.5 rounded-xl border bg-rose-50 text-rose-800 border-rose-200 flex items-center gap-1.5';
+        alertBanner.innerHTML = `<i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i><span>Lưu ý: Giờ hiện tại phạm <strong>Ngũ Bất Ngộ Thời</strong> (Can Giờ khắc Can Ngày), việc quan trọng nên cân nhắc dời sang canh giờ khác.</span>`;
+        alertBanner.classList.remove('hidden');
+      } else {
+        alertBanner.classList.add('hidden');
+      }
+    }
+
+    function renderChartGrid() {
+      const c = state.chart;
+      const grid = document.getElementById('palaceGrid');
+
+      grid.innerHTML = DISPLAY_GRID_ORDER.map(p => {
+        if (p === 5) {
+          return `
+            <div class="rounded-xl border border-stone-200 bg-amber-50/50 p-2.5 sm:p-3.5 flex flex-col justify-between min-h-[140px] sm:min-h-[168px]">
+              <div class="flex items-center justify-between text-[11px] text-stone-500">
+                <span class="font-semibold text-stone-700">5 · Trung Cung</span>
+                <span>Thổ</span>
+              </div>
+              <div class="text-center my-auto space-y-1">
+                <div class="text-xs text-stone-500">Địa Bàn Can</div>
+                <div class="text-xl sm:text-2xl font-serif-title font-bold text-stone-800">${c.earthStems[5]}</div>
+                <div class="text-[11px] text-stone-500">Thiên Cầm ký cung Khôn (2)</div>
+              </div>
+              <div class="text-[10px] text-center text-stone-400">Giờ Mặt Trời: ${c.adjTimeStr}</div>
+            </div>
+          `;
+        }
+
+        const data = c.palaces[p];
+        const doorMeta = DOORS_META[data.door];
+        const starMeta = STARS_META[data.star];
+        const isSelected = state.selectedPalace === p;
+
+        return `
+          <button type="button" data-palace="${p}" class="palace-card text-left rounded-xl border ${isSelected ? 'palace-active bg-amber-50/40' : 'border-stone-200 bg-white'} p-2.5 sm:p-3.5 flex flex-col justify-between min-h-[140px] sm:min-h-[168px]">
+            <div class="flex items-start justify-between gap-1 w-full">
+              <span class="text-[11px] sm:text-xs font-medium ${DEITIES_META[data.deity].type === 'Cát' ? 'text-indigo-800' : 'text-stone-600'}">
+                ${data.deity}
+              </span>
+              <span class="text-[11px] sm:text-xs font-medium ${starMeta.type === 'Cát' ? 'text-teal-800' : starMeta.type === 'Hung' ? 'text-rose-700' : 'text-stone-700'} text-right">
+                ${data.star}
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between gap-1 my-2 w-full">
+              <span class="px-2 py-1 rounded-lg border text-xs sm:text-sm font-semibold ${doorBadgeClass(doorMeta.type)}">
+                ${data.door.replace(' Môn', '')}
+              </span>
+              <div class="text-right leading-tight">
+                <div class="text-sm sm:text-base ${stemColorClass(data.hStem)}">
+                  ${data.hStem}${data.hExtra ? `<span class="text-[11px] text-stone-400 font-normal">/${data.hExtra}</span>` : ''}
+                </div>
+                <div class="text-xs sm:text-sm ${stemColorClass(data.eStem)} opacity-85">
+                  ${data.eStem}
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-1 w-full pt-1.5 border-t border-stone-100">
+              <div class="flex items-center gap-1 flex-wrap">
+                <span class="text-[10px] sm:text-[11px] font-medium text-stone-500">${p}·${data.info.dir}</span>
+                ${data.isVoid ? '<span class="px-1 py-0.5 text-[9px] font-semibold rounded bg-stone-200 text-stone-700">Không</span>' : ''}
+                ${data.isHorse ? '<span class="px-1 py-0.5 text-[9px] font-semibold rounded bg-amber-200 text-amber-900">Mã</span>' : ''}
+              </div>
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold ${ratingBadgeClass(data.rating)}">${data.rating}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-palace]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedPalace = Number(btn.dataset.palace);
+          renderChartGrid();
+          renderDirectionRanking();
+          renderInspector();
+          if (window.lucide) lucide.createIcons();
+        });
+      });
+    }
+
+    function renderDirectionRanking() {
+      const list = Object.values(state.chart.palaces).sort((a, b) => b.score - a.score);
+      const container = document.getElementById('directionRanking');
+
+      container.innerHTML = list.map((item, idx) => {
+        const isTop = idx < 3;
+        return `
+          <button type="button" data-rank-palace="${item.palace}" class="w-full text-left flex items-center justify-between gap-3 px-3 py-2 rounded-xl border ${state.selectedPalace === item.palace ? 'border-red-800/50 bg-red-50/40' : 'border-stone-100 hover:border-stone-300 bg-stone-50/60'} transition">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold ${isTop ? 'bg-emerald-700 text-white' : 'bg-stone-200 text-stone-700'}">${idx + 1}</span>
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-semibold text-stone-900 truncate">
+                  Hướng ${item.info.dir} <span class="font-normal text-stone-500">(${item.info.name})</span>
+                </div>
+                <div class="text-[11px] text-stone-500 truncate">
+                  ${item.door} · ${item.star} · ${item.hStem}/${item.eStem}${item.isVoid ? ' · Phạm Không Vong' : ''}
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-xs font-semibold text-stone-700">${item.score}đ</span>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${ratingBadgeClass(item.rating)}">${item.rating}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-rank-palace]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedPalace = Number(btn.dataset.rankPalace);
+          renderChartGrid();
+          renderDirectionRanking();
+          renderInspector();
+          if (window.lucide) lucide.createIcons();
+        });
+      });
+    }
+
+    function renderInspector() {
+      const p = state.chart.palaces[state.selectedPalace];
+      const doorMeta = DOORS_META[p.door];
+      const starMeta = STARS_META[p.star];
+      const deityMeta = DEITIES_META[p.deity];
+
+      document.getElementById('palaceInspector').innerHTML = `
+        <div class="flex items-start justify-between gap-2 pb-3 border-b border-stone-200">
+          <div>
+            <div class="text-xs font-medium text-stone-500 uppercase tracking-wider">Chi tiết phương vị</div>
+            <h3 class="text-lg font-bold text-stone-900 mt-0.5">
+              Cung ${p.palace} · ${p.info.name} (Hướng ${p.info.dir})
+            </h3>
+            <p class="text-xs text-stone-500 mt-0.5">Ngũ hành: ${p.info.element} · Điểm cát hung: <strong>${p.score}/100</strong></p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${ratingBadgeClass(p.rating)}">${p.rating}</span>
+        </div>
+
+        <div class="mt-3 space-y-3 text-xs sm:text-sm">
+          <div class="p-3 rounded-xl bg-stone-50 border border-stone-200/70 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-stone-800">Nhân Bàn — ${p.door} (${doorMeta.element})</span>
+              <span class="text-xs font-medium px-2 py-0.5 rounded ${doorBadgeClass(doorMeta.type)}">${doorMeta.type}</span>
+            </div>
+            <p class="text-stone-600 text-xs">${doorMeta.summary}</p>
+          </div>
+
+          <div class="p-3 rounded-xl bg-stone-50 border border-stone-200/70 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-stone-800">Thiên Bàn — ${p.star} (${starMeta.element})</span>
+              <span class="text-xs font-medium text-stone-600">${starMeta.type}</span>
+            </div>
+            <p class="text-stone-600 text-xs">${starMeta.summary}</p>
+          </div>
+
+          <div class="p-3 rounded-xl bg-stone-50 border border-stone-200/70 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-stone-800">Thần Bàn — ${p.deity}</span>
+              <span class="text-xs font-medium text-stone-600">${deityMeta.type}</span>
+            </div>
+            <p class="text-stone-600 text-xs">${deityMeta.summary}</p>
+          </div>
+
+          <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-1">
+            <div class="font-semibold text-amber-950">Cách cục Thiên – Địa Can: ${p.hStem} trên ${p.eStem}</div>
+            <p class="text-xs text-amber-900">
+              ${p.comboNote || 'Tổ hợp trung tính; kết hợp thêm tính chất của Bát Môn và Cửu Tinh để quyết định hành động.'}
+            </p>
+            ${p.isVoid ? '<p class="text-xs text-rose-700 font-medium mt-1">• Cung này đang lâm Không Vong: lực cát/hung bị giảm sút, việc cần chắc chắn nên thận trọng.</p>' : ''}
+            ${p.isHorse ? '<p class="text-xs text-emerald-800 font-medium mt-1">• Có Dịch Mã: thuận lợi cho di chuyển, đi xa, thay đổi công việc hoặc thúc đẩy tiến độ.</p>' : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDayHours() {
+      const hours = [
+        { label: '23:00 – 00:59', sample: '00:00' },
+        { label: '01:00 – 02:59', sample: '02:00' },
+        { label: '03:00 – 04:59', sample: '04:00' },
+        { label: '05:00 – 06:59', sample: '06:00' },
+        { label: '07:00 – 08:59', sample: '08:00' },
+        { label: '09:00 – 10:59', sample: '10:00' },
+        { label: '11:00 – 12:59', sample: '12:00' },
+        { label: '13:00 – 14:59', sample: '14:00' },
+        { label: '15:00 – 16:59', sample: '16:00' },
+        { label: '17:00 – 18:59', sample: '18:00' },
+        { label: '19:00 – 20:59', sample: '20:00' },
+        { label: '21:00 – 22:59', sample: '22:00' }
+      ];
+
+      document.getElementById('dayHoursHeaderInfo').textContent = `Ngày ${state.date} · ${state.chart.dayCanChi} · ${state.chart.term.name}`;
+
+      const tbody = document.getElementById('dayHoursBody');
+      tbody.innerHTML = hours.map(h => {
+        const ch = computeQimenChart(state.date, h.sample, state.longitude);
+        const best = Object.values(ch.palaces).sort((a, b) => b.score - a.score)[0];
+        const isCurrent = ch.hourCanChi === state.chart.hourCanChi;
+        return `
+          <tr data-jump-time="${h.sample}" class="cursor-pointer transition ${isCurrent ? 'bg-red-50/70 font-medium' : 'hover:bg-stone-50'}">
+            <td class="py-2.5 px-3 whitespace-nowrap">${h.label} (${ch.hourBranchName})</td>
+            <td class="py-2.5 px-3 whitespace-nowrap font-semibold text-stone-900">${ch.hourCanChi}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap">${ch.isYang ? 'Dương' : 'Âm'} ${ch.cuc} Cục</td>
+            <td class="py-2.5 px-3 whitespace-nowrap text-xs text-stone-600">${ch.trucPhuStar} / ${ch.trucSuDoor}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap">
+              <span class="font-medium text-emerald-800">${best.info.dir}</span>
+              <span class="text-xs text-stone-500">(${best.door.replace(' Môn', '')} · ${best.score}đ)</span>
+            </td>
+            <td class="py-2.5 px-3 whitespace-nowrap">
+              ${ch.nguBatNgo
+                ? '<span class="px-2 py-0.5 rounded text-xs font-medium bg-rose-100 text-rose-800">Ngũ Bất Ngộ</span>'
+                : `<span class="px-2 py-0.5 rounded text-xs font-semibold ${ratingBadgeClass(best.rating)}">${best.rating}</span>`
+              }
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('[data-jump-time]').forEach(row => {
+        row.addEventListener('click', () => {
+          state.time = row.dataset.jumpTime;
+          document.getElementById('timeInput').value = state.time;
+          switchTab('chart');
+          renderAll();
+        });
+      });
+    }
+
+    function renderGlossary() {
+      const el = document.getElementById('viewGlossary');
+      const cards = [
+        { title: 'Bát Môn (Nhân Bàn)', data: DOORS_META },
+        { title: 'Cửu Tinh (Thiên Bàn)', data: STARS_META },
+        { title: 'Bát Thần (Thần Bàn)', data: DEITIES_META }
+      ];
+      el.innerHTML = cards.map(c => `
+        <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-3">
+          <h3 class="text-base font-semibold text-stone-900 pb-2 border-b border-stone-100">${c.title}</h3>
+          <div class="space-y-2.5">
+            ${Object.entries(c.data).map(([name, info]) => `
+              <div class="text-xs">
+                <div class="flex items-center justify-between font-semibold text-stone-800">
+                  <span>${name}${info.element ? ` (${info.element})` : ''}</span>
+                  <span class="px-1.5 py-0.5 rounded text-[10px] ${doorBadgeClass(info.type)}">${info.type}</span>
+                </div>
+                <p class="text-stone-600 mt-0.5">${info.summary}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      const tabs = {
+        chart: [document.getElementById('tabChart'), document.getElementById('viewChart')],
+        dayHours: [document.getElementById('tabDayHours'), document.getElementById('viewDayHours')],
+        glossary: [document.getElementById('tabGlossary'), document.getElementById('viewGlossary')]
+      };
+      Object.entries(tabs).forEach(([key, [btn, view]]) => {
+        if (key === tab) {
+          btn.className = 'px-3.5 py-1.5 text-sm font-medium rounded-lg transition bg-white text-stone-900 shadow-sm';
+          view.classList.remove('hidden');
+        } else {
+          btn.className = 'px-3.5 py-1.5 text-sm font-medium rounded-lg transition text-stone-600 hover:text-stone-900';
+          view.classList.add('hidden');
+        }
+      });
+      if (tab === 'dayHours') renderDayHours();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function shiftHours(delta) {
+      const [y, m, d] = state.date.split('-').map(Number);
+      const [hh, mm] = state.time.split(':').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d, hh, mm) + delta * 3600000);
+      state.date = `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
+      state.time = `${String(dt.getUTCHours()).padStart(2, '0')}:${String(dt.getUTCMinutes()).padStart(2, '0')}`;
+      document.getElementById('dateInput').value = state.date;
+      document.getElementById('timeInput').value = state.time;
+      renderAll();
+    }
+
+    // =========================================================================
+    // 3. INIT & EVENT LISTENERS
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      const dateInput = document.getElementById('dateInput');
+      const timeInput = document.getElementById('timeInput');
+      const lonInput = document.getElementById('lonInput');
+
+      dateInput.value = state.date;
+      timeInput.value = state.time;
+      lonInput.value = String(state.longitude);
+
+      dateInput.addEventListener('change', (e) => {
+        if (e.target.value) {
+          state.date = e.target.value;
+          renderAll();
+        }
+      });
+      timeInput.addEventListener('change', (e) => {
+        if (e.target.value) {
+          state.time = e.target.value;
+          renderAll();
+        }
+      });
+      lonInput.addEventListener('change', (e) => {
+        state.longitude = Number(e.target.value);
+        renderAll();
+      });
+
+      document.getElementById('prevHourBtn').addEventListener('click', () => shiftHours(-2));
+      document.getElementById('nextHourBtn').addEventListener('click', () => shiftHours(2));
+      document.getElementById('nowBtn').addEventListener('click', () => {
+        const now = new Date();
+        state.date = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        state.time = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        dateInput.value = state.date;
+        timeInput.value = state.time;
+        renderAll();
+      });
+
+      document.getElementById('tabChart').addEventListener('click', () => switchTab('chart'));
+      document.getElementById('tabDayHours').addEventListener('click', () => switchTab('dayHours'));
+      document.getElementById('tabGlossary').addEventListener('click', () => switchTab('glossary'));
+
+      renderGlossary();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
+```

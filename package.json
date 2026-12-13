@@ -1,0 +1,1 @@
+{"name":"ky-mon-don-giap","version":"1.0.0","private":true,"type":"module","scripts":{"build":"node build.mjs"},"dependencies":{"tailwindcss":"4.1.10"}}
