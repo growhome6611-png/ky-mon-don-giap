@@ -115,6 +115,8 @@
           12 Canh Giờ Trong Ngày
         </button>
         <button id="tabLiu" type="button" class="px-3.5 py-1.5 text-sm font-medium rounded-lg transition text-stone-600 hover:text-stone-900">Lục Hào · Lập Quẻ</button>
+        <button id="tabBazi" type="button" class="px-3.5 py-1.5 text-sm font-medium rounded-lg transition text-stone-600 hover:text-stone-900">Tứ Trụ · Ngũ Hành</button>
+        <button id="tabCalendar" type="button" class="px-3.5 py-1.5 text-sm font-medium rounded-lg transition text-stone-600 hover:text-stone-900">Lịch âm dương · Tiết khí</button>
         <button id="tabGlossary" type="button" class="px-3.5 py-1.5 text-sm font-medium rounded-lg transition text-stone-600 hover:text-stone-900">
           Tra Cứu Bát Môn · Tinh · Thần
         </button>
@@ -123,6 +125,102 @@
       <div id="alertBanner" class="hidden text-xs font-medium px-3 py-1.5 rounded-xl border"></div>
     </nav>
 
+    <section id="viewCalendar" class="hidden" style="min-width:0">
+  <div class="cal-panel">
+    <h2>Lịch âm dương 陰陽曆</h2>
+    <div class="cal-toolbar">
+      <button type="button" id="calPrev" aria-label="Tháng trước">‹</button>
+      <strong id="calTitle"></strong>
+      <button type="button" id="calNext" aria-label="Tháng sau">›</button>
+    </div>
+    <div class="cal-jump"><label>Tháng / năm <input type="month" id="calJump" min="1900-01" max="2100-12"></label><button type="button" id="calToday">Hôm nay</button></div>
+    <div class="cal-week" aria-hidden="true"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div>
+    <div id="calGrid"></div>
+    <p class="cal-muted">Số lớn: ngày dương lịch · Số nhỏ: ngày/tháng âm lịch · N: tháng nhuận · Chữ vàng: ngày bắt đầu tiết khí. Viền xanh: hôm nay; nền xanh nhạt: ngày đang chọn.</p>
+    <div id="calSelected"></div>
+    <div id="calMonthTerms"></div>
+  </div>
+  <div class="cal-panel">
+    <h2>Trái Đất · Mặt Trời · 24 tiết khí</h2>
+    <p class="cal-muted">Chọn ngày và giờ ở đầu ứng dụng để cập nhật vị trí. Góc nhìn từ phía bắc mặt phẳng hoàng đạo; đây là sơ đồ quỹ đạo năm, không phải hình ảnh bầu trời theo hướng la bàn.</p>
+    <div id="calOrbit"></div>
+    <div id="calSunInfo"></div>
+    <p class="cal-muted">Vòng tròn biểu diễn quỹ đạo giản lược, kích thước và khoảng cách không theo tỷ lệ. Kinh độ Mặt Trời tính biểu kiến từ Trái Đất; vị trí Trái Đất vẽ đối diện 180°. Thời điểm giao tiết tính xấp xỉ bằng thuật toán thiên văn hiện có, có thể chênh với lịch thiên văn chuẩn. Lịch âm Việt Nam UTC+7; chưa xét các múi giờ khác.</p>
+  </div>
+</section>
+<style>
+.cal-panel{background:white;border:1px solid #e7e5e4;border-radius:16px;padding:12px;margin-bottom:12px;box-shadow:0 1px 3px #0001}
+.cal-panel h2{font-size:17px;font-weight:700;margin-bottom:10px}
+.cal-toolbar{display:grid;grid-template-columns:42px 1fr 42px;align-items:center;text-align:center;background:#183044;color:white;border-radius:10px;padding:5px}
+.cal-toolbar strong{font-size:19px}
+.cal-toolbar button{font-size:30px;line-height:1.1;padding:3px;border-radius:6px}
+.cal-jump{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0;font-size:12px}
+.cal-jump input,.cal-jump button{border:1px solid #d6d3d1;border-radius:7px;padding:6px;background:white;font-size:12px;max-width:100%}
+.cal-week,#calGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px}
+.cal-week span{text-align:center;font-weight:700;padding:6px 0;background:#f5f5f4;font-size:13px}
+.cal-week span:nth-child(6){color:#9f1239}.cal-week span:nth-child(7){color:#dc2626}
+.cal-day{position:relative;min-width:0;min-height:70px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;text-align:center;padding:4px 1px;background:#f1f5f9;border:1px solid transparent;color:#292524;border-radius:3px}
+.cal-day b{font-size:20px;line-height:1.2}.cal-day small{font-size:11px;color:#244675;line-height:1.2;white-space:nowrap}
+.cal-day em{font-size:9px;color:#854d0e;font-style:normal;font-weight:600;line-height:1.1;overflow-wrap:anywhere}
+.cal-day.out{opacity:.48}.cal-day.sat b{color:#9f1239}.cal-day.sun b{color:#dc2626}
+.cal-day.today{border:2px solid #16a34a}.cal-day[aria-pressed=true]{background:#d9f99d;border:2px solid #4d7c0f}
+.cal-muted{font-size:11px;color:#57534e;line-height:1.6;margin:6px 0}
+.cal-info{border:1px solid #e7e5e4;background:#fafaf9;border-radius:10px;padding:9px;margin-top:9px;font-size:13px;line-height:1.65}
+.cal-info p{margin:4px 0}.cal-info button{display:block;width:100%;text-align:left;padding:7px 0;border-bottom:1px solid #e7e5e4;font-size:12px}
+#calOrbit svg{width:100%;height:auto;max-width:620px;display:block;margin:auto}
+@media(max-width:380px){.cal-day b{font-size:17px}.cal-day small{font-size:10px}.cal-day{min-height:65px}.cal-day em{font-size:8px}}
+</style>
+<section id="viewBazi" class="hidden" style="min-width:0">
+      <div class="bz-panel"><h2>Tứ Trụ Bát Tự 四柱八字</h2><p id="bzTime" class="bz-muted"></p><div id="bzPillars"></div><p class="bz-muted">Thiên can ở trên · Địa chi ở dưới · Nhân nguyên (tàng can) và Thập thần lấy Nhật can làm gốc.</p></div>
+      <div class="bz-panel"><h2>So sánh Ngũ Hành 五行</h2><div id="bzModes" role="group" aria-label="Chế độ biểu đồ"></div><p id="bzChartNote" class="bz-muted"></p><div id="bzChart"></div><div id="bzOverview"></div><div id="bzPhase"></div></div>
+      <div class="bz-panel"><h2>Nhật chủ · Đắc lệnh, địa, sinh, trợ</h2><div id="bzDay"></div></div>
+      <div class="bz-panel"><h2>Sinh khắc · Hợp xung</h2><div id="bzRelation"></div></div>
+      <div class="bz-panel" id="bzPersonal">
+<h2>Mệnh lý cá nhân · Dụng Thần 用神</h2>
+<p class="bz-muted">Giả định một người sinh tại ngày giờ đang chọn. Đây là học thuật cổ truyền, không phải dự báo khoa học.</p>
+<div id="bzIdentity"></div>
+<div id="bzUseGod"></div>
+<h2 style="margin-top:14px">Màu sắc · Nghề nghiệp · Tên gọi</h2>
+<div id="bzSuggestions"></div>
+<h2 style="margin-top:14px">Tuổi theo địa chi</h2><div id="bzAge"></div>
+<h2 style="margin-top:14px">Cung phi · Bát Trạch 八宅</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<label class="bz-muted">Giới tính<select id="bzSex" style="display:block;width:100%;padding:8px;border:1px solid #d6d3d1;border-radius:8px"><option value="">Chọn nam / nữ</option><option value="male">Nam</option><option value="female">Nữ</option></select></label>
+<label class="bz-muted">Mốc năm Bát Trạch<select id="bzYearRule" style="display:block;width:100%;padding:8px;border:1px solid #d6d3d1;border-radius:8px"><option value="lunar">Tết âm lịch</option><option value="solar">Lập Xuân</option></select></label>
+</div><div id="bzHouse"></div>
+<p class="bz-muted">Bát Trạch là quy ước phong thủy riêng, không dùng Dụng Thần để thay thế cung phi. Chọn nhà theo pháp luật, kết cấu, khí hậu, thông gió và công năng trước; không đánh giá con người hay tuyển dụng dựa vào tuổi.</p>
+</div>
+<div class="bz-panel"><details><summary style="font-weight:700;cursor:pointer">Phương pháp tính và tài liệu tham khảo</summary>
+      <p class="bz-muted">Tham khảo 四柱预测学入门 (Tứ Trụ Dự Đoán Học Nhập Môn), trích bài giảng Thiệu Vĩ Hoa và Trần Viên, mục 2.4, 3.2, 4.4, 5.1. Trụ năm đổi Lập Xuân, trụ tháng đổi theo 12 tiết, trụ ngày đổi lúc 23h theo quy ước ứng dụng, trụ giờ theo Ngũ Thử Độn. Tiết khí xấp xỉ thiên văn dùng thời điểm UTC+7; giờ địa phương chỉ hiệu chỉnh kinh độ, chưa tính phương trình thời gian.</p>
+      <p class="bz-muted">Biểu đồ số lượng: mỗi can và chi chính tính 1. Biểu đồ tàng can: mỗi can nổi tính 1; mỗi chi có tổng 1, chia 100% nếu 1 can; 70/30 nếu 2 can; 60/30/10 nếu 3 can. Biểu đồ theo mùa: điểm tàng can nhân hệ số Vượng 1,5; Tướng 1,2; Hưu 0,8; Tù 0,6; Tử 0,4. Chuẩn hóa theo tổng để ra tỷ trọng. Đây là quy ước trực quan do ứng dụng đặt ra, KHÔNG phải công thức số học của Thiệu Vĩ Hoa, không phải phép đo năng lượng vật lý. Không dùng để tự động chọn dụng thần. Thổ xét theo bản khí tháng Thìn, Tuất, Sửu, Mùi.</p>
+      <p class="bz-muted">Vòng Trường sinh xét dương thuận âm nghịch. Đắc địa, sinh, trợ hiển thị dấu hiệu để người học đối chiếu; chưa cân đầy đủ cự ly, hợp hóa, hình hại, điều hậu, cách cục. Không suy ra vận mệnh hoặc khuyến nghị quyết định quan trọng từ các điểm này.</p>
+      <p class="bz-muted"><a href="https://www.quanxue.cn/qt_mingxiang/sizhu/sizhu07.html" target="_blank" rel="noopener">2.4 Sinh vượng tử tuyệt</a> · <a href="https://www.quanxue.cn/qt_mingxiang/sizhu/sizhu09.html" target="_blank" rel="noopener">3.2 Trụ tháng</a> · <a href="https://www.quanxue.cn/qt_mingxiang/sizhu/sizhu16.html" target="_blank" rel="noopener">4.4 Nhân nguyên</a> · <a href="https://www.quanxue.cn/qt_mingxiang/sizhu/sizhu19.html" target="_blank" rel="noopener">5.1 Nhật can vượng suy</a></p>
+      </details></div>
+    </section>
+    <style>
+    .bz-panel{background:#fff;border:1px solid #e7e5e4;border-radius:16px;padding:13px;margin-bottom:12px;box-shadow:0 1px 3px #0001}
+    .bz-panel h2{font-size:17px;font-weight:700;margin:0 0 8px}
+    .bz-muted{font-size:12px;color:#57534e;line-height:1.6;margin:5px 0}
+    .bz-muted a{color:#781e19;text-decoration:underline}
+    #bzPillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:10px 0}
+    .bz-pillar{text-align:center;min-width:0;border:1px solid #e7e5e4;border-radius:10px;padding:6px 2px;overflow-wrap:anywhere;font-size:12px;line-height:1.5}
+    .bz-pillar.day{background:#fff7ed;border-color:#b8860b}
+    .bz-pillar b{display:block;font-size:17px}
+    .bz-pillar small{display:block;font-size:10px;color:#57534e}
+    .bz-pillar hr{border:0;border-top:1px solid #e7e5e4;margin:5px}
+    #bzModes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+    #bzModes button{min-width:0;background:#fff;padding:8px 2px;border:1px solid #d6d3d1;border-radius:8px;font-size:12px;line-height:1.3}
+    #bzModes button[aria-pressed=true]{background:#fff7ed;border-color:#9f2d20;color:#781e19;font-weight:700}
+    #bzChart{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0;align-items:end}
+    .bz-col{text-align:center;font-size:12px;min-width:0}
+    .bz-track{height:150px;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid #d6d3d1;background:repeating-linear-gradient(to top,transparent 0,transparent 29px,#e7e5e4 29px,#e7e5e4 30px)}
+    .bz-bar{width:70%;border-radius:5px 5px 0 0;min-height:0}
+    .bz-detail{padding:10px;border:1px solid #e7e5e4;background:#fafaf9;border-radius:10px;margin-top:7px;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+    .bz-detail p{margin:5px 0}
+    .bz-factors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+    .bz-factors>div{padding:8px;background:#fafaf9;border:1px solid #e7e5e4;border-radius:8px;font-size:12px;line-height:1.5}
+    @media(max-width:639px){nav>div:first-child{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+    </style>
     <section id="viewLiu" class="hidden" style="min-width:0">
       <div class="liu-panel">
         <h2>Lục Hào · Quẻ theo thời gian</h2>
@@ -966,7 +1064,9 @@
         chart: [document.getElementById('tabChart'), document.getElementById('viewChart')],
         dayHours: [document.getElementById('tabDayHours'), document.getElementById('viewDayHours')],
         glossary: [document.getElementById('tabGlossary'), document.getElementById('viewGlossary')],
-        liu: [document.getElementById('tabLiu'), document.getElementById('viewLiu')]
+        liu: [document.getElementById('tabLiu'), document.getElementById('viewLiu')],
+        bazi: [document.getElementById('tabBazi'), document.getElementById('viewBazi')],
+        calendar: [document.getElementById('tabCalendar'), document.getElementById('viewCalendar')]
       };
       Object.entries(tabs).forEach(([key, [btn, view]]) => {
         if (key === tab) {
@@ -1356,6 +1456,293 @@
     }
     const yiOldRender=renderLiu;
     renderLiu=function(){yiOldRender();if(lhEl('liuHex').innerHTML)renderYiStudy();else lhEl('yiLesson').innerHTML='';};
+
+
+    // Four pillars: civil instant for solar terms, app longitude/23h convention for day/hour.
+    const BZ_E=['Mộc','Hỏa','Thổ','Kim','Thủy'];
+    const BZ_HAN=['木','火','土','金','水'];
+    const BZ_C=['#15803d','#dc2626','#a16207','#64748b','#2563eb'];
+    const BZ_STEM_HAN=[...'甲乙丙丁戊己庚辛壬癸'];
+    const BZ_BRANCH_HAN=[...'子丑寅卯辰巳午未申酉戌亥'];
+    const BZ_BRANCH_E=[4,2,0,0,2,1,1,2,3,3,2,4];
+    // Main qi first, middle and residual qi in a conventional ordering.
+    const BZ_HIDDEN=[[9],[5,9,7],[0,2,4],[1],[4,1,9],[2,4,6],[3,5],[5,3,1],[6,8,4],[7],[4,7,3],[8,0]];
+    const BZ_WEIGHTS={1:[1],2:[0.7,0.3],3:[0.6,0.3,0.1]};
+    const BZ_PHASE=['Vượng','Tướng','Tử','Tù','Hưu'];
+    const BZ_COEFF=[1.5,1.2,0.4,0.6,0.8];
+    const BZ_LIFE=['Trường Sinh','Mộc Dục','Quan Đới','Lâm Quan','Đế Vượng','Suy','Bệnh','Tử','Mộ','Tuyệt','Thai','Dưỡng'];
+    const BZ_START=[11,6,2,9,2,9,5,0,8,3];
+    const BZ_COMBO=[[0,1],[2,11],[3,10],[4,9],[5,8],[6,7]];
+    const BZ_TRIPLES=[[8,0,4,4],[11,3,7,0],[2,6,10,1],[5,9,1,3]];
+    const BZ_MEET=[[2,3,4,0],[5,6,7,1],[8,9,10,3],[11,0,1,4]];
+    const bzMod=(n,m)=>(n%m+m)%m;
+    const bzStemE=s=>Math.floor(s/2);
+    const bzLife=(s,b)=>bzMod((b-BZ_START[s])*(s%2?-1:1),12);
+    const bzPhase=(e,m)=>bzMod(e-m,5);
+    function bzGod(day,other){
+      const delta=bzMod(bzStemE(other)-bzStemE(day),5),same=(day%2)===(other%2);
+      return [['Tỷ Kiên','Kiếp Tài'],['Thực Thần','Thương Quan'],['Thiên Tài','Chính Tài'],['Thất Sát','Chính Quan'],['Thiên Ấn','Chính Ấn']][delta][same?0:1];
+    }
+    function computeBazi(dateStr,timeStr,longitude){
+      const [y,m,d]=dateStr.split('-').map(Number),[h,min]=timeStr.split(':').map(Number);
+      if(![y,m,d,h,min,longitude].every(Number.isFinite))throw Error('Ngày giờ hoặc kinh độ không hợp lệ');
+      const sun=getSolarLongitude(toJulianDay(y,m,d,h+min/60-7));
+      const term=getSolarTermInfo(sun);
+      const solarYear=m<=2&&sun>=270&&sun<315?y-1:y;
+      const ys=bzMod(solarYear-4,10),yb=bzMod(solarYear-4,12);
+      const mb=term.monthBranch,ms=bzMod((ys%5)*2+2+bzMod(mb-2,12),10);
+      const local=new Date(Date.UTC(y,m-1,d,h,min)+(longitude-105)*240000);
+      const hh=local.getUTCHours(),hb=Math.floor((hh+1)/2)%12;
+      const shifted=new Date(+local+(hh===23?86400000:0));
+      const jd=Math.floor(toJulianDay(shifted.getUTCFullYear(),shifted.getUTCMonth()+1,shifted.getUTCDate(),12)+0.5);
+      const sex=bzMod(jd+49,60),ds=sex%10,db=sex%12,hs=bzMod((ds%5)*2+hb,10);
+      const pairs=[[ys,yb],[ms,mb],[ds,db],[hs,hb]];
+      const monthE=BZ_BRANCH_E[mb],dayE=bzStemE(ds),parent=bzMod(dayE-1,5);
+      const raw=[0,0,0,0,0],hidden=[0,0,0,0,0],seasonal=[0,0,0,0,0];
+      const pillars=pairs.map(([s,b],i)=>{
+        const e=bzStemE(s),be=BZ_BRANCH_E[b],hid=BZ_HIDDEN[b];
+        raw[e]++;raw[be]++;hidden[e]++;
+        hid.forEach((st,k)=>hidden[bzStemE(st)]+=BZ_WEIGHTS[hid.length][k]);
+        return {s,b,e,be,hid,life:bzLife(ds,b),stemGod:i===2?'Nhật chủ':bzGod(ds,s)};
+      });
+      hidden.forEach((v,e)=>seasonal[e]=v*BZ_COEFF[bzPhase(e,monthE)]);
+      const roots=pillars.map((p,i)=>({i,stems:p.hid.filter(s=>bzStemE(s)===dayE),life:p.life})).filter(x=>x.stems.length);
+      const aid=pillars.map((p,i)=>({i,stem:p.s})).filter(x=>x.i!==2&&bzStemE(x.stem)===dayE);
+      const resource=pillars.flatMap((p,i)=>[...(i!==2&&p.e===parent?[{i,s:p.s,hidden:false}]:[]),...p.hid.filter(s=>bzStemE(s)===parent).map(s=>({i,s,hidden:true}))]);
+      const branches=pairs.map(p=>p[1]),rel=[];
+      for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){
+        const [a,b]=[branches[i],branches[j]];
+        if(bzMod(a-b,12)===6)rel.push({i,j,text:'Lục xung'});
+        if(BZ_COMBO.some(v=>v.includes(a)&&v.includes(b)&&a!==b))rel.push({i,j,text:'Lục hợp'});
+        if(bzMod(pairs[i][0]-pairs[j][0],10)===5)rel.push({i,j,text:'Thiên can ngũ hợp'});
+      }
+      const sets=[];
+      for(const [kind,groups] of [['Tam hợp',BZ_TRIPLES],['Tam hội',BZ_MEET]])for(const [a,b,c,e] of groups)if([a,b,c].every(x=>branches.includes(x)))sets.push(kind+' '+BZ_E[e]+' ('+[a,b,c].map(x=>BRANCHES[x]).join('–')+')');
+      return {pillars,raw,hidden,seasonal,monthE,dayE,ds,term,solarYear,roots,aid,resource,rel,sets,adjusted:local.toISOString().slice(0,16).replace('T',' '),monthLife:bzLife(ds,mb)};
+    }
+    const BZ_LABELS=['Năm','Tháng','Ngày','Giờ'];
+    const BZ_MODES=[['raw','Số lượng'],['hidden','Có tàng can'],['seasonal','Theo mùa']];
+    let bzMode='seasonal',bzCurrent=null;
+    function bzName(s){return STEMS[s]+' '+BZ_E[bzStemE(s)];}
+    function renderBaziChart(){
+      const c=bzCurrent;if(!c)return;
+      const values=c[bzMode],total=values.reduce((a,b)=>a+b,0),max=Math.max(...values);
+      const order=[...values.keys()].sort((a,b)=>values[b]-values[a]);
+      const top=order.filter(e=>Math.abs(values[e]-max)<1e-9);
+      lhEl('bzModes').innerHTML=BZ_MODES.map(([k,n])=>'<button type="button" data-bz="'+k+'" aria-pressed="'+(bzMode===k)+'">'+n+'</button>').join('');
+      lhEl('bzModes').querySelectorAll('button').forEach(b=>b.onclick=()=>{bzMode=b.dataset.bz;renderBaziChart();});
+      lhEl('bzChartNote').textContent=bzMode==='raw'?'Đếm 8 chữ, chưa xét tàng can và mùa.':bzMode==='hidden'?'Tỷ trọng theo can nổi và tàng can, chưa xét mùa.':'Chỉ số minh họa theo tàng can và hệ số Nguyệt Lệnh; không phải điểm chính thức của sách.';
+      lhEl('bzChart').innerHTML=values.map((v,e)=>{
+        const pct=total?v/total*100:0,label=bzMode==='raw'?String(v):pct.toFixed(1)+'%';
+        return '<div class="bz-col"><strong style="color:'+BZ_C[e]+'">'+label+'</strong><div class="bz-track" role="img" aria-label="'+BZ_E[e]+' '+label+'"><div class="bz-bar" style="height:'+pct+'%;background:'+BZ_C[e]+'"></div></div><b>'+BZ_E[e]+' '+BZ_HAN[e]+'</b><small style="display:block;color:#57534e">'+BZ_PHASE[bzPhase(e,c.monthE)]+'</small></div>';
+      }).join('');
+      const weakest=order.filter(e=>Math.abs(values[e]-values[order[4]])<1e-9);
+      lhEl('bzOverview').innerHTML='<div class="bz-detail"><b>Cao nhất:</b> '+top.map(e=>BZ_E[e]).join(', ')+' · <b>Thấp nhất:</b> '+weakest.map(e=>BZ_E[e]).join(', ')+'<br><b>Đương lệnh:</b> '+BZ_E[c.monthE]+' (Nguyệt chi '+BRANCHES[c.pillars[1].b]+'). Cao nhất trên biểu đồ không đồng nghĩa là Dụng thần hoặc tốt nhất.</div>';
+      lhEl('bzPhase').innerHTML='<div class="bz-detail"><b>Khí theo Nguyệt Lệnh:</b> '+[0,1,4,3,2].map(p=>BZ_PHASE[p]+': '+BZ_E[bzMod(c.monthE+p,5)]).join(' · ')+'</div>';
+    }
+    function renderBazi(){
+      try{
+        const c=bzCurrent=computeBazi(state.date,state.time,state.longitude);
+        lhEl('bzTime').textContent='Thời điểm '+state.date+' '+state.time+' (UTC+7) · giờ hiệu chỉnh '+c.adjusted+' · Tiết '+c.term.name;
+        lhEl('bzPillars').innerHTML=c.pillars.map((p,i)=>'<div class="bz-pillar '+(i===2?'day':'')+'"><small>Trụ '+BZ_LABELS[i]+'</small><small>'+p.stemGod+'</small><b style="color:'+BZ_C[p.e]+'">'+BZ_STEM_HAN[p.s]+' '+STEMS[p.s]+'</b><small>'+(p.s%2?'Âm':'Dương')+' '+BZ_E[p.e]+'</small><b style="color:'+BZ_C[p.be]+'">'+BZ_BRANCH_HAN[p.b]+' '+BRANCHES[p.b]+'</b><small>'+BZ_E[p.be]+' · '+BZ_LIFE[p.life]+'</small><hr>'+p.hid.map((h,k)=>'<div style="color:'+BZ_C[bzStemE(h)]+'">'+bzName(h)+'<small>'+bzGod(c.ds,h)+' · '+(k===0?'Bản khí':k===1?'Trung khí':'Dư khí')+'</small></div>').join('')+'</div>').join('');
+        renderBaziChart();
+        const rootText=c.roots.length?c.roots.map(r=>BZ_LABELS[r.i]+': '+r.stems.map(bzName).join(', ')).join('; '):'Không thấy tàng can đồng hành';
+        const aidText=c.aid.length?c.aid.map(r=>BZ_LABELS[r.i]+': '+bzName(r.stem)).join('; '):'Không thấy can nổi đồng hành ngoài Nhật can';
+        const resourceText=c.resource.length?c.resource.map(r=>BZ_LABELS[r.i]+': '+bzName(r.s)+(r.hidden?' (tàng)':' (lộ)')).join('; '):'Không thấy hành sinh Nhật can';
+        const support=c.seasonal[c.dayE]+c.seasonal[bzMod(c.dayE-1,5)],other=c.seasonal.reduce((a,b)=>a+b,0)-support;
+        lhEl('bzDay').innerHTML='<div class="bz-detail"><b>Nhật chủ '+bzName(c.ds)+'</b> · '+(c.ds%2?'Âm':'Dương')+'<p>Ở Nguyệt chi '+BRANCHES[c.pillars[1].b]+': '+BZ_LIFE[c.monthLife]+'; Ngũ Hành theo tháng: '+BZ_PHASE[bzPhase(c.dayE,c.monthE)]+'.</p></div><div class="bz-factors"><div><b>Đắc Lệnh 得令</b><p>'+(c.monthLife<=4?'Có dấu hiệu đắc lệnh theo vòng Trường Sinh':'Không thuộc nhóm đắc lệnh theo vòng Trường Sinh')+'</p></div><div><b>Đắc Địa 得地</b><p>'+rootText+'. Chỉ dấu thông căn, chưa định đủ lực.</p></div><div><b>Đắc Sinh 得生</b><p>'+resourceText+'</p></div><div><b>Đắc Trợ 得助</b><p>'+aidText+'</p></div></div><div class="bz-detail"><b>So sánh nhóm lực minh họa:</b><p>Sinh + trợ: '+(support/(support+other)*100).toFixed(1)+'% · Khắc + tiết + hao: '+(other/(support+other)*100).toFixed(1)+'%.</p><p>Đây không phải kết luận thân vượng/thân nhược. Cần cân nhắc vị trí, căn khí, lực hợp xung và cách cục trước khi định Dụng thần.</p></div>';
+        const rel=c.rel.map(r=>BZ_LABELS[r.i]+' – '+BZ_LABELS[r.j]+': '+r.text).concat(c.sets);
+        lhEl('bzRelation').innerHTML='<div class="bz-detail"><b>Sinh trợ Nhật chủ:</b> '+BZ_E[bzMod(c.dayE-1,5)]+' sinh '+BZ_E[c.dayE]+'; '+BZ_E[c.dayE]+' trợ đồng hành.<p><b>Tiết / hao / khắc:</b> '+BZ_E[bzMod(c.dayE+1,5)]+' tiết; '+BZ_E[bzMod(c.dayE+2,5)]+' hao; '+BZ_E[bzMod(c.dayE+3,5)]+' khắc.</p><p><b>Quan hệ phát hiện:</b> '+(rel.length?rel.join('; '):'Không thấy lục hợp, lục xung, ngũ hợp, tam hợp/hội đầy đủ.')+'</p><p>Chỉ nhận diện quan hệ, không tự động coi hợp là hóa.</p></div>';
+      }catch(e){lhEl('bzTime').textContent='Không lập được Tứ Trụ: '+String(e.message||e);['bzPillars','bzModes','bzChartNote','bzChart','bzOverview','bzPhase','bzDay','bzRelation'].forEach(id=>lhEl(id).innerHTML='');}
+    }
+    const bzOldRender=renderAll,bzOldSwitch=switchTab;
+    renderAll=function(){bzOldRender();if(state.activeTab==='bazi')renderBazi();};
+    switchTab=function(tab){bzOldSwitch(tab);if(tab==='bazi')renderBazi();};
+    window.addEventListener('DOMContentLoaded',()=>lhEl('tabBazi').addEventListener('click',()=>switchTab('bazi')));
+
+
+    const BZ_NAYIN=[
+      ['Hải Trung Kim',3],['Lư Trung Hỏa',1],['Đại Lâm Mộc',0],['Lộ Bàng Thổ',2],['Kiếm Phong Kim',3],['Sơn Đầu Hỏa',1],
+      ['Giản Hạ Thủy',4],['Thành Đầu Thổ',2],['Bạch Lạp Kim',3],['Dương Liễu Mộc',0],['Tuyền Trung Thủy',4],['Ốc Thượng Thổ',2],
+      ['Tích Lịch Hỏa',1],['Tùng Bách Mộc',0],['Trường Lưu Thủy',4],['Sa Trung Kim',3],['Sơn Hạ Hỏa',1],['Bình Địa Mộc',0],
+      ['Bích Thượng Thổ',2],['Kim Bạch Kim',3],['Phú Đăng Hỏa',1],['Thiên Hà Thủy',4],['Đại Trạch Thổ',2],['Thoa Xuyến Kim',3],
+      ['Tang Đố Mộc',0],['Đại Khê Thủy',4],['Sa Trung Thổ',2],['Thiên Thượng Hỏa',1],['Thạch Lựu Mộc',0],['Đại Hải Thủy',4]
+    ];
+    const BZ_STYLE=[
+      {colors:['Xanh lá','Xanh rêu'],palette:['#15803d','#647b43'],jobs:'Giáo dục, xuất bản, thiết kế, cây xanh, lâm nghiệp',names:'Lâm (rừng), Bách (cây bách), Tùng (cây tùng), Trúc (tre)'},
+      {colors:['Đỏ','Cam','Tím'],palette:['#dc2626','#ea580c','#9333ea'],jobs:'Điện, năng lượng, ẩm thực, truyền thông, chiếu sáng',names:'Minh (sáng), Nhật (mặt trời), Huy (rực sáng), Dương (ánh dương)'},
+      {colors:['Vàng đất','Nâu','Be'],palette:['#ca8a04','#92400e','#d6c5a8'],jobs:'Xây dựng, địa chất, nông nghiệp, vật liệu, quy hoạch',names:'Sơn (núi), Điền (ruộng), Thành (thành lũy), Khôn (đất)'},
+      {colors:['Trắng','Xám','Bạc'],palette:['#ffffff','#94a3b8','#64748b'],jobs:'Cơ khí, chế tạo, kim loại, kỹ thuật chính xác, kiểm định',names:'Kim (vàng), Ngân (bạc), Chung (chuông), Cương (thép)'},
+      {colors:['Đen','Xanh biển','Xanh navy'],palette:['#171717','#2563eb','#172554'],jobs:'Vận tải, logistics, thủy lợi, dịch vụ lưu thông, hàng hải',names:'Hải (biển), Giang (sông), Hà (sông), Vũ (mưa)'}
+    ];
+    const BZ_GUA={1:['Khảm',4,'Bắc',['Đông Nam','Đông','Nam','Bắc']],2:['Khôn',2,'Tây Nam',['Đông Bắc','Tây','Tây Bắc','Tây Nam']],3:['Chấn',0,'Đông',['Nam','Bắc','Đông Nam','Đông']],4:['Tốn',0,'Đông Nam',['Bắc','Nam','Đông','Đông Nam']],6:['Càn',3,'Tây Bắc',['Tây','Đông Bắc','Tây Nam','Tây Bắc']],7:['Đoài',3,'Tây',['Tây Bắc','Tây Nam','Đông Bắc','Tây']],8:['Cấn',2,'Đông Bắc',['Tây Nam','Tây Bắc','Tây','Đông Bắc']],9:['Ly',1,'Nam',['Đông','Đông Nam','Bắc','Nam']]};
+    function bzGua(year,sex){
+      if(!['male','female'].includes(sex))return null;
+      const root=bzMod(year-1,9)+1;
+      let n=bzMod((sex==='male'?11-root:root+4)-1,9)+1;
+      if(n===5)n=sex==='male'?2:8;
+      return {n,data:BZ_GUA[n],east:[1,3,4,9].includes(n)};
+    }
+    function bzUse(c){
+      const d=c.dayE,rel=[0,1,2,3,4].map(i=>bzMod(d+i,5));
+      const weights=rel.map(e=>c.seasonal[e]);
+      const total=weights.reduce((a,b)=>a+b,0);
+      // Exclude the day stem itself from the support ratio; this is a heuristic only.
+      const own=BZ_COEFF[bzPhase(d,c.monthE)],den=total-own;
+      const ratio=den>0?(weights[0]+weights[4]-own)/den:0.5;
+      const root=c.roots.length>0,season=[0,1].includes(bzPhase(d,c.monthE));
+      let status='Chưa rõ',primary=null,secondary=null,reason='Các dấu hiệu sinh trợ và khắc tiết hao chưa đủ đồng thuận; cần luận toàn cục.';
+      const maxOf=inds=>[...inds].sort((a,b)=>weights[b]-weights[a])[0];
+      if(ratio>=0.60&&(root||season)){
+        status='Nghiêng thân vượng';
+        const excess=maxOf([0,4]);
+        if(excess===4){primary=rel[2];secondary=rel[1];reason='Ấn sinh thân nổi trội: xét Tài để chế Ấn và hao thân; xét thêm Thực/Thương.';}
+        else{primary=rel[3];secondary=rel[1];reason='Tỷ Kiếp nổi trội: xét Quan/Sát để chế thân, hoặc Thực/Thương để tiết.';}
+      }else if(ratio<=0.40&&(!season||!root)){
+        status='Nghiêng thân nhược';
+        const excess=maxOf([1,2,3]);
+        if(excess===2){primary=rel[0];secondary=rel[4];reason='Tài tương đối nhiều: xét Tỷ Kiếp trợ thân; Ấn là phương án phụ.';}
+        else{primary=rel[4];secondary=rel[0];reason=excess===3?'Quan/Sát tương đối nhiều: xét Ấn tiết Quan/Sát và sinh thân.':'Thực/Thương tương đối nhiều: xét Ấn sinh thân và chế tiết quá mức.';}
+      }
+      const transit=[];
+      for(let e=0;e<5;e++){
+        const k=bzMod(e+2,5),a=c.seasonal[e]/total,b=c.seasonal[k]/total;
+        if(a>=0.23&&b>=0.23&&Math.min(a,b)/Math.max(a,b)>=0.65)transit.push({a:e,b:k,via:bzMod(e+1,5)});
+      }
+      const month=c.pillars[1].b;
+      const climate=[5,6,7].includes(month)?{e:4,text:'Tháng mùa hạ: xét Thủy điều hậu nếu nóng khô.'}:[11,0,1].includes(month)?{e:1,text:'Tháng mùa đông: xét Hỏa điều hậu nếu lạnh ẩm.'}:null;
+      const special=ratio<=0.15||ratio>=0.85||c.sets.length>0;
+      const conflict=primary!==null&&climate&&climate.e!==primary&&climate.e!==secondary;
+      const transitConflict=primary!==null&&transit.some(x=>x.via!==primary&&x.via!==secondary);
+      const tentative=primary!==null&&!special&&!conflict&&!transitConflict;
+      return {ratio,status,primary,secondary,reason,transit,climate,special,conflict,transitConflict,tentative};
+    }
+    function bzLifeHints(c,u){
+      const main=u.primary;
+      if(main===null)return '<div class="bz-detail">Chưa đủ căn cứ chọn hành ưu tiên. Không tự gán màu, nghề hoặc tên theo Dụng Thần. Có thể xem bảng tương ứng Ngũ Hành bên dưới.</div>';
+      const item=BZ_STYLE[main];
+      return '<div class="bz-detail"><b>Ứng viên hành '+BZ_E[main]+' · '+(u.tentative?'phù ức sơ bộ':'chưa chốt, cần đối chiếu')+'</b><p>'+item.palette.map(x=>'<span style="display:inline-block;width:20px;height:20px;border:1px solid #aaa;border-radius:5px;margin-right:5px;vertical-align:middle;background:'+x+'"></span>').join('')+item.colors.join(', ')+'</p><p><b>Nhóm nghề liên tưởng:</b> '+item.jobs+'.</p><p><b>Ví dụ tên / chữ có nghĩa:</b> '+item.names+'.</p><p>Đây chỉ là liên tưởng văn hóa, không khẳng định màu, nghề hay tên làm thay đổi vận mệnh. Chọn nghề theo năng lực, sở thích và cơ hội; tên theo ý nghĩa, âm đọc, họ và ngữ cảnh.</p></div>';
+    }
+    function renderBzPersonal(){
+      const c=bzCurrent;if(!c)return;
+      const year=c.solarYear,sex=lhEl('bzSex'),rule=lhEl('bzYearRule'),u=bzUse(c);
+      const [yy,mm,dd]=state.date.split('-').map(Number);
+      const lunar=lhLunar(yy,mm,dd),lunarYear=lunar.year;
+      const na=BZ_NAYIN[Math.floor(bzMod(year-4,60)/2)],naLunar=BZ_NAYIN[Math.floor(bzMod(lunarYear-4,60)/2)];
+      lhEl('bzIdentity').innerHTML='<div class="bz-detail"><b>Nạp âm năm trụ:</b> '+na[0]+' ('+BZ_E[na[1]]+') · năm '+year+' theo Lập Xuân.<p><b>Nhật chủ:</b> '+bzName(c.ds)+' ('+(c.ds%2?'Âm':'Dương')+').</p>'+(year!==lunarYear?'<p>Năm âm lịch theo Tết: '+lunarYear+' · '+naLunar[0]+'. Hai mốc năm hiện khác nhau.</p>':'')+'</div>';
+      const line=e=>e===null?'Chưa xác định':BZ_E[e]+' ('+BZ_HAN[e]+')';
+      const signals=[u.special?'Có dấu hiệu cực lệch hoặc hội/hợp cục; cần xét cách cục đặc biệt.':'',u.conflict?'Điều hậu khác ứng viên phù ức.':'',u.transitConflict?'Thông quan khác ứng viên phù ức.':''].filter(Boolean).join(' ');
+      lhEl('bzUseGod').innerHTML='<div class="bz-detail"><b>Dụng Thần là gì?</b><p>Yếu tố được chọn trong cách luận Tứ Trụ để điều chỉnh thiên lệch. Phù ức xét mạnh yếu; thông quan xét hai hành đối kháng; điều hậu xét nóng lạnh, khô ẩm.</p><p><b>Nhật chủ:</b> '+u.status+' · tỷ lệ sinh trợ sau khi trừ Nhật can '+(100*u.ratio).toFixed(1)+'% (chỉ số minh họa).</p><p><b>Phù ức – ứng viên ưu tiên:</b> '+line(u.primary)+'. '+u.reason+'</p><p><b>Phương án phụ:</b> '+line(u.secondary)+' (chưa xác lập Hỷ thần).</p><p><b>Thông quan:</b> '+(u.transit.length?u.transit.map(x=>BZ_E[x.a]+' khắc '+BZ_E[x.b]+'; xét '+BZ_E[x.via]+' nối sinh').join('; '):'Chưa thấy cặp đối kháng nổi trội theo bộ lọc sơ bộ.')+'</p><p><b>Điều hậu:</b> '+(u.climate?u.climate.text:'Chưa gán hành điều hậu theo mùa; cần xét toàn cục.')+'</p><p><b>Kết luận:</b> '+(u.tentative?'Có ứng viên Dụng Thần sơ bộ; chưa xác định chính thức.':'Chưa đủ căn cứ chốt Dụng Thần.')+' '+signals+'</p><p>Ngưỡng 40/60%, bộ lọc 23% và trọng số là quy ước minh họa của ứng dụng, không phải công thức Thiệu Vĩ Hoa. Chưa xét đầy đủ cự ly, hợp hóa, tòng cách, chuyên vượng, đại vận hoặc điều hậu chi tiết.</p><p><a style="text-decoration:underline" href="https://www.quanxue.cn/qt_mingxiang/sizhu/sizhu27.html" target="_blank" rel="noopener">Tham khảo chương 7.1–7.4: Dụng thần, phù ức, thông quan, điều hậu</a></p></div>';
+      lhEl('bzSuggestions').innerHTML=bzLifeHints(c,u)+'<details class="bz-detail"><summary>Tra bảng màu, nghề và ý nghĩa tên theo 5 hành</summary>'+BZ_STYLE.map((a,i)=>'<p><b>'+BZ_E[i]+':</b> '+a.colors.join(', ')+' · '+a.jobs+' · '+a.names+'</p>').join('')+'<p>Phân nhóm nghề và tên là quy ước tham khảo; chữ Hán, âm nghĩa và trường phái có thể khác nhau.</p></details>';
+      const branch=bzMod(year-4,12),group=BZ_TRIPLES.find(a=>a.slice(0,3).includes(branch)),pair=BZ_COMBO.find(a=>a.includes(branch));
+      lhEl('bzAge').innerHTML='<div class="bz-detail"><b>Tuổi theo trụ năm:</b> '+BRANCHES[branch]+'<p><b>Tam hợp:</b> '+group.slice(0,3).filter(b=>b!==branch).map(b=>BRANCHES[b]).join(', ')+'</p><p><b>Lục hợp:</b> '+BRANCHES[pair.find(b=>b!==branch)]+' · <b>Lục xung:</b> '+BRANCHES[bzMod(branch+6,12)]+'</p><p>Chỉ xét địa chi năm theo truyền thống; không suy ra tính cách, hôn nhân hoặc năng lực hợp tác. Không dùng làm tiêu chí chọn người.</p></div>';
+      const selectedYear=rule.value==='solar'?year:lunarYear,g=bzGua(selectedYear,sex.value);
+      lhEl('bzHouse').innerHTML=g?'<div class="bz-detail"><b>'+g.data[0]+' · '+BZ_E[g.data[1]]+' · '+(g.east?'Đông':'Tây')+' tứ mệnh</b><p>Năm tính '+selectedYear+' · cung số '+g.n+' · phương gốc '+g.data[2]+'</p><div class="bz-factors">'+['Sinh Khí','Thiên Y','Diên Niên','Phục Vị'].map((n,i)=>'<div><b>'+n+'</b><p>'+g.data[3][i]+'</p></div>').join('')+'</div><p>Nhóm hướng theo Bát Trạch: '+(g.east?'Đông, Đông Nam, Bắc, Nam':'Tây, Tây Bắc, Tây Nam, Đông Bắc')+'. Các hướng chỉ mang ý nghĩa truyền thống.</p></div>':'<div class="bz-detail">Chọn Nam hoặc Nữ để tính cung phi, Đông/Tây tứ mệnh và bốn hướng theo Bát Trạch.</div>';
+      sex.onchange=rule.onchange=renderBzPersonal;
+    }
+    const bzPersonalOld=renderBazi;
+    renderBazi=function(){bzPersonalOld();if(lhEl('bzPillars').innerHTML)renderBzPersonal();else ['bzIdentity','bzUseGod','bzSuggestions','bzAge','bzHouse'].forEach(id=>lhEl(id).innerHTML='');};
+
+
+    // Calendar uses civil Vietnam dates, without the divination-specific 23h rollover.
+    const CAL_MOD=(n,m)=>(n%m+m)%m;
+    const CAL_DAY=86400000;
+    const calIso=d=>d.toISOString().slice(0,10);
+    const calMonthOf=d=>d.slice(0,7);
+    const calTodayIso=()=>new Date(Date.now()+7*3600000).toISOString().slice(0,10);
+    const calTerm=deg=>SOLAR_TERMS.find(t=>t.deg===CAL_MOD(deg,360));
+    const calJD=ms=>ms/CAL_DAY+2440587.5;
+    const calCivil=(date,time='00:00')=>Date.parse(date+'T'+time+':00+07:00');
+    const calFmt=ms=>new Date(ms+7*3600000).toISOString().slice(0,16).replace('T',' ');
+    const calDeg=ms=>getSolarLongitude(calJD(ms));
+    function calCross(start,target){
+      let lo=start,hi=start+17*CAL_DAY;
+      if(CAL_MOD(calDeg(start)-target+180,360)-180>=0)return start;
+      for(let i=0;i<40;i++){
+        const mid=(lo+hi)/2;
+        if(CAL_MOD(calDeg(mid)-target+180,360)-180<0)lo=mid;else hi=mid;
+      }
+      return (lo+hi)/2;
+    }
+    function calTermOn(date){
+      const a=calCivil(date),b=a+CAL_DAY;
+      const n=Math.floor(calDeg(a)/15),end=Math.floor(calDeg(b-1)/15);
+      if(n===end)return null;
+      const deg=CAL_MOD((n+1)*15,360),ms=calCross(a,deg);
+      return {deg,ms,name:calTerm(deg).name,date:calFmt(ms).slice(0,10)};
+    }
+    function calCells(month){
+      const [y,m]=month.split('-').map(Number),first=Date.UTC(y,m-1,1);
+      const off=(new Date(first).getUTCDay()+6)%7;
+      return Array.from({length:42},(_,i)=>{
+        const d=new Date(first+(i-off)*CAL_DAY),iso=calIso(d),lunar=lhLunar(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate());
+        return {iso,day:d.getUTCDate(),lunar,term:calTermOn(iso),inMonth:calMonthOf(iso)===month,weekday:i%7};
+      });
+    }
+    function calSolarInfo(date,time){
+      const ms=calCivil(date,time),lambda=calDeg(ms),idx=Math.floor(lambda/15),current=calTerm(idx*15),next=calTerm((idx+1)*15),nextMs=calCross(ms,next.deg);
+      const jd=calJD(ms),T=(jd-2451545)/36525,eps=(23.439291-0.0130042*T)*Math.PI/180;
+      const decl=Math.asin(Math.sin(eps)*Math.sin(lambda*Math.PI/180))*180/Math.PI;
+      return {lambda,earth:CAL_MOD(lambda+180,360),current,next,nextMs,decl,ms};
+    }
+    let calBrowse='',calLastSelected='';
+    function calOrbitSvg(info){
+      const cx=210,cy=210,r=115;
+      const point=(deg,rad)=>[cx+rad*Math.cos(deg*Math.PI/180),cy-rad*Math.sin(deg*Math.PI/180)];
+      const ep=point(info.earth,r);
+      const ticks=Array.from({length:24},(_,i)=>{
+        const sun=i*15,earth=CAL_MOD(sun+180,360),a=point(earth,r+5),b=point(earth,r+11),label=point(earth,r+28),major=i%6===0;
+        const name=calTerm(sun).name;
+        return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+(major?'#fbbf24':'#94a3b8')+'" stroke-width="'+(major?2:1)+'"/><text x="'+label[0]+'" y="'+label[1]+'" text-anchor="middle" dominant-baseline="middle" fill="'+(major?'#fde68a':'#e2e8f0')+'" font-size="'+(major?10:9)+'">'+name+'</text>';
+      }).join('');
+      return '<svg viewBox="0 0 420 420" role="img" aria-label="Sơ đồ quỹ đạo Trái Đất qua 24 tiết khí" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="420" rx="16" fill="#102437"/><circle cx="210" cy="210" r="115" fill="none" stroke="#9cb8d0" stroke-width="1.5"/><circle cx="210" cy="210" r="153" fill="none" stroke="#466176" stroke-dasharray="2 6"/>'+ticks+'<line x1="95" y1="210" x2="325" y2="210" stroke="#64748b" stroke-dasharray="3 5"/><line x1="210" y1="95" x2="210" y2="325" stroke="#64748b" stroke-dasharray="3 5"/><line x1="210" y1="210" x2="'+ep[0]+'" y2="'+ep[1]+'" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5 5"/><circle cx="210" cy="210" r="24" fill="#fbbf24"/><circle cx="210" cy="210" r="29" fill="none" stroke="#fbbf24" opacity=".4"/><text x="210" y="246" fill="#fde68a" font-size="11" text-anchor="middle">Mặt Trời</text><g><circle cx="'+ep[0]+'" cy="'+ep[1]+'" r="14" fill="#3b82f6" stroke="#c7e4ff" stroke-width="1.5"/><path d="M'+(ep[0]-7)+' '+(ep[1]-8)+' q12 -6 12 6 q-7 2 -3 7 q-8 3 -10 -4 Z" fill="#86efac"/><text x="'+ep[0]+'" y="'+(ep[1]+26)+'" fill="#dbeafe" font-size="11" font-weight="700" text-anchor="middle">Trái Đất</text></g><text x="210" y="20" font-size="10" fill="#e2e8f0" text-anchor="middle">Quỹ đạo năm · 24 tiết khí</text><text x="210" y="404" font-size="10" fill="#cbd5e1" text-anchor="middle">Mỗi tiết cách nhau 15° kinh độ Mặt Trời</text></svg>';
+    }
+    function calSelect(date,time){
+      state.date=date;
+      if(time)state.time=time;
+      lhEl('dateInput').value=state.date;lhEl('timeInput').value=state.time;
+      calBrowse=calMonthOf(date);calLastSelected=date;
+      renderAll();
+    }
+    function calMove(delta){
+      const [y,m]=calBrowse.split('-').map(Number),d=new Date(Date.UTC(y,m-1+delta,1)),next=calIso(d).slice(0,7);
+      if(next<'1900-01'||next>'2100-12')return;
+      calBrowse=next;renderCalendar();
+    }
+    function renderCalendar(){
+      try{
+        if(!calBrowse||calLastSelected!==state.date){calBrowse=calMonthOf(state.date);calLastSelected=state.date;}
+        if(calBrowse<'1900-01'||calBrowse>'2100-12')throw Error('Lịch hỗ trợ tra cứu từ 1900 đến 2100.');
+        const [y,m]=calBrowse.split('-').map(Number),today=calTodayIso(),cells=calCells(calBrowse);
+        lhEl('calTitle').textContent='Tháng '+String(m).padStart(2,'0')+'/'+y;
+        lhEl('calJump').value=calBrowse;
+        lhEl('calPrev').disabled=calBrowse==='1900-01';lhEl('calNext').disabled=calBrowse==='2100-12';
+        lhEl('calGrid').innerHTML=cells.map(c=>{
+          const l=c.lunar,cls=['cal-day',c.inMonth?'':'out',c.weekday===5?'sat':c.weekday===6?'sun':'',c.iso===today?'today':''].join(' ');
+          const lunar=l.day+'/'+l.month+(l.leap?'N':'');
+          return '<button type="button" class="'+cls+'" data-cal-date="'+c.iso+'" aria-pressed="'+(c.iso===state.date)+'" aria-label="'+c.iso+', âm '+lunar+(c.term?', '+c.term.name:'')+'"><b>'+c.day+'</b><small>'+lunar+'</small>'+(c.term?'<em>'+c.term.name+'</em>':'')+'</button>';
+        }).join('');
+        lhEl('calGrid').querySelectorAll('button').forEach(b=>b.onclick=()=>calSelect(b.dataset.calDate));
+        const [sy,sm,sd]=state.date.split('-').map(Number),l=lhLunar(sy,sm,sd),c=computeBazi(state.date,state.time,state.longitude),info=calSolarInfo(state.date,state.time);
+        const daySex=CAL_MOD(lhJdn(sy,sm,sd)+49,60);
+        lhEl('calSelected').innerHTML='<div class="cal-info"><b>Ngày đang chọn: '+String(sd).padStart(2,'0')+'/'+String(sm).padStart(2,'0')+'/'+sy+'</b><p>Âm lịch: '+l.day+'/'+l.month+(l.leap?' nhuận':'')+'/'+l.year+' · Ngày '+STEMS[daySex%10]+' '+BRANCHES[daySex%12]+' (ngày lịch dân sự).</p><p>Tứ trụ tại '+state.time+': '+c.pillars.map(p=>STEMS[p.s]+' '+BRANCHES[p.b]).join(' · ')+'</p><p>Tiết khí hiện tại: '+info.current.name+'. Chọn ngày ở lịch sẽ đổi ngày dùng chung cho Kỳ Môn, Phi Tinh, Lục Hào và Tứ Trụ; giữ giờ đang chọn.</p></div>';
+        const terms=cells.filter(v=>v.inMonth&&v.term);
+        lhEl('calMonthTerms').innerHTML='<div class="cal-info"><b>Tiết khí trong tháng '+m+'</b>'+terms.map(v=>'<button type="button" data-term-date="'+calFmt(Math.ceil(v.term.ms/60000)*60000).slice(0,10)+'" data-term-time="'+calFmt(Math.ceil(v.term.ms/60000)*60000).slice(11,16)+'">'+v.term.name+' · '+calFmt(v.term.ms)+' · '+v.term.deg+'°</button>').join('')+'<small class="cal-muted">Giờ giao tiết xấp xỉ UTC+7. Chạm để chuyển tới phút đầu tiên sau giao tiết.</small></div>';
+        lhEl('calMonthTerms').querySelectorAll('button').forEach(b=>b.onclick=()=>calSelect(b.dataset.termDate,b.dataset.termTime));
+        lhEl('calOrbit').innerHTML=calOrbitSvg(info);
+        lhEl('calSunInfo').innerHTML='<div class="cal-info"><b>Thời điểm '+state.date+' '+state.time+' (UTC+7)</b><p>Kinh độ hoàng đạo biểu kiến của Mặt Trời: '+info.lambda.toFixed(2)+'°.</p><p>Góc vị trí Trái Đất trên sơ đồ: '+info.earth.toFixed(2)+'° (đối diện Mặt Trời 180° theo quy ước).</p><p>Xích vĩ Mặt Trời xấp xỉ: '+info.decl.toFixed(2)+'° ('+(info.decl>=0?'Bắc':'Nam')+').</p><p>Tiết hiện tại: <b>'+info.current.name+'</b> · Tiết tiếp theo: <b>'+info.next.name+'</b> · '+calFmt(info.nextMs)+' (UTC+7).</p></div>';
+      }catch(e){lhEl('calTitle').textContent=String(e.message||e);['calGrid','calSelected','calMonthTerms','calOrbit','calSunInfo'].forEach(id=>lhEl(id).innerHTML='');}
+    }
+    const calOldRender=renderAll,calOldSwitch=switchTab;
+    renderAll=function(){calOldRender();if(state.activeTab==='calendar')renderCalendar();};
+    switchTab=function(tab){calOldSwitch(tab);if(tab==='calendar')renderCalendar();};
+    window.addEventListener('DOMContentLoaded',()=>{
+      lhEl('tabCalendar').addEventListener('click',()=>switchTab('calendar'));
+      lhEl('calPrev').addEventListener('click',()=>calMove(-1));
+      lhEl('calNext').addEventListener('click',()=>calMove(1));
+      lhEl('calToday').addEventListener('click',()=>{calBrowse=calMonthOf(calTodayIso());calSelect(calTodayIso());});
+      lhEl('calJump').addEventListener('change',e=>{if(/^\d{4}-\d{2}$/.test(e.target.value)&&e.target.value>='1900-01'&&e.target.value<='2100-12'){calBrowse=e.target.value;renderCalendar();}});
+    });
 
   </script>
 </body>
