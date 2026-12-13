@@ -118,7 +118,7 @@
         <button id="tabBazi" type="button" class="px-3.5 py-1.5 text-sm font-medium rounded-lg transition text-stone-600 hover:text-stone-900">Tứ Trụ · Ngũ Hành</button>
         <button id="tabCalendar" type="button" class="px-3.5 py-1.5 text-sm font-medium rounded-lg transition text-stone-600 hover:text-stone-900">Lịch âm dương · Tiết khí</button>
         <button id="tabFeng" type="button" class="px-3.5 py-1.5 text-sm font-medium rounded-lg transition text-stone-600 hover:text-stone-900">La bàn · Phong thủy nhà</button>
-        <button id="tabGlossary" type="button" class="px-3.5 py-1.5 text-sm font-medium rounded-lg transition text-stone-600 hover:text-stone-900">
+        <button id="tabHomeDesign" type="button" class="px-3.5 py-1.5 text-sm font-medium rounded-lg transition text-stone-600 hover:text-stone-900">Thiết kế nhà · Chọn đất</button><button id="tabGlossary" type="button" class="px-3.5 py-1.5 text-sm font-medium rounded-lg transition text-stone-600 hover:text-stone-900">
           Tra Cứu Bát Môn · Tinh · Thần
         </button>
       </div>
@@ -126,7 +126,16 @@
       <div id="alertBanner" class="hidden text-xs font-medium px-3 py-1.5 rounded-xl border"></div>
     </nav>
 
-    <section id="viewFeng" class="hidden" style="min-width:0">
+    <section id="viewHomeDesign" class="hidden" style="min-width:0">
+<div class="cal-panel"><h2>Thiết kế nhà ở · Bảng diện tích</h2><p class="cal-muted">TCVN 13967:2024, điều 5.9–5.10. Mức tối thiểu theo phạm vi tiêu chuẩn; khoảng gợi ý là kinh nghiệm lập phương án, không bắt buộc.</p><div id="hdRoomTable" style="overflow-x:auto"></div><div id="hdProjectInputs" class="fs-fields"></div><div id="hdTotal"></div><p class="cal-muted">Diện tích sàn dự trù và diện tích chiếm đất trung bình không thay cho tính diện tích theo quy hoạch, mật độ và hệ số sử dụng đất. Kiểm tra mặt bằng từng tầng, chỉ giới và khoảng lùi.</p></div>
+<div class="cal-panel"><h2>Cửa sổ · Chiều cao · Khối tích phòng</h2><label class="cal-muted">Loại phòng<select id="hdRoom" class="fs-button"></select></label><div id="hdRoomInputs" class="fs-fields"></div><div id="hdRoomResult"></div><p class="cal-muted">Mục tiêu cửa sổ/sàn và diện tích mở/sàn mặc định 20% và 10% chỉ là giả định có thể chỉnh, không phải mức bắt buộc chung. Phân biệt diện tích ô cửa, kính lấy sáng, diện tích mở hữu hiệu (trừ khung/lưới và giới hạn góc mở). Không kết luận đủ sáng/gió từ tỷ lệ đơn thuần.</p></div>
+<div class="cal-panel"><h2>Thông gió ngang · Thông gió dọc</h2><div id="hdAirDiagram"></div><div id="hdAirInputs" class="fs-fields"></div><div id="hdAirResult"></div><p class="cal-muted">Hai cửa nối tiếp, dòng lý tưởng ổn định; không cộng trực tiếp lưu lượng do gió và nhiệt. Xét hướng gió, nắng, bụi, ồn, mưa, an ninh, lưới côn trùng. Hút riêng bếp/WC; gara không cấp gió vào phòng ở. Giếng trời không được làm mất yêu cầu ngăn cháy, thoát khói, thoát nạn.</p></div>
+<div class="cal-panel"><h2>Tỷ lệ vàng · Phối màu 60/30/10</h2><div id="hdGoldenInputs" class="fs-fields"></div><div id="hdGoldenResult"></div><p class="cal-muted">1:1,618 và 60/30/10 là gợi ý thẩm mỹ, không phải quy chuẩn. Ưu tiên công năng, đồ đạc, vật liệu, kết cấu, ánh sáng và độ phản xạ.</p></div>
+<div class="cal-panel"><h2>Sân vườn · Tiểu cảnh · Ao hồ · Gara</h2><div id="hdOutdoor"></div></div>
+<div class="cal-panel"><h2>Khảo sát khu đất · Địa lý Tả Ao</h2><p class="cal-muted">Hai nhóm độc lập: điều kiện kỹ thuật cần xác minh và hình thế truyền thống Long – Sa – Thủy – Minh đường – Huyệt. Không dùng phong thủy bù rủi ro kỹ thuật.</p><div id="hdSite"></div><div id="hdSiteResult"></div><h3 style="font-weight:700;margin-top:10px">Cao độ nền nhà</h3><div id="hdElevationInputs" class="fs-fields"></div><div id="hdElevation"></div><p class="cal-muted">Không có mức nâng nền chung cho mọi khu đất. Cần cao độ quy hoạch, khảo sát ngập, địa chất, thoát nước, lối tiếp cận và dốc gara; không làm nước tràn sang nhà bên.</p></div>
+<div class="cal-panel"><details><summary style="font-weight:700">Nguồn và giới hạn</summary><p class="cal-muted"><a href="https://tieuchuan.vsqi.gov.vn/tieuchuan/view?sohieu=TCVN+13967%3A2024" target="_blank" rel="noopener">TCVN 13967:2024 – danh mục chính thức</a> · <a href="https://atld.vn/law/3232/content" target="_blank" rel="noopener">Nội dung tham khảo</a> · <a href="https://www.yourhome.gov.au/passive-design/ventilation-airtightness" target="_blank" rel="noopener">YourHome – thông gió</a> · <a href="https://vienkientrucphongthuy.org.vn/ta-ao/di-san-dia-ly-ta-ao/" target="_blank" rel="noopener">Di sản địa lý Tả Ao</a>. Không thay thế hồ sơ thiết kế, khảo sát địa chất, QCVN và quy định địa phương. Hình thế là tổng hợp ứng dụng từ truyền thống, không phải nguyên văn sách Tả Ao đã đối chiếu, không chứng minh vận mệnh.</p></details></div></section>
+<style>.hd-table{width:100%;border-collapse:collapse;min-width:365px;font-size:12px}.hd-table th,.hd-table td{border-bottom:1px solid #e7e5e4;padding:6px 3px;text-align:left}.hd-table input{width:56px;border:1px solid #d6d3d1;border-radius:5px;padding:4px;background:white;color:#292524}.hd-check{display:flex;gap:7px;align-items:start;margin:7px 0;font-size:13px}.hd-check small{display:block;color:#57534e;font-size:11px}#hdAirDiagram svg{display:block;width:100%;max-width:600px;margin:6px auto}</style>
+<section id="viewFeng" class="hidden" style="min-width:0">
   <div class="cal-panel">
     <h2>La bàn phong thủy 羅盤 · 24 sơn</h2>
     <div id="fsModes" class="astro-modes"><button data-fs-mode="phi" type="button">Phi Tinh</button><button data-fs-mode="bat" type="button">Bát Trạch</button></div>
@@ -1131,7 +1140,7 @@
         liu: [document.getElementById('tabLiu'), document.getElementById('viewLiu')],
         bazi: [document.getElementById('tabBazi'), document.getElementById('viewBazi')],
         calendar: [document.getElementById('tabCalendar'), document.getElementById('viewCalendar')],
-        feng: [document.getElementById('tabFeng'), document.getElementById('viewFeng')]
+        feng: [document.getElementById('tabFeng'), document.getElementById('viewFeng')], homeDesign: [document.getElementById('tabHomeDesign'), document.getElementById('viewHomeDesign')]
       };
       Object.entries(tabs).forEach(([key, [btn, view]]) => {
         if (key === tab) {
@@ -2091,6 +2100,62 @@
       });
       window.addEventListener('deviceorientationabsolute',fsSensorEvent);window.addEventListener('deviceorientation',fsSensorEvent);
     });
+
+
+    const HD_ROOMS=[['Khách',13,18,30,2.6,1,22],['Sinh hoạt chung',13,16,25,2.6,0,18],['Bếp + ăn',12,16,25,2.6,1,20],['Ngủ đơn',9,10,14,2.6,1,12],['Ngủ đôi',12,14,20,2.6,1,16],['Ngủ chính (đôi)',12,18,25,2.6,1,20],['WC',3,4,6,2.3,2,4],['Kho',3,4,8,2.3,1,4],['Sảnh',null,4,8,null,1,6],['Gara một ô tô',null,18,25,null,1,20],['Làm việc',null,8,12,2.6,0,10],['Bếp riêng',null,8,12,2.3,0,10],['Giặt là',null,3,6,2.3,0,4],['Tầng hầm (khu chung)',null,0,0,2.0,0,0]];
+    const HD_SITE=[['Pháp lý và quy hoạch','Giấy chứng nhận, mục đích đất ở, chỉ giới, lộ giới, tranh chấp, quyền tiếp cận.'],['Ngập và thoát nước','Đo cao độ cùng mốc, lịch sử ngập, đường thoát; không xây vùng rủi ro khi chưa có giải pháp an toàn.'],['Địa chất và ổn định','Đất yếu, ao san lấp, sạt lở, nước ngầm, móng nhà liền kề.'],['Giao thông và cứu hộ','Đường vào, cứu hỏa, xe quay, dốc, thoát nạn.'],['Hạ tầng','Điện, nước, thoát nước mưa/thải, hành lang kỹ thuật.'],['Vi khí hậu','Nắng Tây, gió mùa, bụi, ồn, ô nhiễm, bóng che.'],['Long · mạch địa hình','Quan sát đường sống đất, gò đồi, thế cao thấp; không đồng nhất với địa chất chịu lực.'],['Sa · thế bao bọc','Quan sát phía sau, trái phải che chở; không để che sáng/gió hoặc nguy cơ sạt lở.'],['Thủy · dòng nước','Xem nước đến, thoát đi, thủy khẩu; không tạo nước tù hay giữ nước sát móng.'],['Minh đường · khoảng mở','Quan sát sân, tầm nhìn, không gian thoáng trước nhà; giữ lối đi và thoát nước.'],['Huyệt · vị trí đặt nhà','Xem vị trí có nền ổn định, thoát nước, phù hợp công năng; đối chiếu tọa hướng riêng.']];
+    const HD_INPUTS={
+      hdProjectInputs:[['Land','Đất (m²)',200,1,100000],['Floors','Số tầng dự kiến',2,1,20,1],['Extra','Cộng giao thông, tường, kỹ thuật (%)',25,0,100],['Garden','Sân vườn mục tiêu (m²)',40,0,100000]],
+      hdRoomInputs:[['Width','Rộng thông thủy (m)',3.6,.1,100],['Length','Dài thông thủy (m)',4.2,.1,100],['Height','Cao thông thủy (m)',2.8,.1,30],['FloorHeight','Cao sàn–sàn (m)',3.3,.1,30],['Window','Tổng ô cửa sổ (m²)',3,0,1000],['In','Mở hữu hiệu cửa cấp (m²)',1,0,1000],['Out','Mở hữu hiệu cửa thoát (m²)',1,0,1000],['Target','Mục tiêu cửa sổ/sàn (%)',20,0,100],['OpenTarget','Mục tiêu tổng mở/sàn (%)',10,0,100]],
+      hdAirInputs:[['StackH','Chênh cao tâm cửa thấp–cao (m)',3,0,100],['Tin','Nhiệt độ trong (°C)',30,-30,60],['Tout','Nhiệt độ ngoài (°C)',26,-30,60],['Wind','Gió ngoài tham khảo (m/s)',1,0,50],['Cp','Chênh hệ số áp lực ΔCp',.3,0,2,.05],['Cd','Hệ số lưu lượng Cd',.6,.1,1,.05]],
+      hdGoldenInputs:[['Golden','Cạnh ngắn (m)',3.6,.1,100]],
+      hdElevationInputs:[['Road','Cao độ đường tham chiếu (m)',0,-1000,1000,.01],['Flood','Cao độ ngập thiết kế (m)','',-1000,1000,.01],['Level','Cao độ nền hoàn thiện (m)',.45,-1000,1000,.01],['Freeboard','Dự phòng ngập do thiết kế chọn (m)','',0,100,.01]]
+    };
+    const hdNum=id=>{const v=lhEl(id).value;return String(v).trim()===''?NaN:Number(v);};
+    const hdF=(v,d=2)=>Number.isFinite(v)?v.toLocaleString('vi-VN',{maximumFractionDigits:d}):'—';
+    const hdBox=x=>'<div class="cal-info">'+x+'</div>';
+    function hdTotals(rows,land,floors,extra,garden){const usable=rows.reduce((a,r)=>a+r.count*r.area,0),gross=usable*(1+extra/100),avg=gross/floors;return {usable,gross,avg,density:100*avg/land,left:land-avg-garden};}
+    function hdMetrics(w,l,h,fh,win,ain,aout,target,ot){const a=w*l;return {a,vol:a*h,service:fh-h,wr:100*win/a,or:100*(ain+aout)/a,req:a*target/100,reqOpen:a*ot/100,ratio:Math.max(w,l)/Math.min(w,l)};}
+    function hdVent(ain,aout,H,ti,to,wind,cp,cd,vol){const eff=ain>0&&aout>0?1/Math.sqrt(1/(ain*ain)+1/(aout*aout)):0,temp=(ti+to)/2+273.15,stack=cd*eff*Math.sqrt(2*9.81*H*Math.abs(ti-to)/temp)*3600,cross=cd*eff*wind*Math.sqrt(cp)*3600;return {eff,stack,cross,stackACH:stack/vol,crossACH:cross/vol};}
+    let hdInit=false;
+    function hdInitView(){
+      for(const [id,fields] of Object.entries(HD_INPUTS))lhEl(id).innerHTML=fields.map(([n,label,v,min,max,step])=>'<label>'+label+'<input id="hd'+n+'" type="number" value="'+v+'" min="'+min+'" max="'+max+'" step="'+(step||.1)+'"></label>').join('');
+      lhEl('hdGoldenInputs').insertAdjacentHTML('beforeend',['#e8dfd0','#887b68','#36594b'].map((c,i)=>'<label>'+[60,30,10][i]+'% màu<input id="hdColor'+i+'" type="color" value="'+c+'"></label>').join(''));
+      lhEl('hdRoomTable').innerHTML='<table class="hd-table"><thead><tr><th>Phòng</th><th>Min m²</th><th>Gợi ý m²</th><th>SL</th><th>m²/phòng</th></tr></thead><tbody>'+HD_ROOMS.map((r,i)=>'<tr><td>'+r[0]+'</td><td>'+(r[1]??'—')+'</td><td>'+(r[2]?r[2]+'–'+r[3]:'—')+'</td><td><input id="hdCount'+i+'" type="number" min="0" max="100" step="1" value="'+r[5]+'"></td><td><input id="hdArea'+i+'" type="number" min="0" step=".1" value="'+r[6]+'"></td></tr>').join('')+'</tbody></table>';
+      lhEl('hdRoom').innerHTML=HD_ROOMS.map((r,i)=>'<option value="'+i+'">'+r[0]+'</option>').join('');lhEl('hdRoom').value='4';
+      lhEl('hdAirDiagram').innerHTML='<svg viewBox="0 0 360 245" role="img" aria-label="Thông gió ngang và dọc"><defs><marker id="hdArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#15803d"/></marker></defs><g fill="none" stroke="#78716c" stroke-width="2"><path d="M35 38H325V55 M325 85V105H35V85 M35 55V38"/><path d="M50 215V184 M50 165V142H155V125H225V138 M225 158V142H310V215H50"/></g><g stroke="#15803d" stroke-width="3" fill="none" marker-end="url(#hdArrow)"><path d="M5 70H340"/><path d="M10 175H95Q180 175 190 130L190 115"/><path d="M190 165Q230 148 260 148"/></g><g font-size="11" fill="currentColor" text-anchor="middle"><text x="180" y="20">Thông gió ngang · cửa đối diện / khác hướng</text><text x="180" y="119">Thông gió dọc · khí nóng thoát cao</text><text x="180" y="235">Khí cấp thấp, đường gió liên tục</text></g></svg>';
+      lhEl('hdOutdoor').innerHTML=hdBox('<b>Gợi ý sơ bộ, không phải chuẩn bắt buộc</b><p>Sân trước: lối đi, đỗ xe, khoảng đệm nắng mưa; sân sau/giếng trời: lấy sáng gió nếu đáp ứng PCCC. Vườn nhỏ 15–40 m², tiểu cảnh khô 2–6 m² là ví dụ khởi tạo, không có tỷ lệ bắt buộc.</p><p>Ao hồ: chống đuối nước, chống thấm, chống trơn, thoát tràn, lọc nước, tránh muỗi; không ảnh hưởng móng, hệ thống kỹ thuật. Chọn cây theo tán, rễ, ánh sáng và khoảng cách móng.</p><p>Gara một xe: tham khảo 3,2 × 6 m (19,2 m²) thông thủy, kiểm tra kích thước xe, mở cửa, dốc, chiều cao, lối đi, ngăn cháy và hút khí thải riêng.</p>');
+      lhEl('hdSite').innerHTML=HD_SITE.map(([name,desc],i)=>'<label class="hd-check"><input type="checkbox" id="hdSite'+i+'"><span><b>'+name+'</b><small>'+desc+'</small></span></label>').join('');
+      lhEl('viewHomeDesign').querySelectorAll('input,select').forEach(el=>{el.addEventListener('input',renderHomeDesign);el.addEventListener('change',renderHomeDesign);});hdInit=true;
+    }
+    function renderHomeDesign(){
+      if(!hdInit)hdInitView();
+      const rows=HD_ROOMS.map((r,i)=>({count:hdNum('hdCount'+i),area:hdNum('hdArea'+i),min:r[1],name:r[0]})),num=n=>hdNum('hd'+n);
+      const land=num('Land'),floors=num('Floors'),extra=num('Extra'),garden=num('Garden');
+      if(rows.every(r=>Number.isInteger(r.count)&&r.count>=0&&r.count<=100&&r.area>=0&&(r.count===0||r.area>0))&&land>0&&Number.isInteger(floors)&&floors>=1&&floors<=20&&extra>=0&&extra<=100&&garden>=0){
+        const x=hdTotals(rows,land,floors,extra,garden),bad=rows.filter(r=>r.count&&r.min!==null&&r.area<r.min);
+        lhEl('hdTotal').innerHTML=hdBox('<b>Tổng diện tích phòng '+hdF(x.usable)+' m² · dự trù sàn '+hdF(x.gross)+' m²</b><p>Bình quân '+hdF(x.avg)+' m²/tầng. Giả định tầng bằng nhau: chiếm đất '+hdF(x.density,1)+'%, còn '+hdF(x.left)+' m² sau sân vườn mục tiêu.</p><p class="'+(bad.length||x.left<0?'fs-caution':'')+'">'+(bad.length?'Dưới mức diện tích đã tra: '+bad.map(r=>r.name).join(', '):'Không thấy phòng dưới mức diện tích đã tra.')+(x.left<0?' Vượt quỹ đất theo giả định.':'')+'</p>');
+      }else lhEl('hdTotal').textContent='Kiểm tra số lượng, diện tích, đất, số tầng, phần cộng thêm.';
+      const [w,l,h,fh,win,ain,aout,target,ot]=['Width','Length','Height','FloorHeight','Window','In','Out','Target','OpenTarget'].map(num),room=HD_ROOMS[Number(lhEl('hdRoom').value)]||HD_ROOMS[4];
+      if([w,l,h,fh].every(v=>v>0)&&[win,ain,aout].every(v=>v>=0)&&[target,ot].every(v=>v>=0&&v<=100)){
+        const x=hdMetrics(w,l,h,fh,win,ain,aout,target,ot),flags=[];
+        if(room[1]!==null&&x.a<room[1])flags.push('Diện tích thấp hơn '+room[1]+' m²');if(room[4]!==null&&h<room[4])flags.push('Cao thông thủy thấp hơn '+room[4]+' m');if(fh<h)flags.push('Cao tầng nhỏ hơn thông thủy');if(win<x.req)flags.push('Chưa đạt mục tiêu cửa sổ');if(ain+aout<x.reqOpen)flags.push('Chưa đạt mục tiêu mở hữu hiệu');
+        lhEl('hdRoomResult').innerHTML=hdBox('<b>Diện tích '+hdF(x.a)+' m² · khối tích '+hdF(x.vol)+' m³</b><p>Thông thủy tối thiểu theo loại phòng: '+(room[4]===null?'chưa có chỉ tiêu ở bảng':room[4]+' m')+'. Chênh cao sàn–sàn/thông thủy '+hdF(x.service)+' m (dự trù kết cấu, MEP, hoàn thiện).</p><p>Cửa sổ/sàn '+hdF(x.wr,1)+'% · mục tiêu '+hdF(x.req)+' m². Tổng mở/sàn '+hdF(x.or,1)+'% · mục tiêu '+hdF(x.reqOpen)+' m². Dài/rộng '+hdF(x.ratio,3)+'.</p><p class="'+(flags.length?'fs-caution':'')+'">'+(flags.join(' · ')||'Không phát hiện lệch chỉ tiêu đã nhập; chưa xác nhận đủ điều kiện.')+'</p>');
+        const [H,ti,to,wind,cp,cd]=['StackH','Tin','Tout','Wind','Cp','Cd'].map(num);
+        if(H>=0&&ti>=-30&&ti<=60&&to>=-30&&to<=60&&wind>=0&&wind<=50&&cp>=0&&cp<=2&&cd>=.1&&cd<=1){const a=hdVent(ain,aout,H,ti,to,wind,cp,cd,x.vol);
+          lhEl('hdAirResult').innerHTML=hdBox('<b>Diện tích mở tương đương '+hdF(a.eff,3)+' m²</b><p>Ngang lý tưởng: '+hdF(a.cross,0)+' m³/h · '+hdF(a.crossACH,1)+' lần/h.</p><p>Dọc lý tưởng: '+hdF(a.stack,0)+' m³/h · '+hdF(a.stackACH,1)+' lần/h · '+(ti>to?'khí ấm thoát cao':ti<to?'có xu hướng đảo dòng':'không chênh nhiệt')+'.</p><p>Q ngang = Cd·Aeff·v·√ΔCp; Q dọc = Cd·Aeff·√(2gH|ΔT|/T); ×3600 đổi m³/s sang m³/h. ACH = Q/V. Không phải lưu lượng thiết kế.</p>');
+        }else lhEl('hdAirResult').textContent='Kiểm tra thông số gió, nhiệt độ, hệ số.';
+      }else{lhEl('hdRoomResult').textContent='Kiểm tra kích thước và diện tích mở.';lhEl('hdAirResult').textContent='Chưa có phòng hợp lệ.';}
+      const a=num('Golden'),phi=(1+Math.sqrt(5))/2,colors=[0,1,2].map(i=>lhEl('hdColor'+i).value).map(v=>/^#[0-9a-f]{6}$/i.test(v)?v:'#cccccc');
+      lhEl('hdGoldenResult').innerHTML=hdBox((a>0?'<p>Cạnh dài '+hdF(a*phi)+' m · diện tích '+hdF(a*a*phi)+' m² theo tỷ lệ vàng.</p>':'Nhập cạnh ngắn dương.')+'<div style="display:flex;height:48px;border:1px solid #d6d3d1;border-radius:6px;overflow:hidden">'+colors.map((c,i)=>'<div style="width:'+([60,30,10][i])+'%;background:'+c+'"></div>').join('')+'</div><p>'+colors.map((c,i)=>[60,30,10][i]+'% '+c).join(' · ')+'</p>');
+      const checks=HD_SITE.map((r,i)=>!!lhEl('hdSite'+i).checked),tech=checks.slice(0,6).filter(Boolean).length,trad=checks.slice(6).filter(Boolean).length;
+      lhEl('hdSiteResult').innerHTML=hdBox('<b>Đã rà soát '+tech+'/6 nhóm kỹ thuật · '+trad+'/5 nhóm hình thế.</b><p>'+(tech<6?'Chưa rà soát: '+HD_SITE.slice(0,6).filter((r,i)=>!checks[i]).map(r=>r[0]).join(', '):'Đánh dấu rà soát không có nghĩa là đạt hoặc được phép xây.')+'</p>');
+      const [road,flood,level,free]=['Road','Flood','Level','Freeboard'].map(num);
+      lhEl('hdElevation').innerHTML=hdBox((Number.isFinite(road)&&Number.isFinite(level)?'<p>Nền cao hơn đường tham chiếu '+hdF(level-road)+' m.</p>':'Nhập cao độ cùng mốc.')+(Number.isFinite(flood)&&Number.isFinite(level)&&free>=0?'<p>Mục tiêu theo số nhập '+hdF(flood+free)+' m · chênh nền với mục tiêu '+hdF(level-flood-free)+' m.</p><p class="'+(level<flood+free?'fs-caution':'')+'">'+(level<flood+free?'Thấp hơn mục tiêu nhập.':'Không thấp hơn mục tiêu nhập; chưa xác nhận an toàn.')+'</p>':'<p>Chưa có dữ liệu ngập và dự phòng: không tự khuyến nghị cao độ.</p>'));
+    }
+    const hdOldSwitch=switchTab;
+    switchTab=function(tab){hdOldSwitch(tab);if(tab==='homeDesign')renderHomeDesign();};
+    window.addEventListener('DOMContentLoaded',()=>lhEl('tabHomeDesign').addEventListener('click',()=>switchTab('homeDesign')));
 
   </script>
 </body>
