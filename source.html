@@ -134,7 +134,7 @@
         <div id="liuDetail"></div>
       </div>
       <div class="liu-panel"><h2>Thế – Ứng</h2><div id="liuRelation"></div></div>
-      <div class="liu-panel"><h2>Lục Thân · Việc tham khảo</h2><p class="liu-muted">Chọn việc cần xem; Dụng thần được xác định theo mục đích, không chỉ theo hào vượng nhất.</p><div id="liuTopics"></div><div id="liuUse"></div></div>
+      <div class="liu-panel"><h2>Lục Thân · Việc tham khảo</h2><p class="liu-muted">Chọn việc cần xem; Dụng thần được xác định theo mục đích, không chỉ theo hào vượng nhất.</p><div id="liuSuggestion" class="liu-detail"></div><div id="liuTopics" style="margin-top:8px"></div><div id="liuUse"></div></div>
       <div class="liu-panel liu-muted"><strong>Phạm vi và quy ước</strong><p>Lập quẻ bằng thời gian theo Mai Hoa Dịch Số; luận bằng Nạp Giáp, Bát Cung Kinh Phòng và các nguyên lý Nhật Nguyệt, Dụng Thần trong Tăng San Bốc Dịch. Âm lịch Việt Nam UTC+7 (xấp xỉ thiên văn), tháng nhuận lấy số tháng gốc; đổi ngày ở 23h theo giờ hiệu chỉnh kinh độ. Không phải phương pháp gieo đồng tiền trong nguyên tác. Mức vượng suy là phân loại sơ bộ, không phải điểm số hay xác suất. Không dùng làm căn cứ quyết định tài chính, y tế, an toàn hoặc pháp lý.</p><p>Chưa luận đầy đủ tam hợp cục, tiến thoái thần, mộ tuyệt, phản phục ngâm, ứng kỳ. <a href="https://zh.wikisource.org/zh-hans/增删卜易" target="_blank" rel="noopener">Nguyên văn Tăng San Bốc Dịch</a>.</p></div>
     </section>
     <style>
@@ -1280,6 +1280,9 @@
     function renderLiuUse(){
       const c=lhCurrent,topic=LH_TOPICS.find(t=>t.rel===lhTopic);
       const all=[...c.lines,...c.hidden],own=all.filter(l=>l.rel===topic.rel);
+      const favorable=LH_TOPICS.filter(t=>c.lines.some(l=>l.rel===t.rel&&l.strong));
+      lhEl('liuSuggestion').textContent=favorable.length?'Nhóm có hào được Nhật Nguyệt sinh phù (tham khảo): '+favorable.map(t=>t.title).join(' · ')+'. Cần xem thêm Thế, Dụng, Kỵ thần; không phải kết luận nên hành động.':'Chưa có nhóm Lục thân nào đáp ứng điều kiện sinh phù sơ bộ mà không vướng phá/không. Chọn việc để xem các dấu hiệu đan xen.';
+
       const primary=own.filter(l=>!l.hidden),pool=primary.length?primary:own;
       const rank=l=>(l.strong?4:0)+(l.ms?1:0)+(l.ds?1:0)-(l.empty?2:0)-(l.broken?3:0)-(l.hidden?2:0);
       const use=[...pool].sort((a,b)=>rank(b)-rank(a))[0];
@@ -1307,7 +1310,7 @@
         lhEl('liuLines').querySelectorAll('button').forEach(b=>b.onclick=()=>{lhSelected=Number(b.dataset.line);renderLiuDetail();});
         lhEl('liuRelation').innerHTML='<div class="liu-detail"><b>Thế H'+c.shi.i+':</b> '+lhLabel(c.shi)+' '+lhTag(c.shi)+'<p>'+lhExplain(c.shi,c)+'</p><b>Ứng H'+c.ying.i+':</b> '+lhLabel(c.ying)+' '+lhTag(c.ying)+'<p>'+lhExplain(c.ying,c)+'</p><p><b>Quan hệ:</b> Thế '+lhInteraction(c.shi.el,c.ying.el).toLowerCase()+' Ứng'+(lhClash(c.shi.branch,c.ying.branch)?' · tương xung':lhCombine(c.shi.branch,c.ying.branch)?' · tương hợp':'')+'. Thế thường chỉ mình, Ứng chỉ đối tượng/đối tác tùy câu hỏi.</p></div>';
         renderLiuDetail();renderLiuUse();
-      }catch(e){lhEl('liuCalendar').textContent='Không lập được quẻ: '+String(e.message||e);['liuFormula','liuHex','liuLines','liuDetail','liuRelation','liuTopics','liuUse'].forEach(id=>lhEl(id).innerHTML='');}
+      }catch(e){lhEl('liuCalendar').textContent='Không lập được quẻ: '+String(e.message||e);['liuFormula','liuHex','liuLines','liuDetail','liuRelation','liuSuggestion','liuTopics','liuUse'].forEach(id=>lhEl(id).innerHTML='');}
     }
     // King Wen order, converted from upper/lower trigram indices.
     const LH_KING=[[0,0],[7,7],[5,3],[6,5],[5,0],[0,5],[7,5],[5,7],[4,0],[0,1],[7,0],[0,7],[0,2],[2,0],[7,6],[3,7],[1,3],[6,4],[7,1],[4,7],[2,3],[6,2],[6,7],[7,3],[0,3],[6,0],[6,3],[1,4],[5,5],[2,2],[1,6],[3,4],[0,6],[3,0],[2,7],[7,2],[4,2],[2,1],[5,6],[3,5],[6,1],[4,3],[1,0],[0,4],[1,7],[7,4],[1,5],[5,4],[1,2],[2,4],[3,3],[6,6],[4,6],[3,1],[3,2],[2,6],[4,4],[1,1],[4,5],[5,1],[4,1],[3,6],[5,2],[2,5]].map(([u,l])=>LH_T[l].bits|(LH_T[u].bits<<3));
