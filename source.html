@@ -141,7 +141,31 @@
           </div>
         </div>
 
+        <div id="phiModes" role="group" aria-label="Chế độ tinh bàn" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0 0 10px;padding:4px;border-radius:12px;background:#f1efea">
+          <button type="button" data-phi-mode="qimen">Kỳ Môn</button>
+          <button type="button" data-phi-mode="phi">Phi Tinh</button>
+          <button type="button" data-phi-mode="both">Kết hợp</button>
+        </div>
+        <div id="phiSummary" hidden></div>
         <div id="palaceGrid" class="grid grid-cols-3 gap-2 sm:gap-3"></div>
+        <style>
+          #phiModes button{min-width:0;padding:9px 2px;border:0;border-radius:9px;font-size:13px;line-height:1.2;color:#57534e;background:transparent;font-weight:600}
+          #phiModes button[aria-pressed="true"]{color:#781e19;background:white;box-shadow:0 1px 3px #0002}
+          #phiSummary{font-size:12px;line-height:1.5;color:#57534e;margin:0 0 10px}
+          .phi-strip{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px!important;width:100%;margin-top:7px;padding-top:5px;border-top:1px solid #e7e5e4;text-align:center}
+          .phi-strip span{display:block;font-size:11px!important;line-height:1.2;white-space:nowrap}
+          .phi-strip b{display:block;font-size:16px;line-height:1.35;font-variant-numeric:tabular-nums}
+          #palaceGrid .phi-only{display:flex;flex-direction:column;justify-content:space-between;min-height:120px;text-align:left;border:1px solid #e7e5e4;border-radius:12px;padding:9px;background:#fff}
+          #palaceGrid .phi-only[aria-pressed="true"]{border:2px solid #9f2d20}
+          .phi-only .phi-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px!important;border-top:0}
+          .phi-only .phi-strip b{font-size:23px}
+          .phi-only .phi-strip>div{background:#f5f5f4;border-radius:6px;padding:3px}
+          .phi-detail{padding:12px;border:1px solid #e7e5e4;border-radius:12px;margin-top:12px;font-size:13px;line-height:1.5}
+          .phi-detail dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+          .phi-detail dt{font-size:11px;color:#78716c}
+          .phi-detail dd{font-weight:600;margin:0}
+          @media print{#phiModes{display:none!important}}
+        </style>
       </div>
 
       <!-- Right: Palace Inspector & Best Directions -->
@@ -957,6 +981,111 @@
       renderGlossary();
       renderAll();
     });
+
+    // Time-based Zi Bai flying stars; independent from Qimen scoring.
+    const PHI_NAMES = ['', 'Nhất Bạch', 'Nhị Hắc', 'Tam Bích', 'Tứ Lục', 'Ngũ Hoàng', 'Lục Bạch', 'Thất Xích', 'Bát Bạch', 'Cửu Tử'];
+    const PHI_ELEMENTS = ['', 'Thủy','Thổ','Mộc','Mộc','Thổ','Kim','Kim','Thổ','Hỏa'];
+    const PHI_COLORS = ['', '#334155','#44403c','#166534','#047857','#92400e','#475569','#b91c1c','#64748b','#7e22ce'];
+    const PHI_LABELS = ['Năm','Tháng','Ngày','Giờ'];
+    const phiWrap = n => ((n-1)%9+9)%9+1;
+    const phiMod = (n,m) => ((n%m)+m)%m;
+    function phiSolsticeDay(y, winter) {
+      const target = winter ? 270 : 90;
+      let lo = toJulianDay(y,winter?12:6,15,0), hi=lo+15;
+      for(let i=0;i<36;i++){
+        const mid=(lo+hi)/2;
+        if(phiMod(getSolarLongitude(mid)-target+180,360)-180<0)lo=mid;else hi=mid;
+      }
+      // Local Vietnam calendar date (UTC+7).
+      return Math.floor((lo+hi)/2+0.5+7/24);
+    }
+    function phiDayAnchor(y,winter){
+      const day=phiSolsticeDay(y,winter);
+      const sex=phiMod(day+49,60);
+      return {day: day+(sex<=30?-sex:60-sex), star:winter?1:9, step:winter?1:-1};
+    }
+    function computePhiChart(dateStr,timeStr,longitude){
+      const [y,m,d]=dateStr.split('-').map(Number), [h,min]=timeStr.split(':').map(Number);
+      // Use civil UTC+7 instant for astronomical terms. Reuse the app's
+      // longitude correction and 23:00 rollover for day and double-hour.
+      const sunLon=getSolarLongitude(toJulianDay(y,m,d,h+min/60-7));
+      const term=getSolarTermInfo(sunLon);
+      const solarYear=m<=2&&sunLon>=270&&sunLon<315?y-1:y;
+      const yearBranch=phiMod(solarYear-4,12);
+      const monthIndex=phiMod(term.monthBranch-2,12);
+      const monthStart=[8,5,2][yearBranch%3];
+      const solarDate=new Date(Date.UTC(y,m-1,d,h,min)+(longitude-105)*240000);
+      const solarH=solarDate.getUTCHours();
+      const localDay=Math.floor(toJulianDay(solarDate.getUTCFullYear(),solarDate.getUTCMonth()+1,solarDate.getUTCDate()+(solarH===23?1:0),12)+0.5);
+      const anchors=[];
+      for(let yy=y-1;yy<=y+1;yy++)for(const winter of [false,true])anchors.push(phiDayAnchor(yy,winter));
+      const anchor=anchors.filter(a=>a.day<=localDay).sort((a,b)=>b.day-a.day)[0];
+      const dayBranch=phiMod(localDay+49,12), hourBranch=Math.floor((solarH+1)/2)%12;
+      const hourStep=sunLon>=270||sunLon<90?1:-1;
+      const hourStart=(hourStep===1?[1,4,7]:[9,6,3])[dayBranch%3];
+      const centers=[phiWrap(3-(solarYear-2024)),phiWrap(monthStart-monthIndex),phiWrap(anchor.star+anchor.step*(localDay-anchor.day)),phiWrap(hourStart+hourStep*hourBranch)];
+      const steps=[1,1,anchor.step,hourStep];
+      const order=[5,6,7,8,9,1,2,3,4];
+      const palaces={};
+      order.forEach((p,i)=>{palaces[p]=centers.map((n,j)=>phiWrap(n+steps[j]*i));});
+      return {centers,steps,palaces,solarYear,term:term.name};
+    }
+    state.phiMode='qimen';
+    let phiCache=null, phiCacheKey='';
+    function currentPhi(){
+      const key=[state.date,state.time,state.longitude].join('|');
+      if(phiCacheKey!==key){phiCache=computePhiChart(state.date,state.time,state.longitude);phiCacheKey=key;}
+      return phiCache;
+    }
+    function phiStrip(p){
+      return '<div class="phi-strip" aria-label="Phi tinh năm tháng ngày giờ">'+currentPhi().palaces[p].map((n,i)=>
+        '<div title="'+PHI_LABELS[i]+': '+PHI_NAMES[n]+'"><span>'+PHI_LABELS[i]+'</span><b style="color:'+PHI_COLORS[n]+'">'+n+'</b></div>').join('')+'</div>';
+    }
+    const originalQimenGrid=renderChartGrid, originalQimenInspector=renderInspector;
+    renderChartGrid=function(){
+      const mode=state.phiMode, grid=document.getElementById('palaceGrid'), summary=document.getElementById('phiSummary');
+      const modes=document.getElementById('phiModes');
+      modes.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.phiMode===mode));});
+      const title=document.querySelector('#viewChart h2 span:first-child');
+      if(title)title.textContent=mode==='phi'?'Cửu Cung Phi Tinh':mode==='both'?'Kỳ Môn · Phi Tinh':'Cửu Cung Kỳ Môn Bàn';
+      const badge=document.getElementById('chartModeBadge');
+      badge.style.display=mode==='phi'?'none':'';
+      const legend=badge.closest('div').parentElement.lastElementChild;
+      if(legend)legend.style.display=mode==='phi'?'none':'';
+      const ranking=document.getElementById('directionRanking').parentElement;
+      ranking.style.display=mode==='phi'?'none':'';
+      summary.hidden=mode==='qimen';
+      if(mode!=='qimen'){
+        const f=currentPhi();
+        summary.textContent='Nhập trung: '+f.centers.map((n,i)=>PHI_LABELS[i]+' '+n).join(' · ')+' | Nhật '+(f.steps[2]>0?'thuận':'nghịch')+' · Thời '+(f.steps[3]>0?'thuận':'nghịch');
+      }
+      if(mode==='phi'){
+        grid.innerHTML=DISPLAY_GRID_ORDER.map(p=>'<button type="button" class="phi-only" data-palace="'+p+'" aria-pressed="'+(state.selectedPalace===p)+'"><strong style="font-size:12px">'+p+' · '+PALACE_INFO[p].dir+'</strong>'+phiStrip(p)+'</button>').join('');
+        grid.querySelectorAll('button').forEach(b=>b.onclick=()=>{state.selectedPalace=Number(b.dataset.palace);renderChartGrid();renderInspector();});
+      }else{
+        originalQimenGrid();
+        if(mode==='both')Array.from(grid.children).forEach((el,i)=>{
+          const p=DISPLAY_GRID_ORDER[i];
+          el.insertAdjacentHTML('beforeend',phiStrip(p));
+          if(p===5){el.setAttribute('role','button');el.tabIndex=0;el.setAttribute('aria-label','Chi tiết Phi Tinh Trung Cung');el.onclick=()=>{state.selectedPalace=5;renderChartGrid();renderInspector();};el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click();}};}
+        });
+      }
+    };
+    renderInspector=function(){
+      const mode=state.phiMode,p=state.selectedPalace,host=document.getElementById('palaceInspector');
+      if(mode==='qimen'){originalQimenInspector();return;}
+      if(mode==='both'&&p!==5)originalQimenInspector();else host.innerHTML='<h3 style="font-weight:700;font-size:16px">Cung '+p+' · '+PALACE_INFO[p].dir+'</h3>';
+      const f=currentPhi();
+      host.insertAdjacentHTML('beforeend','<section class="phi-detail"><strong>Phi Tinh theo thời gian</strong><dl>'+f.palaces[p].map((n,i)=>'<div><dt>Sao '+PHI_LABELS[i]+'</dt><dd style="color:'+PHI_COLORS[n]+'">'+n+' · '+PHI_NAMES[n]+' ('+PHI_ELEMENTS[n]+')</dd></div>').join('')+'</dl><p style="color:#57534e">Quy ước: năm đổi Lập Xuân, tháng theo tiết khí; nhật lấy Giáp Tý gần Đông Chí/Hạ Chí nhất, thời theo nhóm địa chi ngày và hai chí. Ngày đổi lúc 23:00 theo giờ hiệu chỉnh kinh độ. Chỉ tham khảo theo truyền thống; không phải tinh bàn Sơn–Hướng của nhà.</p></section>');
+    };
+    window.addEventListener('DOMContentLoaded',()=>{
+      document.querySelectorAll('#phiModes button').forEach(b=>b.addEventListener('click',()=>{
+        state.phiMode=b.dataset.phiMode;
+        if(state.selectedPalace===5&&state.phiMode==='qimen')state.selectedPalace=8;
+        renderChartGrid();renderDirectionRanking();renderInspector();
+      }));
+    });
+
   </script>
 </body>
 </html>
