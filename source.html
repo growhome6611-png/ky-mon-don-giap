@@ -145,7 +145,7 @@
       <label>Lớp Bát Trạch<select id="fsBatLayer"><option value="person">Mệnh quái gia chủ</option><option value="house">Trạch quái theo tọa</option></select></label>
     </div>
     <p class="cal-muted">Năm sinh nhập là năm Can Chi đã quy đổi theo mốc Tết hoặc Lập Xuân của trường phái đang dùng. Nếu sinh đầu năm, kiểm tra mục Tứ Trụ. Vận nhà không tự suy từ năm hiện tại.</p>
-    <div id="fsPhi"></div><div id="fsBat"></div>
+    <div class="fs-fields"><label>Quy ước kiêm hướng<select id="fsReplaceRule"><option value="three">Thẩm thị · lệch trên 3°</option><option value="edge">9° giữa · ±4,5°</option><option value="zhong">Trung Châu · âm dương và xuất quái (±4,5°)</option></select></label><label>Tinh bàn<select id="fsChartChoice"><option value="auto">Theo quy ước</option><option value="base">Hạ quái</option><option value="replace">Thế quái đối chiếu</option></select></label></div><div id="fsPhi"></div><div id="fsCompare"></div><div id="fsBat"></div>
   </div>
   <div class="cal-panel"><h2>Đối chiếu hướng nhà và tuổi</h2><div id="fsAdvice"></div><div id="fsCandidates"></div></div>
   <div class="cal-panel"><h2>Cây xanh và thạch anh ngũ sắc · Tra cứu</h2>
@@ -153,7 +153,7 @@
     <div id="fsRemedy"></div>
     <p class="cal-muted">Chỉ là các liên tưởng Ngũ Hành của phong thủy dân gian, không có bằng chứng cây hoặc đá có thể hóa giải hung tinh, Không Vong hay thay đổi vận mệnh. Không mua vật phẩm đắt tiền vì cảnh báo này; không đặt đá nặng lên kết cấu chưa kiểm tra, không chắn cửa thoát hiểm, không để nước đọng; chọn cây theo ánh sáng, độ ẩm, an toàn trẻ em và vật nuôi.</p>
   </div>
-  <div class="cal-panel"><details><summary style="font-weight:700">Quy ước và nguồn tham khảo</summary><p class="cal-muted">24 sơn, mỗi sơn 15°; Đại Không Vong là 8 ranh quái, Tiểu Không Vong là 16 ranh sơn trong quái. Vùng ± mặc định 1,5° là cảnh báo đo đạc có thể chỉnh, không phải kết luận tuyệt đối. Nhà cùng tuổi/xung tuổi được kiểm tra theo sơn địa chi của hướng mặt nhà (và hiển thị tọa riêng), là lựa chọn kiêng kỵ dân gian của người dùng, không phải quy tắc chung mọi phái. Bát Trạch định trạch theo tọa, không nhầm với hướng mặt nhà. Phi Tinh nhà dùng hạ quái khi gần chính hướng (±3°), theo cùng nguyên long, sao 5 mượn âm dương sơn/hướng gốc; chưa tính thế quái, kiêm hướng hoặc luận hình thế.</p><p class="cal-muted"><a href="https://tomingli.com/learn/bazhai-fengshui" target="_blank" rel="noopener">Bát Trạch – mệnh/trạch</a> · <a href="https://www.sanrui.hk/xuankong-lesson-006-sample.html" target="_blank" rel="noopener">Huyền Không – nguyên long</a> · <a href="https://hocphongthuy.vn/dai-khong-vong-huong-nha-11753.html" target="_blank" rel="noopener">Ranh 24 sơn</a>. Ưu tiên quy hoạch, pháp lý, địa chất, chống ngập, nắng gió, kết cấu, PCCC và nhu cầu sử dụng trước phong thủy.</p></details></div>
+  <div class="cal-panel"><details><summary style="font-weight:700">Quy ước và nguồn tham khảo</summary><p class="cal-muted">24 sơn, mỗi sơn 15°; Đại Không Vong là 8 ranh quái, Tiểu Không Vong là 16 ranh sơn trong quái. Vùng ± mặc định 1,5° là cảnh báo đo đạc có thể chỉnh, không phải kết luận tuyệt đối. Nhà cùng tuổi/xung tuổi được kiểm tra theo sơn địa chi của hướng mặt nhà (và hiển thị tọa riêng), là lựa chọn kiêng kỵ dân gian của người dùng, không phải quy tắc chung mọi phái. Bát Trạch định trạch theo tọa, không nhầm với hướng mặt nhà. Phi Tinh nhà đối chiếu Hạ quái và Thế quái theo đồng nguyên long; sao 5 không thay số, mượn âm dương sơn/hướng gốc. Không chốt bàn gần ranh.</p><p class="cal-muted"><a href="https://tomingli.com/learn/bazhai-fengshui" target="_blank" rel="noopener">Bát Trạch – mệnh/trạch</a> · <a href="https://www.sanrui.hk/xuankong-lesson-006-sample.html" target="_blank" rel="noopener">Huyền Không – nguyên long</a> · <a href="https://hocphongthuy.vn/dai-khong-vong-huong-nha-11753.html" target="_blank" rel="noopener">Ranh 24 sơn</a>. Ưu tiên quy hoạch, pháp lý, địa chất, chống ngập, nắng gió, kết cấu, PCCC và nhu cầu sử dụng trước phong thủy.</p></details></div>
 </section>
 <style>
 .fs-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
@@ -1982,11 +1982,20 @@
     function fsPolarity(p,rank){
       const cardinal=[1,3,7,9].includes(p);return (rank===0?cardinal:!cardinal)?1:-1;
     }
-    function fsNatal(period,survey){
-      if(!Number.isInteger(period)||period<1||period>9||survey.warning||survey.delta>3)return null;
-      const base=fsFly(period,1),sp=FS_P[survey.sd],fp=FS_P[survey.fd],sc=base[sp],fc=base[fp];
-      const sr=fsRank(survey.sit),fr=fsRank(survey.face),ss=fsPolarity(sc===5?sp:sc,sr),fst=fsPolarity(fc===5?fp:fc,fr);
-      return {base,mountain:fsFly(sc,ss),facing:fsFly(fc,fst),sc,fc,ss,fst};
+    const FS_SUB=[1,1,7,7,9,1,2,2,6,6,6,7,9,9,2,2,1,9,7,7,6,6,6,2];
+    function fsNativeMountain(p,rank){return CAL_MOD(FS_P.indexOf(p)*3+rank-1,24);}
+    function fsCompat(q,rule){
+      const offset=astSigned(q.a-q.face*15),adj=CAL_MOD(q.face+(offset>=0?1:-1),24),ad=fsDir(adj*15),cross=ad!==q.fd;
+      const polarity=fsPolarity(FS_P[q.fd],fsRank(q.face)),other=fsPolarity(FS_P[ad],fsRank(adj));
+      return {adj,cross,active:q.delta>(rule==='three'?3:4.5)&&(rule!=='zhong'||cross||polarity!==other)};
+    }
+    function fsNatal(period,survey,replace=false){
+      if(!Number.isInteger(period)||period<1||period>9||survey.warning)return null;
+      const base=fsFly(period,1),sp=FS_P[survey.sd],fp=FS_P[survey.fd],rawS=base[sp],rawF=base[fp];
+      const sr=fsRank(survey.sit),fr=fsRank(survey.face),ss=fsPolarity(rawS===5?sp:rawS,sr),fst=fsPolarity(rawF===5?fp:rawF,fr);
+      const sm=rawS===5?null:fsNativeMountain(rawS,sr),fm=rawF===5?null:fsNativeMountain(rawF,fr);
+      const sc=replace&&sm!==null?FS_SUB[sm]:rawS,fc=replace&&fm!==null?FS_SUB[fm]:rawF;
+      return {base,mountain:fsFly(sc,ss),facing:fsFly(fc,fst),sc,fc,ss,fst,rawS,rawF,sm,fm,replace};
     }
     function fsAge(m,b){const x=FS_BRANCH[m];return x===null?'':x===b?'Cùng địa chi tuổi':x===CAL_MOD(b+6,12)?'Xung địa chi tuổi':'';}
     function fsP(x,r){const t=x*Math.PI/180;return [230+r*Math.sin(t),230-r*Math.cos(t)];}
@@ -2033,13 +2042,15 @@
     }
     function renderFeng(){
       const bearing=Number(lhEl('fsBearing').value),tol=Math.max(0,Math.min(3,Number(lhEl('fsTolerance').value)||0)),year=Number(lhEl('fsYear').value),sex=lhEl('fsSex').value,period=Number(lhEl('fsPeriod').value),layer=lhEl('fsBatLayer').value;
-      if(!Number.isFinite(bearing)||bearing<0||bearing>=360){lhEl('fsDirection').textContent='Nhập hướng từ 0 đến dưới 360°.';['fsCompass','fsPhi','fsBat','fsAdvice','fsCandidates'].forEach(id=>lhEl(id).innerHTML='');return;}
-      const q=fsSurvey(bearing,tol),phi=currentPhi(),validYear=Number.isInteger(year)&&year>=1900&&year<=2100,g=validYear?bzGua(year,sex):null,b=validYear?CAL_MOD(year-4,12):null,n=fsNatal(period,q);
+      if(!Number.isFinite(bearing)||bearing<0||bearing>=360){lhEl('fsDirection').textContent='Nhập hướng từ 0 đến dưới 360°.';['fsCompass','fsPhi','fsBat','fsAdvice','fsCandidates','fsCompare'].forEach(id=>lhEl(id).innerHTML='');return;}
+      const q=fsSurvey(bearing,tol),phi=currentPhi(),validYear=Number.isInteger(year)&&year>=1900&&year<=2100,g=validYear?bzGua(year,sex):null,b=validYear?CAL_MOD(year-4,12):null,rule=lhEl('fsReplaceRule').value||'three',choice=lhEl('fsChartChoice').value||'auto',compat=fsCompat(q,rule),h=fsNatal(period,q,false),t=fsNatal(period,q,true),n=choice==='replace'?t:choice==='base'?h:compat.active?t:h;
       lhEl('fsModes').querySelectorAll('button').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.fsMode===fsMode)));
       lhEl('fsCompass').innerHTML=fsCompass(q,phi,g,n,layer,tol);
       lhEl('fsDirection').innerHTML='<div class="cal-info"><b>Hướng '+FS_NAMES[q.face]+' '+q.a.toFixed(1)+'° ('+FS_DIR[q.fd]+') · Tọa '+FS_NAMES[q.sit]+' '+fsNorm(q.a+180).toFixed(1)+'° ('+FS_DIR[q.sd]+')</b><p>Ranh gần nhất '+q.edge.deg+'° · '+(q.edge.major?'Đại Không Vong':'Tiểu Không Vong')+' · cách '+q.edge.distance.toFixed(2)+'°.</p><p class="'+(q.warning?'fs-caution':'')+'">'+(q.warning?'Trong vùng cảnh báo đã chọn: đo lại, không tự chốt sơn hoặc tinh bàn nhà.':'Ngoài vùng cảnh báo đã chọn. Không bảo đảm độ chính xác số đo.')+'</p><p>Lệch tâm sơn '+q.delta.toFixed(1)+'°.</p></div>';
       lhEl('fsPhi').style.display=fsMode==='phi'?'':'none';lhEl('fsBat').style.display=fsMode==='bat'?'':'none';
-      lhEl('fsPhi').innerHTML='<div class="cal-info"><b>Phi Tinh thời gian · '+state.date+' '+state.time+'</b><p>N/T/Ng/G: Năm, Tháng, Ngày, Giờ. '+(n?'S·H·V: Sơn tinh, Hướng tinh, Vận tinh.':'')+'</p><p>'+(n?'Vận '+period+' · Sơn '+n.sc+' '+(n.ss===1?'thuận':'nghịch')+' · Hướng '+n.fc+' '+(n.fst===1?'thuận':'nghịch')+' (hạ quái).':period?'Chưa lập bàn nhà: cần tránh vùng ranh và đo trong ±3° tâm sơn; thế quái chưa hỗ trợ.':'Chọn vận nhà để lập Sơn–Hướng–Vận.')+'</p><div class="fs-grid">'+DISPLAY_GRID_ORDER.map(p=>'<div><b>'+PALACE_INFO[p].dir+'</b><br>'+phi.palaces[p].join(' · ')+(n?'<br><strong style="color:#166534">'+n.mountain[p]+' · '+n.facing[p]+' · '+n.base[p]+'</strong>':'')+'</div>').join('')+'</div><p class="cal-muted">Bàn chữ dùng Nam trên theo truyền thống; vòng la bàn Bắc trên.</p></div>';
+      lhEl('fsPhi').innerHTML='<div class="cal-info"><b>Phi Tinh thời gian · '+state.date+' '+state.time+'</b><p>N/T/Ng/G: Năm, Tháng, Ngày, Giờ. '+(n?'S·H·V: Sơn tinh, Hướng tinh, Vận tinh.':'')+'</p><p>'+(n?'Vận '+period+' · Sơn '+n.sc+' '+(n.ss===1?'thuận':'nghịch')+' · Hướng '+n.fc+' '+(n.fst===1?'thuận':'nghịch')+' ('+(n.replace?'thế quái':'hạ quái')+').':period?'Chưa lập bàn nhà: cần đo lại ngoài vùng cảnh báo ranh.':'Chọn vận nhà để lập Sơn–Hướng–Vận.')+'</p><div class="fs-grid">'+DISPLAY_GRID_ORDER.map(p=>'<div><b>'+PALACE_INFO[p].dir+'</b><br>'+phi.palaces[p].join(' · ')+(n?'<br><strong style="color:#166534">'+n.mountain[p]+' · '+n.facing[p]+' · '+n.base[p]+'</strong>':'')+'</div>').join('')+'</div><p class="cal-muted">Bàn chữ dùng Nam trên theo truyền thống; vòng la bàn Bắc trên.</p></div>';
+      lhEl('fsCompare').style.display=fsMode==='phi'?'':'none';
+      lhEl('fsCompare').innerHTML='<div class="cal-info"><b>Kiêm hướng · Thế quái</b><p>Hướng '+FS_NAMES[q.face]+(q.delta>0.001?' kiêm '+FS_NAMES[compat.adj]:' (chính tâm)')+' · lệch '+q.delta.toFixed(1)+'° · '+(compat.cross?'lệch về quái bên cạnh':'cùng quái')+'.</p><p>Quy ước: '+(compat.active?'thế quái':'hạ quái')+'. '+(q.warning?'Gần ranh, cần đo lại.':'')+'</p>'+(!h||!t?'':[['Hạ quái',h],['Thế quái đối chiếu',t]].map(([label,v])=>'<p><b>'+label+'</b> · Sơn '+v.rawS+' → '+v.sc+' / Hướng '+v.rawF+' → '+v.fc+' · '+(v.ss===1?'thuận':'nghịch')+' / '+(v.fst===1?'thuận':'nghịch')+(v.replace?'<br>Đồng nguyên long: '+(v.sm===null?'5 không thế':FS_NAMES[v.sm])+' / '+(v.fm===null?'5 không thế':FS_NAMES[v.fm]):'')+'</p><div class="fs-grid">'+DISPLAY_GRID_ORDER.map(p=>'<div>'+PALACE_INFO[p].dir+'<br><b>'+v.mountain[p]+' · '+v.facing[p]+' · '+v.base[p]+'</b></div>').join('')+'</div>').join(''))+'<p class="cal-muted">Thế tinh theo khẩu quyết Thẩm thị, giữ nguyên thuận/nghịch của đồng nguyên long trước khi thay. Quy tắc Trung Châu dùng cùng bảng số vì 13 vị trí thay khác số trùng nhau; ngưỡng ±4,5° là quy ước giao diện. <a href="https://www.cafengshuinet.com/m/show_detail.php?id=957" target="_blank" rel="noopener">Tham khảo hai phái</a>.</p></div>';
       const base=layer==='house'?q.house:g?.n;
       lhEl('fsBat').innerHTML='<div class="cal-info"><b>'+(layer==='house'?'Trạch quái theo tọa':'Mệnh quái gia chủ')+'</b><p>'+(base?BZ_GUA[base][0]+' · '+(FS_EAST.includes(base)?'Đông':'Tây')+' tứ':'Chọn năm sinh và giới tính.')+'</p><div class="fs-grid">'+DISPLAY_GRID_ORDER.map(p=>p===5?'<div>Trung cung</div>':('<div class="'+(base?(fsGood(fsBatStar(base,FS_P.indexOf(p)))?'fs-good':'fs-caution'):'')+'"><b>'+PALACE_INFO[p].dir+'</b><br>'+fsBatStar(base,FS_P.indexOf(p))+'</div>')).join('')+'</div></div>';
       const ageFace=b===null?'':fsAge(q.face,b),ageSit=b===null?'':fsAge(q.sit,b);
@@ -2067,7 +2078,7 @@
     window.addEventListener('DOMContentLoaded',()=>{
       lhEl('tabFeng').addEventListener('click',()=>switchTab('feng'));
       lhEl('fsModes').querySelectorAll('button').forEach(btn=>btn.onclick=()=>{fsMode=btn.dataset.fsMode;renderFeng();});
-      for(const id of ['fsYear','fsSex','fsPeriod','fsBatLayer','fsTolerance'])lhEl(id).addEventListener('change',renderFeng);
+      for(const id of ['fsYear','fsSex','fsPeriod','fsBatLayer','fsTolerance','fsReplaceRule','fsChartChoice'])lhEl(id).addEventListener('change',renderFeng);
       lhEl('fsBearing').addEventListener('change',()=>{lhEl('fsRange').value=lhEl('fsBearing').value;renderFeng();});
       lhEl('fsRange').addEventListener('input',()=>{lhEl('fsBearing').value=lhEl('fsRange').value;renderFeng();});
       lhEl('fsSensor').addEventListener('click',async()=>{
