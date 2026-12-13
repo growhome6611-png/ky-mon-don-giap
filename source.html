@@ -114,6 +114,7 @@
         <button id="tabDayHours" type="button" class="px-3.5 py-1.5 text-sm font-medium rounded-lg transition text-stone-600 hover:text-stone-900">
           12 Canh Giờ Trong Ngày
         </button>
+        <button id="tabLiu" type="button" class="px-3.5 py-1.5 text-sm font-medium rounded-lg transition text-stone-600 hover:text-stone-900">Lục Hào · Lập Quẻ</button>
         <button id="tabGlossary" type="button" class="px-3.5 py-1.5 text-sm font-medium rounded-lg transition text-stone-600 hover:text-stone-900">
           Tra Cứu Bát Môn · Tinh · Thần
         </button>
@@ -122,6 +123,44 @@
       <div id="alertBanner" class="hidden text-xs font-medium px-3 py-1.5 rounded-xl border"></div>
     </nav>
 
+    <section id="viewLiu" class="hidden" style="min-width:0">
+      <div class="liu-panel">
+        <h2>Lục Hào · Quẻ theo thời gian</h2>
+        <p id="liuCalendar" class="liu-muted"></p>
+        <div id="liuFormula" class="liu-muted"></div>
+        <div id="liuHex"></div>
+        <div id="liuLines"></div>
+        <p class="liu-muted">Hào 6 ở trên, hào 1 ở dưới. Chạm từng hào để xem Nhật Nguyệt, sinh khắc, động biến.</p>
+        <div id="liuDetail"></div>
+      </div>
+      <div class="liu-panel"><h2>Thế – Ứng</h2><div id="liuRelation"></div></div>
+      <div class="liu-panel"><h2>Lục Thân · Việc tham khảo</h2><p class="liu-muted">Chọn việc cần xem; Dụng thần được xác định theo mục đích, không chỉ theo hào vượng nhất.</p><div id="liuSuggestion" class="liu-detail"></div><div id="liuTopics" style="margin-top:8px"></div><div id="liuUse"></div></div>
+      <div class="liu-panel liu-muted"><strong>Phạm vi và quy ước</strong><p>Lập quẻ bằng thời gian theo Mai Hoa Dịch Số; luận bằng Nạp Giáp, Bát Cung Kinh Phòng và các nguyên lý Nhật Nguyệt, Dụng Thần trong Tăng San Bốc Dịch. Âm lịch Việt Nam UTC+7 (xấp xỉ thiên văn), tháng nhuận lấy số tháng gốc; đổi ngày ở 23h theo giờ hiệu chỉnh kinh độ. Không phải phương pháp gieo đồng tiền trong nguyên tác. Mức vượng suy là phân loại sơ bộ, không phải điểm số hay xác suất. Không dùng làm căn cứ quyết định tài chính, y tế, an toàn hoặc pháp lý.</p><p>Chưa luận đầy đủ tam hợp cục, tiến thoái thần, mộ tuyệt, phản phục ngâm, ứng kỳ. <a href="https://zh.wikisource.org/zh-hans/增删卜易" target="_blank" rel="noopener">Nguyên văn Tăng San Bốc Dịch</a>.</p></div>
+    </section>
+    <style>
+    #viewLiu .liu-panel{background:white;border:1px solid #e7e5e4;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px #0001}
+    #viewLiu h2{font-size:17px;font-weight:700;margin-bottom:8px}
+    .liu-muted{font-size:12px;color:#57534e;line-height:1.6;margin:5px 0}
+    #liuHex{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:10px 0}
+    #liuHex>div{background:#f5f5f4;border-radius:10px;padding:8px 4px;text-align:center;min-width:0}
+    #liuHex strong{display:block;font-size:14px;color:#781e19}
+    #liuLines{display:grid;gap:5px}
+    .liu-line{width:100%;display:grid;grid-template-columns:25px minmax(0,1.25fr) minmax(0,.9fr) minmax(0,1fr);gap:4px;align-items:center;text-align:left;border:1px solid #e7e5e4;border-radius:9px;padding:8px 5px;background:white;line-height:1.35;font-size:12px;min-width:0}
+    .liu-line[aria-pressed="true"]{border-color:#9f2d20;background:#fff7ed}
+    .liu-line small{display:block;color:#57534e;font-size:10px}
+    .liu-symbol{display:flex;gap:5px;height:7px;margin:4px 0 5px;max-width:62px}
+    .liu-symbol i{display:block;flex:1;background:#292524;border-radius:2px}
+    .liu-symbol.moving i{background:#9f2d20}
+    .liu-tag{font-size:10px;padding:2px 4px;border-radius:4px;background:#f5f5f4;color:#44403c}
+    .liu-tag.strong{background:#dcfce7;color:#166534}
+    .liu-tag.weak{background:#fee2e2;color:#991b1b}
+    .liu-detail{font-size:13px;line-height:1.55;padding:10px;background:#fafaf9;border:1px solid #e7e5e4;border-radius:10px;margin-top:9px}
+    #liuTopics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+    #liuTopics button{border:1px solid #e7e5e4;background:white;border-radius:8px;padding:8px;text-align:left;font-size:12px}
+    #liuTopics button[aria-pressed="true"]{border-color:#9f2d20;background:#fff7ed}
+    #liuTopics strong{display:block;margin-bottom:2px}
+    @media(max-width:639px){nav>div:first-child{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+    </style>
     <!-- View 1: Main Chart + Details -->
     <section id="viewChart" class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
       <!-- Left: 3x3 Lạc Thư Chart -->
@@ -908,7 +947,8 @@
       const tabs = {
         chart: [document.getElementById('tabChart'), document.getElementById('viewChart')],
         dayHours: [document.getElementById('tabDayHours'), document.getElementById('viewDayHours')],
-        glossary: [document.getElementById('tabGlossary'), document.getElementById('viewGlossary')]
+        glossary: [document.getElementById('tabGlossary'), document.getElementById('viewGlossary')],
+        liu: [document.getElementById('tabLiu'), document.getElementById('viewLiu')]
       };
       Object.entries(tabs).forEach(([key, [btn, view]]) => {
         if (key === tab) {
@@ -1085,6 +1125,199 @@
         renderChartGrid();renderDirectionRanking();renderInspector();
       }));
     });
+
+
+    // Lục Hào: time-based Mei Hua casting + Jing Fang Na Jia.
+    const LH_E=['Mộc','Hỏa','Thổ','Kim','Thủy'];
+    const LH_B=[4,2,0,0,2,1,1,2,3,3,2,4];
+    const LH_T=[
+      {bits:7,n:'Càn',e:3,b:[0,2,4,6,8,10],st:[0,8]},
+      {bits:3,n:'Đoài',e:3,b:[5,3,1,11,9,7],st:[3,3]},
+      {bits:5,n:'Ly',e:1,b:[3,1,11,9,7,5],st:[5,5]},
+      {bits:1,n:'Chấn',e:0,b:[0,2,4,6,8,10],st:[6,6]},
+      {bits:6,n:'Tốn',e:0,b:[1,11,9,7,5,3],st:[7,7]},
+      {bits:2,n:'Khảm',e:4,b:[2,4,6,8,10,0],st:[4,4]},
+      {bits:4,n:'Cấn',e:2,b:[4,6,8,10,0,2],st:[2,2]},
+      {bits:0,n:'Khôn',e:2,b:[7,5,3,1,11,9],st:[1,9]}
+    ];
+    const LH_NAMES=[
+      ['Thuần Càn','Thiên Trạch Lý','Thiên Hỏa Đồng Nhân','Thiên Lôi Vô Vọng','Thiên Phong Cấu','Thiên Thủy Tụng','Thiên Sơn Độn','Thiên Địa Bĩ'],
+      ['Trạch Thiên Quải','Thuần Đoài','Trạch Hỏa Cách','Trạch Lôi Tùy','Trạch Phong Đại Quá','Trạch Thủy Khốn','Trạch Sơn Hàm','Trạch Địa Tụy'],
+      ['Hỏa Thiên Đại Hữu','Hỏa Trạch Khuê','Thuần Ly','Hỏa Lôi Phệ Hạp','Hỏa Phong Đỉnh','Hỏa Thủy Vị Tế','Hỏa Sơn Lữ','Hỏa Địa Tấn'],
+      ['Lôi Thiên Đại Tráng','Lôi Trạch Quy Muội','Lôi Hỏa Phong','Thuần Chấn','Lôi Phong Hằng','Lôi Thủy Giải','Lôi Sơn Tiểu Quá','Lôi Địa Dự'],
+      ['Phong Thiên Tiểu Súc','Phong Trạch Trung Phu','Phong Hỏa Gia Nhân','Phong Lôi Ích','Thuần Tốn','Phong Thủy Hoán','Phong Sơn Tiệm','Phong Địa Quan'],
+      ['Thủy Thiên Nhu','Thủy Trạch Tiết','Thủy Hỏa Ký Tế','Thủy Lôi Truân','Thủy Phong Tỉnh','Thuần Khảm','Thủy Sơn Kiển','Thủy Địa Tỷ'],
+      ['Sơn Thiên Đại Súc','Sơn Trạch Tổn','Sơn Hỏa Bí','Sơn Lôi Di','Sơn Phong Cổ','Sơn Thủy Mông','Thuần Cấn','Sơn Địa Bác'],
+      ['Địa Thiên Thái','Địa Trạch Lâm','Địa Hỏa Minh Di','Địa Lôi Phục','Địa Phong Thăng','Địa Thủy Sư','Địa Sơn Khiêm','Thuần Khôn']
+    ];
+    const LH_REL=['Huynh Đệ','Tử Tôn','Thê Tài','Quan Quỷ','Phụ Mẫu'];
+    const LH_GODS=['Thanh Long','Chu Tước','Câu Trần','Đằng Xà','Bạch Hổ','Huyền Vũ'];
+    const LH_MASK=[0,1,3,7,15,31,23,16],LH_SH=[6,1,2,3,4,5,4,3];
+    const lhMod=(n,m)=>(n%m+m)%m;
+    const lhTri=b=>LH_T.find(t=>t.bits===b);
+    const lhName=b=>LH_NAMES[LH_T.findIndex(t=>t.bits===(b>>3))][LH_T.findIndex(t=>t.bits===(b&7))];
+    function lhPalace(b){
+      for(const t of LH_T){const p=LH_MASK.indexOf(b^(t.bits|(t.bits<<3)));if(p>=0)return {t,position:p,shi:LH_SH[p],ying:(LH_SH[p]+2)%6+1};}
+      throw Error('Không xác định được Bát Cung');
+    }
+    const lhRel=(me,other)=>LH_REL[lhMod(other-me,5)];
+    // Five elements ordered by generation: Wood Fire Earth Metal Water.
+    function lhInteraction(a,b){
+      const diff=lhMod(b-a,5);
+      return ['Đồng hành','Sinh','Khắc','Bị khắc','Bị sinh'][diff];
+    }
+    const lhClash=(a,b)=>lhMod(a-b,12)===6;
+    const lhCombine=(a,b)=>lhMod(a+b,12)===1;
+    function lhNewMoon(k){
+      const t=k/1236.85,t2=t*t,t3=t2*t,R=Math.PI/180;
+      const sin=x=>Math.sin(x*R);
+      let jd=2415020.75933+29.53058868*k+0.0001178*t2-0.000000155*t3+0.00033*sin(166.56+132.87*t-0.009173*t2);
+      const m=359.2242+29.10535608*k-0.0000333*t2-0.00000347*t3;
+      const mp=306.0253+385.81691806*k+0.0107306*t2+0.00001236*t3;
+      const f=21.2964+390.67050646*k-0.0016528*t2-0.00000239*t3;
+      jd+=(0.1734-0.000393*t)*sin(m)+0.0021*sin(2*m)-0.4068*sin(mp)+0.0161*sin(2*mp)-0.0004*sin(3*mp)+0.0104*sin(2*f)-0.0051*sin(m+mp)-0.0074*sin(m-mp)+0.0004*sin(2*f+m)-0.0004*sin(2*f-m)-0.0006*sin(2*f+mp)+0.0010*sin(2*f-mp)+0.0005*sin(2*mp+m);
+      const dt=t<-11?0.001+0.000839*t+0.0002261*t2-0.00000845*t3-0.000000081*t*t3:-0.000278+0.000265*t+0.000262*t2;
+      return Math.floor(jd-dt+0.5+7/24);
+    }
+    const lhJdn=(y,m,d)=>Math.floor(toJulianDay(y,m,d,12)+0.5);
+    const lhArc=n=>Math.floor(getSolarLongitude(n-0.5-7/24)/30);
+    function lhMonth11(y){
+      const k=Math.floor((lhJdn(y,12,31)-2415021.076998695)/29.530588853);
+      const n=lhNewMoon(k);return lhArc(n)>=9?lhNewMoon(k-1):n;
+    }
+    function lhLunar(y,m,d){
+      const j=lhJdn(y,m,d),k=Math.floor((j-2415021.076998695)/29.530588853);
+      let n=lhNewMoon(k+1);if(n>j)n=lhNewMoon(k);
+      let a=lhMonth11(y),b=a,year;
+      if(a>=n){year=y;a=lhMonth11(y-1);}else{year=y+1;b=lhMonth11(y+1);}
+      const diff=Math.floor((n-a)/29);let month=diff+11,leap=false;
+      if(b-a>365){
+        const base=Math.floor(0.5+(a-2415021.076998695)/29.530588853);
+        let i=1,arc=lhArc(lhNewMoon(base+i)),last;
+        do{last=arc;i++;arc=lhArc(lhNewMoon(base+i));}while(arc!==last&&i<14);
+        const offset=i-1;if(diff>=offset){month=diff+10;leap=diff===offset;}
+      }
+      if(month>12)month-=12;if(month>=11&&diff<4)year--;
+      return {year,month,day:j-n+1,leap};
+    }
+    function lhCast(y,m,d,h){
+      const first=y+m+d,total=first+h;
+      const up=LH_T[(first-1)%8],low=LH_T[(total-1)%8];
+      return {bits:low.bits|(up.bits<<3),moving:(total-1)%6+1,first,total};
+    }
+    function lhBase(bits,element){
+      return Array.from({length:6},(_,i)=>{
+        const t=lhTri(i<3?bits&7:bits>>3),branch=t.b[i],el=LH_B[branch];
+        return {i:i+1,yang:!!(bits&(1<<i)),branch,el,stem:t.st[i<3?0:1],rel:lhRel(element,el)};
+      });
+    }
+    function lhMonthPhase(me,month){
+      return ['Vượng','Tướng','Tử','Tù','Hưu'][lhMod(me-month,5)];
+    }
+    function lhAssess(line,month,day,voids){
+      const m=LH_B[month],d=LH_B[day],p=lhMonthPhase(line.el,m);
+      const support=x=>lhMod(line.el-x,5)<=1;
+      const harm=x=>lhMod(line.el-x,5)===2;
+      const ms=support(m),ds=support(d),mk=harm(m),dk=harm(d);
+      const empty=voids.includes(line.branch),broken=lhClash(month,line.branch),dayClash=lhClash(day,line.branch);
+      const flags=[];
+      if(line.branch===month)flags.push('Lâm nguyệt kiến');if(line.branch===day)flags.push('Lâm nhật thần');
+      if(broken)flags.push('Nguyệt phá');if(empty)flags.push('Tuần không');
+      if(lhCombine(month,line.branch))flags.push('Nguyệt hợp');if(lhCombine(day,line.branch))flags.push('Nhật hợp');
+      if(dayClash)flags.push(ms&&!broken&&!empty?'Nhật xung – có thể ám động':'Nhật xung – xét nhật phá/xung không');
+      let level=ms&&ds?'Vượng':ms&&!dk||ds&&!mk?'Có sinh phù':ms&&dk||ds&&mk?'Sinh khắc đan xen':mk||dk?'Suy / bị khắc':'Hưu tù';
+      if(broken||empty)level='Cần xét phá/không';
+      return {...line,phase:p,level,flags,ms,ds,mk,dk,empty,broken,dayClash,
+        monthNote:lhInteraction(m,line.el),dayNote:lhInteraction(d,line.el),
+        strong:!broken&&!empty&&(ms||ds)&&!mk&&!dk,
+        weak:!ms&&!ds&&(mk||dk||broken)};
+    }
+    function computeLiu(dateStr,timeStr,longitude){
+      const [y,m,d]=dateStr.split('-').map(Number),[h,min]=timeStr.split(':').map(Number);
+      const local=new Date(Date.UTC(y,m-1,d,h,min)+(longitude-105)*240000);
+      const hour=local.getUTCHours(),hourBranch=Math.floor((hour+1)/2)%12;
+      const shifted=new Date(+local+(hour===23?86400000:0));
+      const yy=shifted.getUTCFullYear(),mm=shifted.getUTCMonth()+1,dd=shifted.getUTCDate();
+      const lunar=lhLunar(yy,mm,dd),cast=lhCast(lhMod(lunar.year-4,12)+1,lunar.month,lunar.day,hourBranch+1);
+      const bits=cast.bits,changed=bits^(1<<(cast.moving-1)),mutual=((bits>>1)&7)|(((bits>>2)&7)<<3);
+      const palace=lhPalace(bits),element=palace.t.e;
+      const month=getSolarTermInfo(getSolarLongitude(toJulianDay(y,m,d,h+min/60-7))).monthBranch;
+      const sex=lhMod(lhJdn(yy,mm,dd)+49,60),day=sex%12,stem=sex%10;
+      const xun=lhMod(day-stem,12),voids=[lhMod(xun+10,12),lhMod(xun+11,12)];
+      const godStart=[0,0,1,1,2,3,4,4,5,5][stem];
+      const lines=lhBase(bits,element).map((l,i)=>({...lhAssess(l,month,day,voids),god:LH_GODS[(godStart+i)%6],moving:l.i===cast.moving,shi:l.i===palace.shi,ying:l.i===palace.ying}));
+      const transform=lhAssess(lhBase(changed,element)[cast.moving-1],month,day,voids);
+      const moving=lines[cast.moving-1];
+      const hidden=lhBase(palace.t.bits|(palace.t.bits<<3),element).filter(l=>!lines.some(v=>v.rel===l.rel)).map(l=>({...lhAssess(l,month,day,voids),hidden:true,fly:lines[l.i-1]}));
+      return {lunar,cast,bits,changed,mutual,palace,month,day,stem,voids,lines,hidden,moving,transform,hourBranch,
+        shi:lines[palace.shi-1],ying:lines[palace.ying-1]};
+    }
+    const LH_TOPICS=[
+      {rel:'Thê Tài',title:'Cầu tài · kinh doanh',desc:'Tài sản, thu hồi công nợ, giao dịch; Tử Tôn là nguồn sinh Tài, Huynh Đệ có thể khắc Tài.'},
+      {rel:'Quan Quỷ',title:'Cầu quan · chức vụ',desc:'Công danh, ứng tuyển, chức vụ; Tài có thể sinh Quan, Tử Tôn khắc Quan.'},
+      {rel:'Phụ Mẫu',title:'Học hành · hồ sơ',desc:'Văn thư, hợp đồng, giấy tờ, học tập, chứng chỉ; thi cử còn cần xét Quan Quỷ và Thế.'},
+      {rel:'Tử Tôn',title:'Phúc đức · thư thái',desc:'Con cái, học trò, giải ưu, sáng tạo; Tử Tôn khắc Quan nên không mặc định thuận cầu quan.'},
+      {rel:'Huynh Đệ',title:'Đồng nghiệp · hợp tác',desc:'Anh em, đồng sự, quan hệ ngang hàng; khi cầu tài cần xét cạnh tranh và hao tài.'}
+    ];
+    let lhSelected=0,lhTopic='Thê Tài',lhCurrent=null;
+    const lhEl=id=>document.getElementById(id);
+    const lhTag=l=>'<span class="liu-tag '+(l.strong?'strong':l.weak?'weak':'')+'">'+l.level+'</span>';
+    const lhSymbol=(l,moving)=>'<span class="liu-symbol '+(moving?'moving':'')+'">'+(l.yang?'<i></i>':'<i></i><i></i>')+'</span>';
+    const lhLabel=l=>l.rel+' '+STEMS[l.stem]+' '+BRANCHES[l.branch]+' '+LH_E[l.el];
+    function lhExplain(l,c){
+      const notes=['Nguyệt kiến '+BRANCHES[c.month]+': '+l.monthNote+' hào (mùa: '+l.phase+').','Nhật thần '+BRANCHES[c.day]+': '+l.dayNote+' hào.'];
+      if(l.flags.length)notes.push(l.flags.join(' · ')+'.');
+      if(l.moving){notes.push('Động hóa '+lhLabel(c.transform)+'; biến hào '+lhInteraction(c.transform.el,l.el)+' hào động'+(lhClash(c.transform.branch,l.branch)?', hồi đầu xung':'')+(lhCombine(c.transform.branch,l.branch)?', động hóa hợp':'')+'.');if(c.transform.flags.length)notes.push('Biến hào: '+c.transform.flags.join(' · ')+'.');}
+      else if(!l.hidden){notes.push('Hào động '+c.moving.i+' '+lhInteraction(c.moving.el,l.el)+' hào này'+(lhClash(c.moving.branch,l.branch)?', tương xung':'')+(lhCombine(c.moving.branch,l.branch)?', tương hợp':'')+' (cần xét lực hào động).');}
+      if(l.hidden)notes.push('Phục dưới hào '+l.i+' '+lhLabel(l.fly)+'; Phi thần '+lhInteraction(l.fly.el,l.el)+' Phục thần. Không coi như hào đã xuất hiện.');
+      return notes.join(' ');
+    }
+    function renderLiuDetail(){
+      const c=lhCurrent,l=c.lines[lhSelected-1];if(!l)return;
+      lhEl('liuDetail').innerHTML='<div class="liu-detail"><strong>Hào '+l.i+' · '+lhLabel(l)+' '+(l.shi?'· Thế':l.ying?'· Ứng':'')+'</strong><p>'+lhExplain(l,c)+'</p></div>';
+      lhEl('liuLines').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.line)===lhSelected)));
+    }
+    function renderLiuUse(){
+      const c=lhCurrent,topic=LH_TOPICS.find(t=>t.rel===lhTopic);
+      const all=[...c.lines,...c.hidden],own=all.filter(l=>l.rel===topic.rel);
+      const favorable=LH_TOPICS.filter(t=>c.lines.some(l=>l.rel===t.rel&&l.strong));
+      lhEl('liuSuggestion').textContent=favorable.length?'Nhóm có hào được Nhật Nguyệt sinh phù (tham khảo): '+favorable.map(t=>t.title).join(' · ')+'. Cần xem thêm Thế, Dụng, Kỵ thần; không phải kết luận nên hành động.':'Chưa có nhóm Lục thân nào đáp ứng điều kiện sinh phù sơ bộ mà không vướng phá/không. Chọn việc để xem các dấu hiệu đan xen.';
+
+      const primary=own.filter(l=>!l.hidden),pool=primary.length?primary:own;
+      const rank=l=>(l.strong?4:0)+(l.ms?1:0)+(l.ds?1:0)-(l.empty?2:0)-(l.broken?3:0)-(l.hidden?2:0);
+      const use=[...pool].sort((a,b)=>rank(b)-rank(a))[0];
+      lhEl('liuTopics').innerHTML=LH_TOPICS.map(t=>{
+        const a=all.filter(l=>l.rel===t.rel),visible=a.filter(l=>!l.hidden);
+        const status=!visible.length?'Phục thần / không hiện':visible.some(l=>l.strong)?'Có hào được sinh phù':visible.some(l=>l.empty||l.broken)?'Có hào phá / không':visible.map(l=>l.level).join(' · ');
+        return '<button type="button" data-topic="'+t.rel+'" aria-pressed="'+(t.rel===lhTopic)+'"><strong>'+t.title+'</strong><span class="liu-muted">'+t.rel+' · '+status+'</span></button>';
+      }).join('');
+      lhEl('liuTopics').querySelectorAll('button').forEach(b=>b.onclick=()=>{lhTopic=b.dataset.topic;renderLiuUse();});
+      if(!use){lhEl('liuUse').innerHTML='<div class="liu-detail">Không tìm thấy Dụng thần tương ứng trong quẻ và phục thần.</div>';return;}
+      const yuan=all.filter(l=>lhMod(use.el-l.el,5)===1),ji=all.filter(l=>lhMod(use.el-l.el,5)===2),chou=all.filter(l=>lhMod(use.el-l.el,5)===3);
+      const ls=a=>a.length?a.map(l=>(l.hidden?'Phục ':'')+'H'+l.i+' '+l.rel+' ('+l.level+')').join('; '):'Không hiện';
+      const relation=lhInteraction(use.el,c.shi.el),same=use.shi?'Dụng thần trì Thế.':'Dụng thần '+relation.toLowerCase()+' Thế.';
+      const caution=use.hidden||use.empty||use.broken||use.weak?'Cần thận trọng theo quy tắc cổ; không suy ra kết quả chỉ từ một hào.':use.strong?'Có căn cứ sinh phù trong cách luận truyền thống; cần đối chiếu Thế, động biến và Kỵ thần.':'Tín hiệu đan xen hoặc chưa rõ; cần xét thêm toàn quẻ.';
+      lhEl('liuUse').innerHTML='<div class="liu-detail"><strong>'+topic.title+' · Dụng thần '+topic.rel+'</strong><p>'+topic.desc+'</p><p><b>Hào ứng viên:</b> '+ls(own)+'</p><p><b>Hào ưu tiên tham khảo:</b> '+lhLabel(use)+' H'+use.i+' '+lhTag(use)+'</p><p>'+lhExplain(use,c)+'</p><p>'+same+' '+(lhClash(use.branch,c.shi.branch)?'Dụng–Thế tương xung. ':lhCombine(use.branch,c.shi.branch)?'Dụng–Thế tương hợp. ':'')+'</p><p><b>Nguyên thần:</b> '+ls(yuan)+'</p><p><b>Kỵ thần:</b> '+ls(ji)+'</p><p><b>Cừu thần:</b> '+ls(chou)+'</p><p><b>Nhận xét:</b> '+caution+'</p></div>';
+    }
+    function renderLiu(){
+      try{
+        const c=lhCurrent=computeLiu(state.date,state.time,state.longitude);
+        if(!lhSelected)lhSelected=c.palace.shi;
+        lhEl('liuCalendar').textContent='Âm lịch '+c.lunar.day+'/'+c.lunar.month+(c.lunar.leap?' nhuận':'')+'/'+c.lunar.year+' · giờ '+BRANCHES[c.hourBranch]+' · Nguyệt '+BRANCHES[c.month]+' · Nhật '+STEMS[c.stem]+' '+BRANCHES[c.day]+' · Tuần không '+c.voids.map(b=>BRANCHES[b]).join(', ');
+        lhEl('liuFormula').textContent='Tổng năm + tháng + ngày = '+c.cast.first+'; cộng giờ = '+c.cast.total+'; động hào '+c.cast.moving+' · Cung '+c.palace.t.n+' '+LH_E[c.palace.t.e]+(c.palace.position===6?' · Du hồn':c.palace.position===7?' · Quy hồn':'');
+        lhEl('liuHex').innerHTML=[['Quẻ chủ',c.bits],['Quẻ hỗ',c.mutual],['Quẻ biến',c.changed]].map(([label,b])=>'<div><span class="liu-muted">'+label+'</span><strong>'+lhName(b)+'</strong><span style="font-size:27px">'+String.fromCodePoint(0x4dc0+LH_KING.indexOf(b))+'</span></div>').join('');
+        lhEl('liuLines').innerHTML=[...c.lines].reverse().map(l=>'<button type="button" class="liu-line" data-line="'+l.i+'" aria-pressed="'+(l.i===lhSelected)+'"><span>H'+l.i+'<small>'+(l.shi?'Thế':l.ying?'Ứng':'')+'</small></span><span>'+lhSymbol(l,l.moving)+'<b>'+l.rel+'</b><small>'+STEMS[l.stem]+' '+BRANCHES[l.branch]+' '+LH_E[l.el]+'</small></span><span>'+lhTag(l)+'<small>'+l.phase+' · '+l.god+'</small></span><span>'+(l.moving?'Động → '+c.transform.rel+'<small>'+BRANCHES[c.transform.branch]+' '+LH_E[c.transform.el]+'</small>':l.flags.length?'<small>'+l.flags.join(' · ')+'</small>':'<small>Tĩnh</small>')+'</span></button>').join('');
+        lhEl('liuLines').querySelectorAll('button').forEach(b=>b.onclick=()=>{lhSelected=Number(b.dataset.line);renderLiuDetail();});
+        lhEl('liuRelation').innerHTML='<div class="liu-detail"><b>Thế H'+c.shi.i+':</b> '+lhLabel(c.shi)+' '+lhTag(c.shi)+'<p>'+lhExplain(c.shi,c)+'</p><b>Ứng H'+c.ying.i+':</b> '+lhLabel(c.ying)+' '+lhTag(c.ying)+'<p>'+lhExplain(c.ying,c)+'</p><p><b>Quan hệ:</b> Thế '+lhInteraction(c.shi.el,c.ying.el).toLowerCase()+' Ứng'+(lhClash(c.shi.branch,c.ying.branch)?' · tương xung':lhCombine(c.shi.branch,c.ying.branch)?' · tương hợp':'')+'. Thế thường chỉ mình, Ứng chỉ đối tượng/đối tác tùy câu hỏi.</p></div>';
+        renderLiuDetail();renderLiuUse();
+      }catch(e){lhEl('liuCalendar').textContent='Không lập được quẻ: '+String(e.message||e);['liuFormula','liuHex','liuLines','liuDetail','liuRelation','liuSuggestion','liuTopics','liuUse'].forEach(id=>lhEl(id).innerHTML='');}
+    }
+    // King Wen order, converted from upper/lower trigram indices.
+    const LH_KING=[[0,0],[7,7],[5,3],[6,5],[5,0],[0,5],[7,5],[5,7],[4,0],[0,1],[7,0],[0,7],[0,2],[2,0],[7,6],[3,7],[1,3],[6,4],[7,1],[4,7],[2,3],[6,2],[6,7],[7,3],[0,3],[6,0],[6,3],[1,4],[5,5],[2,2],[1,6],[3,4],[0,6],[3,0],[2,7],[7,2],[4,2],[2,1],[5,6],[3,5],[6,1],[4,3],[1,0],[0,4],[1,7],[7,4],[1,5],[5,4],[1,2],[2,4],[3,3],[6,6],[4,6],[3,1],[3,2],[2,6],[4,4],[1,1],[4,5],[5,1],[4,1],[3,6],[5,2],[2,5]].map(([u,l])=>LH_T[l].bits|(LH_T[u].bits<<3));
+    const liuOriginalRenderAll=renderAll,liuOriginalSwitchTab=switchTab;
+    renderAll=function(){liuOriginalRenderAll();if(state.activeTab==='liu')renderLiu();};
+    switchTab=function(tab){liuOriginalSwitchTab(tab);if(tab==='liu')renderLiu();};
+    window.addEventListener('DOMContentLoaded',()=>lhEl('tabLiu').addEventListener('click',()=>switchTab('liu')));
 
   </script>
 </body>
