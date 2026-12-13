@@ -116,6 +116,7 @@
         </button>
         <button id="tabLiu" type="button" class="px-3.5 py-1.5 text-sm font-medium rounded-lg transition text-stone-600 hover:text-stone-900">Lục Hào · Lập Quẻ</button>
         <button id="tabBazi" type="button" class="px-3.5 py-1.5 text-sm font-medium rounded-lg transition text-stone-600 hover:text-stone-900">Tứ Trụ · Ngũ Hành</button>
+        <button id="tabCalendar" type="button" class="px-3.5 py-1.5 text-sm font-medium rounded-lg transition text-stone-600 hover:text-stone-900">Lịch âm dương · Tiết khí</button>
         <button id="tabGlossary" type="button" class="px-3.5 py-1.5 text-sm font-medium rounded-lg transition text-stone-600 hover:text-stone-900">
           Tra Cứu Bát Môn · Tinh · Thần
         </button>
@@ -124,7 +125,52 @@
       <div id="alertBanner" class="hidden text-xs font-medium px-3 py-1.5 rounded-xl border"></div>
     </nav>
 
-    <section id="viewBazi" class="hidden" style="min-width:0">
+    <section id="viewCalendar" class="hidden" style="min-width:0">
+  <div class="cal-panel">
+    <h2>Lịch âm dương 陰陽曆</h2>
+    <div class="cal-toolbar">
+      <button type="button" id="calPrev" aria-label="Tháng trước">‹</button>
+      <strong id="calTitle"></strong>
+      <button type="button" id="calNext" aria-label="Tháng sau">›</button>
+    </div>
+    <div class="cal-jump"><label>Tháng / năm <input type="month" id="calJump" min="1900-01" max="2100-12"></label><button type="button" id="calToday">Hôm nay</button></div>
+    <div class="cal-week" aria-hidden="true"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div>
+    <div id="calGrid"></div>
+    <p class="cal-muted">Số lớn: ngày dương lịch · Số nhỏ: ngày/tháng âm lịch · N: tháng nhuận · Chữ vàng: ngày bắt đầu tiết khí. Viền xanh: hôm nay; nền xanh nhạt: ngày đang chọn.</p>
+    <div id="calSelected"></div>
+    <div id="calMonthTerms"></div>
+  </div>
+  <div class="cal-panel">
+    <h2>Trái Đất · Mặt Trời · 24 tiết khí</h2>
+    <p class="cal-muted">Chọn ngày và giờ ở đầu ứng dụng để cập nhật vị trí. Góc nhìn từ phía bắc mặt phẳng hoàng đạo; đây là sơ đồ quỹ đạo năm, không phải hình ảnh bầu trời theo hướng la bàn.</p>
+    <div id="calOrbit"></div>
+    <div id="calSunInfo"></div>
+    <p class="cal-muted">Vòng tròn biểu diễn quỹ đạo giản lược, kích thước và khoảng cách không theo tỷ lệ. Kinh độ Mặt Trời tính biểu kiến từ Trái Đất; vị trí Trái Đất vẽ đối diện 180°. Thời điểm giao tiết tính xấp xỉ bằng thuật toán thiên văn hiện có, có thể chênh với lịch thiên văn chuẩn. Lịch âm Việt Nam UTC+7; chưa xét các múi giờ khác.</p>
+  </div>
+</section>
+<style>
+.cal-panel{background:white;border:1px solid #e7e5e4;border-radius:16px;padding:12px;margin-bottom:12px;box-shadow:0 1px 3px #0001}
+.cal-panel h2{font-size:17px;font-weight:700;margin-bottom:10px}
+.cal-toolbar{display:grid;grid-template-columns:42px 1fr 42px;align-items:center;text-align:center;background:#183044;color:white;border-radius:10px;padding:5px}
+.cal-toolbar strong{font-size:19px}
+.cal-toolbar button{font-size:30px;line-height:1.1;padding:3px;border-radius:6px}
+.cal-jump{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0;font-size:12px}
+.cal-jump input,.cal-jump button{border:1px solid #d6d3d1;border-radius:7px;padding:6px;background:white;font-size:12px;max-width:100%}
+.cal-week,#calGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px}
+.cal-week span{text-align:center;font-weight:700;padding:6px 0;background:#f5f5f4;font-size:13px}
+.cal-week span:nth-child(6){color:#9f1239}.cal-week span:nth-child(7){color:#dc2626}
+.cal-day{position:relative;min-width:0;min-height:70px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;text-align:center;padding:4px 1px;background:#f1f5f9;border:1px solid transparent;color:#292524;border-radius:3px}
+.cal-day b{font-size:20px;line-height:1.2}.cal-day small{font-size:11px;color:#244675;line-height:1.2;white-space:nowrap}
+.cal-day em{font-size:9px;color:#854d0e;font-style:normal;font-weight:600;line-height:1.1;overflow-wrap:anywhere}
+.cal-day.out{opacity:.48}.cal-day.sat b{color:#9f1239}.cal-day.sun b{color:#dc2626}
+.cal-day.today{border:2px solid #16a34a}.cal-day[aria-pressed=true]{background:#d9f99d;border:2px solid #4d7c0f}
+.cal-muted{font-size:11px;color:#57534e;line-height:1.6;margin:6px 0}
+.cal-info{border:1px solid #e7e5e4;background:#fafaf9;border-radius:10px;padding:9px;margin-top:9px;font-size:13px;line-height:1.65}
+.cal-info p{margin:4px 0}.cal-info button{display:block;width:100%;text-align:left;padding:7px 0;border-bottom:1px solid #e7e5e4;font-size:12px}
+#calOrbit svg{width:100%;height:auto;max-width:620px;display:block;margin:auto}
+@media(max-width:380px){.cal-day b{font-size:17px}.cal-day small{font-size:10px}.cal-day{min-height:65px}.cal-day em{font-size:8px}}
+</style>
+<section id="viewBazi" class="hidden" style="min-width:0">
       <div class="bz-panel"><h2>Tứ Trụ Bát Tự 四柱八字</h2><p id="bzTime" class="bz-muted"></p><div id="bzPillars"></div><p class="bz-muted">Thiên can ở trên · Địa chi ở dưới · Nhân nguyên (tàng can) và Thập thần lấy Nhật can làm gốc.</p></div>
       <div class="bz-panel"><h2>So sánh Ngũ Hành 五行</h2><div id="bzModes" role="group" aria-label="Chế độ biểu đồ"></div><p id="bzChartNote" class="bz-muted"></p><div id="bzChart"></div><div id="bzOverview"></div><div id="bzPhase"></div></div>
       <div class="bz-panel"><h2>Nhật chủ · Đắc lệnh, địa, sinh, trợ</h2><div id="bzDay"></div></div>
@@ -1019,7 +1065,8 @@
         dayHours: [document.getElementById('tabDayHours'), document.getElementById('viewDayHours')],
         glossary: [document.getElementById('tabGlossary'), document.getElementById('viewGlossary')],
         liu: [document.getElementById('tabLiu'), document.getElementById('viewLiu')],
-        bazi: [document.getElementById('tabBazi'), document.getElementById('viewBazi')]
+        bazi: [document.getElementById('tabBazi'), document.getElementById('viewBazi')],
+        calendar: [document.getElementById('tabCalendar'), document.getElementById('viewCalendar')]
       };
       Object.entries(tabs).forEach(([key, [btn, view]]) => {
         if (key === tab) {
@@ -1595,6 +1642,107 @@
     }
     const bzPersonalOld=renderBazi;
     renderBazi=function(){bzPersonalOld();if(lhEl('bzPillars').innerHTML)renderBzPersonal();else ['bzIdentity','bzUseGod','bzSuggestions','bzAge','bzHouse'].forEach(id=>lhEl(id).innerHTML='');};
+
+
+    // Calendar uses civil Vietnam dates, without the divination-specific 23h rollover.
+    const CAL_MOD=(n,m)=>(n%m+m)%m;
+    const CAL_DAY=86400000;
+    const calIso=d=>d.toISOString().slice(0,10);
+    const calMonthOf=d=>d.slice(0,7);
+    const calTodayIso=()=>new Date(Date.now()+7*3600000).toISOString().slice(0,10);
+    const calTerm=deg=>SOLAR_TERMS.find(t=>t.deg===CAL_MOD(deg,360));
+    const calJD=ms=>ms/CAL_DAY+2440587.5;
+    const calCivil=(date,time='00:00')=>Date.parse(date+'T'+time+':00+07:00');
+    const calFmt=ms=>new Date(ms+7*3600000).toISOString().slice(0,16).replace('T',' ');
+    const calDeg=ms=>getSolarLongitude(calJD(ms));
+    function calCross(start,target){
+      let lo=start,hi=start+17*CAL_DAY;
+      if(CAL_MOD(calDeg(start)-target+180,360)-180>=0)return start;
+      for(let i=0;i<40;i++){
+        const mid=(lo+hi)/2;
+        if(CAL_MOD(calDeg(mid)-target+180,360)-180<0)lo=mid;else hi=mid;
+      }
+      return (lo+hi)/2;
+    }
+    function calTermOn(date){
+      const a=calCivil(date),b=a+CAL_DAY;
+      const n=Math.floor(calDeg(a)/15),end=Math.floor(calDeg(b-1)/15);
+      if(n===end)return null;
+      const deg=CAL_MOD((n+1)*15,360),ms=calCross(a,deg);
+      return {deg,ms,name:calTerm(deg).name,date:calFmt(ms).slice(0,10)};
+    }
+    function calCells(month){
+      const [y,m]=month.split('-').map(Number),first=Date.UTC(y,m-1,1);
+      const off=(new Date(first).getUTCDay()+6)%7;
+      return Array.from({length:42},(_,i)=>{
+        const d=new Date(first+(i-off)*CAL_DAY),iso=calIso(d),lunar=lhLunar(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate());
+        return {iso,day:d.getUTCDate(),lunar,term:calTermOn(iso),inMonth:calMonthOf(iso)===month,weekday:i%7};
+      });
+    }
+    function calSolarInfo(date,time){
+      const ms=calCivil(date,time),lambda=calDeg(ms),idx=Math.floor(lambda/15),current=calTerm(idx*15),next=calTerm((idx+1)*15),nextMs=calCross(ms,next.deg);
+      const jd=calJD(ms),T=(jd-2451545)/36525,eps=(23.439291-0.0130042*T)*Math.PI/180;
+      const decl=Math.asin(Math.sin(eps)*Math.sin(lambda*Math.PI/180))*180/Math.PI;
+      return {lambda,earth:CAL_MOD(lambda+180,360),current,next,nextMs,decl,ms};
+    }
+    let calBrowse='',calLastSelected='';
+    function calOrbitSvg(info){
+      const cx=210,cy=210,r=115;
+      const point=(deg,rad)=>[cx+rad*Math.cos(deg*Math.PI/180),cy-rad*Math.sin(deg*Math.PI/180)];
+      const ep=point(info.earth,r);
+      const ticks=Array.from({length:24},(_,i)=>{
+        const sun=i*15,earth=CAL_MOD(sun+180,360),a=point(earth,r+5),b=point(earth,r+11),label=point(earth,r+28),major=i%6===0;
+        const name=calTerm(sun).name;
+        return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+(major?'#fbbf24':'#94a3b8')+'" stroke-width="'+(major?2:1)+'"/><text x="'+label[0]+'" y="'+label[1]+'" text-anchor="middle" dominant-baseline="middle" fill="'+(major?'#fde68a':'#e2e8f0')+'" font-size="'+(major?10:9)+'">'+name+'</text>';
+      }).join('');
+      return '<svg viewBox="0 0 420 420" role="img" aria-label="Sơ đồ quỹ đạo Trái Đất qua 24 tiết khí" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="420" rx="16" fill="#102437"/><circle cx="210" cy="210" r="115" fill="none" stroke="#9cb8d0" stroke-width="1.5"/><circle cx="210" cy="210" r="153" fill="none" stroke="#466176" stroke-dasharray="2 6"/>'+ticks+'<line x1="95" y1="210" x2="325" y2="210" stroke="#64748b" stroke-dasharray="3 5"/><line x1="210" y1="95" x2="210" y2="325" stroke="#64748b" stroke-dasharray="3 5"/><line x1="210" y1="210" x2="'+ep[0]+'" y2="'+ep[1]+'" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5 5"/><circle cx="210" cy="210" r="24" fill="#fbbf24"/><circle cx="210" cy="210" r="29" fill="none" stroke="#fbbf24" opacity=".4"/><text x="210" y="246" fill="#fde68a" font-size="11" text-anchor="middle">Mặt Trời</text><g><circle cx="'+ep[0]+'" cy="'+ep[1]+'" r="14" fill="#3b82f6" stroke="#c7e4ff" stroke-width="1.5"/><path d="M'+(ep[0]-7)+' '+(ep[1]-8)+' q12 -6 12 6 q-7 2 -3 7 q-8 3 -10 -4 Z" fill="#86efac"/><text x="'+ep[0]+'" y="'+(ep[1]+26)+'" fill="#dbeafe" font-size="11" font-weight="700" text-anchor="middle">Trái Đất</text></g><text x="210" y="20" font-size="10" fill="#e2e8f0" text-anchor="middle">Quỹ đạo năm · 24 tiết khí</text><text x="210" y="404" font-size="10" fill="#cbd5e1" text-anchor="middle">Mỗi tiết cách nhau 15° kinh độ Mặt Trời</text></svg>';
+    }
+    function calSelect(date,time){
+      state.date=date;
+      if(time)state.time=time;
+      lhEl('dateInput').value=state.date;lhEl('timeInput').value=state.time;
+      calBrowse=calMonthOf(date);calLastSelected=date;
+      renderAll();
+    }
+    function calMove(delta){
+      const [y,m]=calBrowse.split('-').map(Number),d=new Date(Date.UTC(y,m-1+delta,1)),next=calIso(d).slice(0,7);
+      if(next<'1900-01'||next>'2100-12')return;
+      calBrowse=next;renderCalendar();
+    }
+    function renderCalendar(){
+      try{
+        if(!calBrowse||calLastSelected!==state.date){calBrowse=calMonthOf(state.date);calLastSelected=state.date;}
+        if(calBrowse<'1900-01'||calBrowse>'2100-12')throw Error('Lịch hỗ trợ tra cứu từ 1900 đến 2100.');
+        const [y,m]=calBrowse.split('-').map(Number),today=calTodayIso(),cells=calCells(calBrowse);
+        lhEl('calTitle').textContent='Tháng '+String(m).padStart(2,'0')+'/'+y;
+        lhEl('calJump').value=calBrowse;
+        lhEl('calPrev').disabled=calBrowse==='1900-01';lhEl('calNext').disabled=calBrowse==='2100-12';
+        lhEl('calGrid').innerHTML=cells.map(c=>{
+          const l=c.lunar,cls=['cal-day',c.inMonth?'':'out',c.weekday===5?'sat':c.weekday===6?'sun':'',c.iso===today?'today':''].join(' ');
+          const lunar=l.day+'/'+l.month+(l.leap?'N':'');
+          return '<button type="button" class="'+cls+'" data-cal-date="'+c.iso+'" aria-pressed="'+(c.iso===state.date)+'" aria-label="'+c.iso+', âm '+lunar+(c.term?', '+c.term.name:'')+'"><b>'+c.day+'</b><small>'+lunar+'</small>'+(c.term?'<em>'+c.term.name+'</em>':'')+'</button>';
+        }).join('');
+        lhEl('calGrid').querySelectorAll('button').forEach(b=>b.onclick=()=>calSelect(b.dataset.calDate));
+        const [sy,sm,sd]=state.date.split('-').map(Number),l=lhLunar(sy,sm,sd),c=computeBazi(state.date,state.time,state.longitude),info=calSolarInfo(state.date,state.time);
+        const daySex=CAL_MOD(lhJdn(sy,sm,sd)+49,60);
+        lhEl('calSelected').innerHTML='<div class="cal-info"><b>Ngày đang chọn: '+String(sd).padStart(2,'0')+'/'+String(sm).padStart(2,'0')+'/'+sy+'</b><p>Âm lịch: '+l.day+'/'+l.month+(l.leap?' nhuận':'')+'/'+l.year+' · Ngày '+STEMS[daySex%10]+' '+BRANCHES[daySex%12]+' (ngày lịch dân sự).</p><p>Tứ trụ tại '+state.time+': '+c.pillars.map(p=>STEMS[p.s]+' '+BRANCHES[p.b]).join(' · ')+'</p><p>Tiết khí hiện tại: '+info.current.name+'. Chọn ngày ở lịch sẽ đổi ngày dùng chung cho Kỳ Môn, Phi Tinh, Lục Hào và Tứ Trụ; giữ giờ đang chọn.</p></div>';
+        const terms=cells.filter(v=>v.inMonth&&v.term);
+        lhEl('calMonthTerms').innerHTML='<div class="cal-info"><b>Tiết khí trong tháng '+m+'</b>'+terms.map(v=>'<button type="button" data-term-date="'+calFmt(v.term.ms).slice(0,10)+'" data-term-time="'+calFmt(v.term.ms).slice(11,16)+'">'+v.term.name+' · '+calFmt(v.term.ms)+' · '+v.term.deg+'°</button>').join('')+'<small class="cal-muted">Giờ giao tiết xấp xỉ UTC+7. Chạm để chuyển tới thời điểm giao tiết (đến phút).</small></div>';
+        lhEl('calMonthTerms').querySelectorAll('button').forEach(b=>b.onclick=()=>calSelect(b.dataset.termDate,b.dataset.termTime));
+        lhEl('calOrbit').innerHTML=calOrbitSvg(info);
+        lhEl('calSunInfo').innerHTML='<div class="cal-info"><b>Thời điểm '+state.date+' '+state.time+' (UTC+7)</b><p>Kinh độ hoàng đạo biểu kiến của Mặt Trời: '+info.lambda.toFixed(2)+'°.</p><p>Góc vị trí Trái Đất trên sơ đồ: '+info.earth.toFixed(2)+'° (đối diện Mặt Trời 180° theo quy ước).</p><p>Xích vĩ Mặt Trời xấp xỉ: '+info.decl.toFixed(2)+'° ('+(info.decl>=0?'Bắc':'Nam')+').</p><p>Tiết hiện tại: <b>'+info.current.name+'</b> · Tiết tiếp theo: <b>'+info.next.name+'</b> · '+calFmt(info.nextMs)+' (UTC+7).</p></div>';
+      }catch(e){lhEl('calTitle').textContent=String(e.message||e);['calGrid','calSelected','calMonthTerms','calOrbit','calSunInfo'].forEach(id=>lhEl(id).innerHTML='');}
+    }
+    const calOldRender=renderAll,calOldSwitch=switchTab;
+    renderAll=function(){calOldRender();if(state.activeTab==='calendar')renderCalendar();};
+    switchTab=function(tab){calOldSwitch(tab);if(tab==='calendar')renderCalendar();};
+    window.addEventListener('DOMContentLoaded',()=>{
+      lhEl('tabCalendar').addEventListener('click',()=>switchTab('calendar'));
+      lhEl('calPrev').addEventListener('click',()=>calMove(-1));
+      lhEl('calNext').addEventListener('click',()=>calMove(1));
+      lhEl('calToday').addEventListener('click',()=>{calBrowse=calMonthOf(calTodayIso());calSelect(calTodayIso());});
+      lhEl('calJump').addEventListener('change',e=>{if(/^\d{4}-\d{2}$/.test(e.target.value)&&e.target.value>='1900-01'&&e.target.value<='2100-12'){calBrowse=e.target.value;renderCalendar();}});
+    });
 
   </script>
 </body>
