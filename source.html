@@ -129,7 +129,22 @@
       <div class="bz-panel"><h2>So sánh Ngũ Hành 五行</h2><div id="bzModes" role="group" aria-label="Chế độ biểu đồ"></div><p id="bzChartNote" class="bz-muted"></p><div id="bzChart"></div><div id="bzOverview"></div><div id="bzPhase"></div></div>
       <div class="bz-panel"><h2>Nhật chủ · Đắc lệnh, địa, sinh, trợ</h2><div id="bzDay"></div></div>
       <div class="bz-panel"><h2>Sinh khắc · Hợp xung</h2><div id="bzRelation"></div></div>
-      <div class="bz-panel"><details><summary style="font-weight:700;cursor:pointer">Phương pháp tính và tài liệu tham khảo</summary>
+      <div class="bz-panel" id="bzPersonal">
+<h2>Mệnh lý cá nhân · Dụng Thần 用神</h2>
+<p class="bz-muted">Giả định một người sinh tại ngày giờ đang chọn. Đây là học thuật cổ truyền, không phải dự báo khoa học.</p>
+<div id="bzIdentity"></div>
+<div id="bzUseGod"></div>
+<h2 style="margin-top:14px">Màu sắc · Nghề nghiệp · Tên gọi</h2>
+<div id="bzSuggestions"></div>
+<h2 style="margin-top:14px">Tuổi theo địa chi</h2><div id="bzAge"></div>
+<h2 style="margin-top:14px">Cung phi · Bát Trạch 八宅</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<label class="bz-muted">Giới tính<select id="bzSex" style="display:block;width:100%;padding:8px;border:1px solid #d6d3d1;border-radius:8px"><option value="">Chọn nam / nữ</option><option value="male">Nam</option><option value="female">Nữ</option></select></label>
+<label class="bz-muted">Mốc năm Bát Trạch<select id="bzYearRule" style="display:block;width:100%;padding:8px;border:1px solid #d6d3d1;border-radius:8px"><option value="lunar">Tết âm lịch</option><option value="solar">Lập Xuân</option></select></label>
+</div><div id="bzHouse"></div>
+<p class="bz-muted">Bát Trạch là quy ước phong thủy riêng, không dùng Dụng Thần để thay thế cung phi. Chọn nhà theo pháp luật, kết cấu, khí hậu, thông gió và công năng trước; không đánh giá con người hay tuyển dụng dựa vào tuổi.</p>
+</div>
+<div class="bz-panel"><details><summary style="font-weight:700;cursor:pointer">Phương pháp tính và tài liệu tham khảo</summary>
       <p class="bz-muted">Tham khảo 四柱预测学入门 (Tứ Trụ Dự Đoán Học Nhập Môn), trích bài giảng Thiệu Vĩ Hoa và Trần Viên, mục 2.4, 3.2, 4.4, 5.1. Trụ năm đổi Lập Xuân, trụ tháng đổi theo 12 tiết, trụ ngày đổi lúc 23h theo quy ước ứng dụng, trụ giờ theo Ngũ Thử Độn. Tiết khí xấp xỉ thiên văn dùng thời điểm UTC+7; giờ địa phương chỉ hiệu chỉnh kinh độ, chưa tính phương trình thời gian.</p>
       <p class="bz-muted">Biểu đồ số lượng: mỗi can và chi chính tính 1. Biểu đồ tàng can: mỗi can nổi tính 1; mỗi chi có tổng 1, chia 100% nếu 1 can; 70/30 nếu 2 can; 60/30/10 nếu 3 can. Biểu đồ theo mùa: điểm tàng can nhân hệ số Vượng 1,5; Tướng 1,2; Hưu 0,8; Tù 0,6; Tử 0,4. Chuẩn hóa theo tổng để ra tỷ trọng. Đây là quy ước trực quan do ứng dụng đặt ra, KHÔNG phải công thức số học của Thiệu Vĩ Hoa, không phải phép đo năng lượng vật lý. Không dùng để tự động chọn dụng thần. Thổ xét theo bản khí tháng Thìn, Tuất, Sửu, Mùi.</p>
       <p class="bz-muted">Vòng Trường sinh xét dương thuận âm nghịch. Đắc địa, sinh, trợ hiển thị dấu hiệu để người học đối chiếu; chưa cân đầy đủ cự ly, hợp hóa, hình hại, điều hậu, cách cục. Không suy ra vận mệnh hoặc khuyến nghị quyết định quan trọng từ các điểm này.</p>
@@ -1497,6 +1512,89 @@
     renderAll=function(){bzOldRender();if(state.activeTab==='bazi')renderBazi();};
     switchTab=function(tab){bzOldSwitch(tab);if(tab==='bazi')renderBazi();};
     window.addEventListener('DOMContentLoaded',()=>lhEl('tabBazi').addEventListener('click',()=>switchTab('bazi')));
+
+
+    const BZ_NAYIN=[
+      ['Hải Trung Kim',3],['Lư Trung Hỏa',1],['Đại Lâm Mộc',0],['Lộ Bàng Thổ',2],['Kiếm Phong Kim',3],['Sơn Đầu Hỏa',1],
+      ['Giản Hạ Thủy',4],['Thành Đầu Thổ',2],['Bạch Lạp Kim',3],['Dương Liễu Mộc',0],['Tuyền Trung Thủy',4],['Ốc Thượng Thổ',2],
+      ['Tích Lịch Hỏa',1],['Tùng Bách Mộc',0],['Trường Lưu Thủy',4],['Sa Trung Kim',3],['Sơn Hạ Hỏa',1],['Bình Địa Mộc',0],
+      ['Bích Thượng Thổ',2],['Kim Bạch Kim',3],['Phú Đăng Hỏa',1],['Thiên Hà Thủy',4],['Đại Trạch Thổ',2],['Thoa Xuyến Kim',3],
+      ['Tang Đố Mộc',0],['Đại Khê Thủy',4],['Sa Trung Thổ',2],['Thiên Thượng Hỏa',1],['Thạch Lựu Mộc',0],['Đại Hải Thủy',4]
+    ];
+    const BZ_STYLE=[
+      {colors:['Xanh lá','Xanh rêu'],palette:['#15803d','#647b43'],jobs:'Giáo dục, xuất bản, thiết kế, cây xanh, lâm nghiệp',names:'Lâm (rừng), Bách (cây bách), Tùng (cây tùng), Trúc (tre)'},
+      {colors:['Đỏ','Cam','Tím'],palette:['#dc2626','#ea580c','#9333ea'],jobs:'Điện, năng lượng, ẩm thực, truyền thông, chiếu sáng',names:'Minh (sáng), Nhật (mặt trời), Huy (rực sáng), Dương (ánh dương)'},
+      {colors:['Vàng đất','Nâu','Be'],palette:['#ca8a04','#92400e','#d6c5a8'],jobs:'Xây dựng, địa chất, nông nghiệp, vật liệu, quy hoạch',names:'Sơn (núi), Điền (ruộng), Thành (thành lũy), Khôn (đất)'},
+      {colors:['Trắng','Xám','Bạc'],palette:['#ffffff','#94a3b8','#64748b'],jobs:'Cơ khí, chế tạo, kim loại, kỹ thuật chính xác, kiểm định',names:'Kim (vàng), Ngân (bạc), Chung (chuông), Cương (thép)'},
+      {colors:['Đen','Xanh biển','Xanh navy'],palette:['#171717','#2563eb','#172554'],jobs:'Vận tải, logistics, thủy lợi, dịch vụ lưu thông, hàng hải',names:'Hải (biển), Giang (sông), Hà (sông), Vũ (mưa)'}
+    ];
+    const BZ_GUA={1:['Khảm',4,'Bắc',['Đông Nam','Đông','Nam','Bắc']],2:['Khôn',2,'Tây Nam',['Đông Bắc','Tây','Tây Bắc','Tây Nam']],3:['Chấn',0,'Đông',['Nam','Bắc','Đông Nam','Đông']],4:['Tốn',0,'Đông Nam',['Bắc','Nam','Đông','Đông Nam']],6:['Càn',3,'Tây Bắc',['Tây','Đông Bắc','Tây Nam','Tây Bắc']],7:['Đoài',3,'Tây',['Tây Bắc','Tây Nam','Đông Bắc','Tây']],8:['Cấn',2,'Đông Bắc',['Tây Nam','Tây Bắc','Tây','Đông Bắc']],9:['Ly',1,'Nam',['Đông','Đông Nam','Bắc','Nam']]};
+    function bzGua(year,sex){
+      if(!['male','female'].includes(sex))return null;
+      const root=bzMod(year-1,9)+1;
+      let n=bzMod((sex==='male'?11-root:root+4)-1,9)+1;
+      if(n===5)n=sex==='male'?2:8;
+      return {n,data:BZ_GUA[n],east:[1,3,4,9].includes(n)};
+    }
+    function bzUse(c){
+      const d=c.dayE,rel=[0,1,2,3,4].map(i=>bzMod(d+i,5));
+      const weights=rel.map(e=>c.seasonal[e]);
+      const total=weights.reduce((a,b)=>a+b,0);
+      // Exclude the day stem itself from the support ratio; this is a heuristic only.
+      const own=BZ_COEFF[bzPhase(d,c.monthE)],den=total-own;
+      const ratio=den>0?(weights[0]+weights[4]-own)/den:0.5;
+      const root=c.roots.length>0,season=[0,1].includes(bzPhase(d,c.monthE));
+      let status='Chưa rõ',primary=null,secondary=null,reason='Các dấu hiệu sinh trợ và khắc tiết hao chưa đủ đồng thuận; cần luận toàn cục.';
+      const maxOf=inds=>[...inds].sort((a,b)=>weights[b]-weights[a])[0];
+      if(ratio>=0.60&&(root||season)){
+        status='Nghiêng thân vượng';
+        const excess=maxOf([0,4]);
+        if(excess===4){primary=rel[2];secondary=rel[1];reason='Ấn sinh thân nổi trội: xét Tài để chế Ấn và hao thân; xét thêm Thực/Thương.';}
+        else{primary=rel[3];secondary=rel[1];reason='Tỷ Kiếp nổi trội: xét Quan/Sát để chế thân, hoặc Thực/Thương để tiết.';}
+      }else if(ratio<=0.40&&(!season||!root)){
+        status='Nghiêng thân nhược';
+        const excess=maxOf([1,2,3]);
+        if(excess===2){primary=rel[0];secondary=rel[4];reason='Tài tương đối nhiều: xét Tỷ Kiếp trợ thân; Ấn là phương án phụ.';}
+        else{primary=rel[4];secondary=rel[0];reason=excess===3?'Quan/Sát tương đối nhiều: xét Ấn tiết Quan/Sát và sinh thân.':'Thực/Thương tương đối nhiều: xét Ấn sinh thân và chế tiết quá mức.';}
+      }
+      const transit=[];
+      for(let e=0;e<5;e++){
+        const k=bzMod(e+2,5),a=c.seasonal[e]/total,b=c.seasonal[k]/total;
+        if(a>=0.23&&b>=0.23&&Math.min(a,b)/Math.max(a,b)>=0.65)transit.push({a:e,b:k,via:bzMod(e+1,5)});
+      }
+      const month=c.pillars[1].b;
+      const climate=[5,6,7].includes(month)?{e:4,text:'Tháng mùa hạ: xét Thủy điều hậu nếu nóng khô.'}:[11,0,1].includes(month)?{e:1,text:'Tháng mùa đông: xét Hỏa điều hậu nếu lạnh ẩm.'}:null;
+      const special=ratio<=0.15||ratio>=0.85||c.sets.length>0;
+      const conflict=primary!==null&&climate&&climate.e!==primary&&climate.e!==secondary;
+      const transitConflict=primary!==null&&transit.some(x=>x.via!==primary&&x.via!==secondary);
+      const tentative=primary!==null&&!special&&!conflict&&!transitConflict;
+      return {ratio,status,primary,secondary,reason,transit,climate,special,conflict,transitConflict,tentative};
+    }
+    function bzLifeHints(c,u){
+      const main=u.primary;
+      if(main===null)return '<div class="bz-detail">Chưa đủ căn cứ chọn hành ưu tiên. Không tự gán màu, nghề hoặc tên theo Dụng Thần. Có thể xem bảng tương ứng Ngũ Hành bên dưới.</div>';
+      const item=BZ_STYLE[main];
+      return '<div class="bz-detail"><b>Ứng viên hành '+BZ_E[main]+' · '+(u.tentative?'phù ức sơ bộ':'chưa chốt, cần đối chiếu')+'</b><p>'+item.palette.map(x=>'<span style="display:inline-block;width:20px;height:20px;border:1px solid #aaa;border-radius:5px;margin-right:5px;vertical-align:middle;background:'+x+'"></span>').join('')+item.colors.join(', ')+'</p><p><b>Nhóm nghề liên tưởng:</b> '+item.jobs+'.</p><p><b>Ví dụ tên / chữ có nghĩa:</b> '+item.names+'.</p><p>Đây chỉ là liên tưởng văn hóa, không khẳng định màu, nghề hay tên làm thay đổi vận mệnh. Chọn nghề theo năng lực, sở thích và cơ hội; tên theo ý nghĩa, âm đọc, họ và ngữ cảnh.</p></div>';
+    }
+    function renderBzPersonal(){
+      const c=bzCurrent;if(!c)return;
+      const year=c.solarYear,sex=lhEl('bzSex'),rule=lhEl('bzYearRule'),u=bzUse(c);
+      const [yy,mm,dd]=state.date.split('-').map(Number);
+      const lunar=lhLunar(yy,mm,dd),lunarYear=lunar.year;
+      const na=BZ_NAYIN[Math.floor(bzMod(year-4,60)/2)],naLunar=BZ_NAYIN[Math.floor(bzMod(lunarYear-4,60)/2)];
+      lhEl('bzIdentity').innerHTML='<div class="bz-detail"><b>Nạp âm năm trụ:</b> '+na[0]+' ('+BZ_E[na[1]]+') · năm '+year+' theo Lập Xuân.<p><b>Nhật chủ:</b> '+bzName(c.ds)+' ('+(c.ds%2?'Âm':'Dương')+').</p>'+(year!==lunarYear?'<p>Năm âm lịch theo Tết: '+lunarYear+' · '+naLunar[0]+'. Hai mốc năm hiện khác nhau.</p>':'')+'</div>';
+      const line=e=>e===null?'Chưa xác định':BZ_E[e]+' ('+BZ_HAN[e]+')';
+      const signals=[u.special?'Có dấu hiệu cực lệch hoặc hội/hợp cục; cần xét cách cục đặc biệt.':'',u.conflict?'Điều hậu khác ứng viên phù ức.':'',u.transitConflict?'Thông quan khác ứng viên phù ức.':''].filter(Boolean).join(' ');
+      lhEl('bzUseGod').innerHTML='<div class="bz-detail"><b>Dụng Thần là gì?</b><p>Yếu tố được chọn trong cách luận Tứ Trụ để điều chỉnh thiên lệch. Phù ức xét mạnh yếu; thông quan xét hai hành đối kháng; điều hậu xét nóng lạnh, khô ẩm.</p><p><b>Nhật chủ:</b> '+u.status+' · tỷ lệ sinh trợ sau khi trừ Nhật can '+(100*u.ratio).toFixed(1)+'% (chỉ số minh họa).</p><p><b>Phù ức – ứng viên ưu tiên:</b> '+line(u.primary)+'. '+u.reason+'</p><p><b>Phương án phụ:</b> '+line(u.secondary)+' (chưa xác lập Hỷ thần).</p><p><b>Thông quan:</b> '+(u.transit.length?u.transit.map(x=>BZ_E[x.a]+' khắc '+BZ_E[x.b]+'; xét '+BZ_E[x.via]+' nối sinh').join('; '):'Chưa thấy cặp đối kháng nổi trội theo bộ lọc sơ bộ.')+'</p><p><b>Điều hậu:</b> '+(u.climate?u.climate.text:'Chưa gán hành điều hậu theo mùa; cần xét toàn cục.')+'</p><p><b>Kết luận:</b> '+(u.tentative?'Có ứng viên Dụng Thần sơ bộ; chưa xác định chính thức.':'Chưa đủ căn cứ chốt Dụng Thần.')+' '+signals+'</p><p>Ngưỡng 40/60%, bộ lọc 23% và trọng số là quy ước minh họa của ứng dụng, không phải công thức Thiệu Vĩ Hoa. Chưa xét đầy đủ cự ly, hợp hóa, tòng cách, chuyên vượng, đại vận hoặc điều hậu chi tiết.</p><p><a style="text-decoration:underline" href="https://www.quanxue.cn/qt_mingxiang/sizhu/sizhu27.html" target="_blank" rel="noopener">Tham khảo chương 7.1–7.4: Dụng thần, phù ức, thông quan, điều hậu</a></p></div>';
+      lhEl('bzSuggestions').innerHTML=bzLifeHints(c,u)+'<details class="bz-detail"><summary>Tra bảng màu, nghề và ý nghĩa tên theo 5 hành</summary>'+BZ_STYLE.map((a,i)=>'<p><b>'+BZ_E[i]+':</b> '+a.colors.join(', ')+' · '+a.jobs+' · '+a.names+'</p>').join('')+'<p>Phân nhóm nghề và tên là quy ước tham khảo; chữ Hán, âm nghĩa và trường phái có thể khác nhau.</p></details>';
+      const branch=bzMod(year-4,12),group=BZ_TRIPLES.find(a=>a.slice(0,3).includes(branch)),pair=BZ_COMBO.find(a=>a.includes(branch));
+      lhEl('bzAge').innerHTML='<div class="bz-detail"><b>Tuổi theo trụ năm:</b> '+BRANCHES[branch]+'<p><b>Tam hợp:</b> '+group.slice(0,3).filter(b=>b!==branch).map(b=>BRANCHES[b]).join(', ')+'</p><p><b>Lục hợp:</b> '+BRANCHES[pair.find(b=>b!==branch)]+' · <b>Lục xung:</b> '+BRANCHES[bzMod(branch+6,12)]+'</p><p>Chỉ xét địa chi năm theo truyền thống; không suy ra tính cách, hôn nhân hoặc năng lực hợp tác. Không dùng làm tiêu chí chọn người.</p></div>';
+      const selectedYear=rule.value==='solar'?year:lunarYear,g=bzGua(selectedYear,sex.value);
+      lhEl('bzHouse').innerHTML=g?'<div class="bz-detail"><b>'+g.data[0]+' · '+BZ_E[g.data[1]]+' · '+(g.east?'Đông':'Tây')+' tứ mệnh</b><p>Năm tính '+selectedYear+' · cung số '+g.n+' · phương gốc '+g.data[2]+'</p><div class="bz-factors">'+['Sinh Khí','Thiên Y','Diên Niên','Phục Vị'].map((n,i)=>'<div><b>'+n+'</b><p>'+g.data[3][i]+'</p></div>').join('')+'</div><p>Nhóm hướng theo Bát Trạch: '+(g.east?'Đông, Đông Nam, Bắc, Nam':'Tây, Tây Bắc, Tây Nam, Đông Bắc')+'. Các hướng chỉ mang ý nghĩa truyền thống.</p></div>':'<div class="bz-detail">Chọn Nam hoặc Nữ để tính cung phi, Đông/Tây tứ mệnh và bốn hướng theo Bát Trạch.</div>';
+      sex.onchange=rule.onchange=renderBzPersonal;
+    }
+    const bzPersonalOld=renderBazi;
+    renderBazi=function(){bzPersonalOld();if(lhEl('bzPillars').innerHTML)renderBzPersonal();else ['bzIdentity','bzUseGod','bzSuggestions','bzAge','bzHouse'].forEach(id=>lhEl(id).innerHTML='');};
 
   </script>
 </body>
